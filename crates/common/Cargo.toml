@@ -21,7 +21,7 @@ futures-core = "^0.3.34"
 serde_repr = "^0.1.21"
 url = "^2.5.9"
 regex = "^1.13.2"
-jiff = { version = "^1.0.2", default-features = false, features = ["std", "serde"] }
+jiff = { version = "^1.0.3", default-features = false, features = ["std", "serde"] }
 timvw-rust-runtime = { version = "^0.4.2", default-features = false, features = ["fs", "time"], optional = true }
 
 [features]
