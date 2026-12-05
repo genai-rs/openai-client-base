@@ -10,7 +10,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// EnvironmentFileResource : A live file in an execution environment.
+/// EnvironmentFileResource : A file accepted for or present in an execution environment.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = environment_file_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EnvironmentFileResource {
@@ -35,7 +35,7 @@ pub struct EnvironmentFileResource {
 }
 
 impl EnvironmentFileResource {
-    /// A live file in an execution environment.
+    /// A file accepted for or present in an execution environment.
     pub fn new(
         object: Object,
         environment_id: String,

@@ -15,7 +15,7 @@ Name | Type | Description | Notes
 **started_at** | Option<**i64**> | The Unix timestamp, in seconds, when the turn started. | 
 **completed_at** | Option<**i64**> | The Unix timestamp, in seconds, when the turn reached a terminal state. | 
 **error** | Option<[**models::SessionTurnErrorResource**](SessionTurnErrorResource.md)> | A customer-safe error. Non-null only for a failed turn. | 
-**usage** | Option<[**models::TokenUsageResource**](TokenUsageResource.md)> | Best-effort token usage for the turn, or null if unknown. Recorded usage may change. | 
+**usage** | Option<[**models::TokenUsageResource**](TokenUsageResource.md)> | Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change. | 
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

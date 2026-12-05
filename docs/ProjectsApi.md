@@ -310,10 +310,10 @@ delete_project_user().configuration(&configuration).project_id(..).user_id(..).o
 
 ## list_project_api_keys
 
-> models::ProjectApiKeyListResponse list_project_api_keys(project_id, limit, after, owner_project_access, options)
+> models::ProjectApiKeyListResponse list_project_api_keys(project_id, limit, after, owner_project_access, status, options)
 List project API keys
 
-Returns a list of API keys in the project.
+Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering, which can include expired keys.  Status-filtered lists may take time to reflect changes, including revocations. Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained metadata, use the retrieve endpoint with `include_disabled=true`. Keys whose owner or redacted value is no longer retained are omitted. 
 
 ### Parameters
 
@@ -322,7 +322,8 @@ Name | Type | Description  | Required | Notes
 **project_id** | **String** | The ID of the project. | [required] |
 **limit** | Option<**i64**> | A limit on the number of objects to be returned. Limit can range between 1 and 100, and the default is 20.  Defaults to `20`. |  |[default to 20]
 **after** | Option<**String**> | A cursor for use in pagination. `after` is an object ID that defines your place in the list. For instance, if you make a list request and receive 100 objects, ending with obj_foo, your subsequent call can include after=obj_foo in order to fetch the next page of the list.  |  |
-**owner_project_access** | Option<**String**> | Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` for all enabled project API keys. If omitted, the endpoint applies its existing membership-based visibility rules, which may exclude some enabled keys.  |  |
+**owner_project_access** | Option<**String**> | Filter API keys by whether the owner currently has effective access to the project. Use `active` for owners with access, `inactive` for owners without access, or `any` to include retained keys whose owners have lost access. This filter is independent of the key's `status`. If omitted, the endpoint applies its existing membership-based visibility rules.  |  |
+**status** | Option<[**ProjectApiKeyStatusFilter**](ProjectApiKeyStatusFilter.md)> | Filter by the credential's status, independently of its owner's project access. Use `active` for enabled, unexpired keys, `inactive` for expired, disabled, or revoked keys, or `all` for both. If omitted, existing results and ordering are preserved, which can include expired keys.  |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore
@@ -597,10 +598,10 @@ retrieve_project().configuration(&configuration).project_id(..).options(&options
 
 ## retrieve_project_api_key
 
-> models::ProjectApiKey retrieve_project_api_key(project_id, api_key_id, options)
+> models::ProjectApiKey retrieve_project_api_key(project_id, api_key_id, include_disabled, options)
 Retrieve project API key
 
-Retrieves an API key in the project.
+Retrieves an API key's current retained metadata in the project.  Set `include_disabled=true` to retrieve disabled or revoked keys, or active keys whose owners have lost project access. Revoked keys return `status: \"inactive\"`. Without this option, existing not-found responses are preserved. Keys whose owner or redacted value is no longer retained return `404` even when `include_disabled=true`. 
 
 ### Parameters
 
@@ -608,6 +609,7 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **project_id** | **String** | The ID of the project. | [required] |
 **api_key_id** | **String** | The ID of the API key. | [required] |
+**include_disabled** | Option<**bool**> | Allow retrieval of disabled or revoked keys with retained owner and redacted metadata. Also returns active keys whose owners have lost project access; their `owner_project_access` is `inactive`. Defaults to `false`, preserving existing not-found responses.  Defaults to `false`. |  |[default to false]
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore
@@ -739,7 +741,7 @@ retrieve_project_user().configuration(&configuration).project_id(..).user_id(..)
 > models::ProjectApiKey update_project_api_key(project_id, api_key_id, update_project_api_key_body, options)
 Update project API key
 
-Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned key. Requires permission to write project API keys.  Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay unchanged; neither field accepts `null`. Both changes are saved together.  `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions, subject to the owner's effective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only access or specific scopes such as `[\"api.files.read\"]` for restricted access. This does not change user or service-account roles or grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits.  Provide `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's and project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new request. The response contains only the redacted key, not its secret. 
+Updates the scopes, expiration, or monthly hard spend limit of an existing project API key, including keys owned by service accounts. Requires permission to write project API keys.  Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`. Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.  `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions, subject to the owner's effective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only access or specific scopes such as `[\"api.files.read\"]` for restricted access. This does not change user or service-account roles or grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits.  Provide `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's and project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new request. The response contains only the redacted key, not its secret. 
 
 ### Parameters
 

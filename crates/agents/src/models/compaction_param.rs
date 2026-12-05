@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = compaction_param_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CompactionParam {
-    /// Whether to compact context in the background. Omission or null defaults to false. Set to true to enable background compaction. Background compaction may increase token usage.
+    /// Accepted for compatibility and ignored. Context compaction is always blocking.
     #[serde(
         rename = "async",
         default,
