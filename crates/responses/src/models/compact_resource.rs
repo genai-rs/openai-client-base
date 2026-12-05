@@ -22,12 +22,18 @@ pub struct CompactResource {
     /// The object type. Always `response.compaction`.  Defaults to `\"response.compaction\"`.
     #[serde(rename = "object")]
     pub object: Object,
+    /// A stable identifier that was used for safety monitoring and abuse detection.
+    #[serde(rename = "safety_identifier", default)]
+    pub safety_identifier: Option<String>,
     /// The compacted list of output items.
     #[serde(rename = "output")]
     pub output: Vec<models::ItemField>,
     /// Unix timestamp (in seconds) when the compacted conversation was created.
     #[serde(rename = "created_at", with = "super::unix_time")]
     pub created_at: jiff::Timestamp,
+    /// The service tier used for compaction, when reported.
+    #[serde(rename = "service_tier", skip_serializing_if = "Option::is_none")]
+    pub service_tier: Option<String>,
     #[serde(rename = "usage")]
     pub usage: models::ResponseUsage,
 }
@@ -36,6 +42,7 @@ impl CompactResource {
     pub fn new(
         id: String,
         object: Object,
+        safety_identifier: Option<String>,
         output: Vec<models::ItemField>,
         created_at: jiff::Timestamp,
         usage: models::ResponseUsage,
@@ -44,8 +51,10 @@ impl CompactResource {
             image: None,
             id,
             object,
+            safety_identifier,
             output,
             created_at,
+            service_tier: None,
             usage,
         }
     }

@@ -13,11 +13,16 @@ Method | HTTP request | Description
 [**create_agent_session**](AgentsApi.md#create_agent_session) | **POST** /agents/sessions | Create an agent session
 [**create_agent_session_events**](AgentsApi.md#create_agent_session_events) | **POST** /agents/sessions/{session_id}/events | Create agent session input events
 [**create_agent_session_stream**](AgentsApi.md#create_agent_session_stream) | **POST** /agents/sessions | Create an agent session
+[**create_history_store**](AgentsApi.md#create_history_store) | **POST** /agents/history_stores | Create a history store
+[**create_memory_note**](AgentsApi.md#create_memory_note) | **POST** /agents/memory_stores/{store_id}/notes | Create a memory note
+[**create_memory_store**](AgentsApi.md#create_memory_store) | **POST** /agents/memory_stores | Create a memory store
 [**delete_agent**](AgentsApi.md#delete_agent) | **DELETE** /agents/{agent_id} | Delete an agent
 [**delete_agent_automation**](AgentsApi.md#delete_agent_automation) | **DELETE** /agents/automations/{automation_id} | Delete an automation
 [**delete_agent_environment_template**](AgentsApi.md#delete_agent_environment_template) | **DELETE** /agents/environments/templates/{environment_template_id} | Delete an agent environment template
 [**delete_agent_session**](AgentsApi.md#delete_agent_session) | **DELETE** /agents/sessions/{session_id} | Delete an agent session
 [**delete_agent_session_artifact**](AgentsApi.md#delete_agent_session_artifact) | **DELETE** /agents/sessions/{session_id}/artifacts/{artifact_id} | Delete an agent session artifact
+[**delete_history_store**](AgentsApi.md#delete_history_store) | **DELETE** /agents/history_stores/{store_id} | Delete a history store
+[**delete_memory_note**](AgentsApi.md#delete_memory_note) | **DELETE** /agents/memory_stores/{store_id}/notes/{note_id} | Delete a memory note
 [**get_agent_automation**](AgentsApi.md#get_agent_automation) | **GET** /agents/automations/{automation_id} | Get an automation
 [**get_agent_automation_invocation**](AgentsApi.md#get_agent_automation_invocation) | **GET** /agents/automations/{automation_id}/invocations/{invocation_id} | Get an automation invocation
 [**list_agent_automation_invocations**](AgentsApi.md#list_agent_automation_invocations) | **GET** /agents/automations/{automation_id}/invocations | List automation invocations
@@ -37,6 +42,10 @@ Method | HTTP request | Description
 [**list_agent_session_turns**](AgentsApi.md#list_agent_session_turns) | **GET** /agents/sessions/{session_id}/turns | List agent session turns
 [**list_agent_sessions**](AgentsApi.md#list_agent_sessions) | **GET** /agents/sessions | List agent sessions
 [**list_agents**](AgentsApi.md#list_agents) | **GET** /agents | List agents
+[**list_history_store_sessions**](AgentsApi.md#list_history_store_sessions) | **GET** /agents/history_stores/{store_id}/sessions | List history store sessions
+[**list_history_stores**](AgentsApi.md#list_history_stores) | **GET** /agents/history_stores | List history stores
+[**list_memory_notes**](AgentsApi.md#list_memory_notes) | **GET** /agents/memory_stores/{store_id}/notes | List memory notes
+[**list_memory_stores**](AgentsApi.md#list_memory_stores) | **GET** /agents/memory_stores | List memory stores
 [**pause_agent_automation**](AgentsApi.md#pause_agent_automation) | **POST** /agents/automations/{automation_id}/pause | Pause an automation
 [**resume_agent_automation**](AgentsApi.md#resume_agent_automation) | **POST** /agents/automations/{automation_id}/resume | Resume an automation
 [**retrieve_agent**](AgentsApi.md#retrieve_agent) | **GET** /agents/{agent_id} | Retrieve an agent
@@ -48,10 +57,16 @@ Method | HTTP request | Description
 [**retrieve_agent_session_subagent**](AgentsApi.md#retrieve_agent_session_subagent) | **GET** /agents/sessions/{session_id}/subagents/{subagent_id} | Retrieve a session subagent
 [**retrieve_agent_session_subagent_turn**](AgentsApi.md#retrieve_agent_session_subagent_turn) | **GET** /agents/sessions/{session_id}/subagents/{subagent_id}/turns/{turn_id} | Retrieve a subagent turn
 [**retrieve_agent_session_turn**](AgentsApi.md#retrieve_agent_session_turn) | **GET** /agents/sessions/{session_id}/turns/{turn_id} | Retrieve an agent session turn
+[**retrieve_history_store**](AgentsApi.md#retrieve_history_store) | **GET** /agents/history_stores/{store_id} | Retrieve a history store
+[**retrieve_memory_note**](AgentsApi.md#retrieve_memory_note) | **GET** /agents/memory_stores/{store_id}/notes/{note_id} | Retrieve a memory note
+[**retrieve_memory_store**](AgentsApi.md#retrieve_memory_store) | **GET** /agents/memory_stores/{store_id} | Retrieve a memory store
 [**update_agent**](AgentsApi.md#update_agent) | **POST** /agents/{agent_id} | Update an agent
 [**update_agent_automation**](AgentsApi.md#update_agent_automation) | **POST** /agents/automations/{automation_id} | Update an automation
 [**update_agent_environment_template**](AgentsApi.md#update_agent_environment_template) | **POST** /agents/environments/templates/{environment_template_id} | Update an agent environment template
 [**update_agent_session**](AgentsApi.md#update_agent_session) | **POST** /agents/sessions/{session_id} | Update an agent session
+[**update_history_store**](AgentsApi.md#update_history_store) | **POST** /agents/history_stores/{store_id} | Update a history store
+[**update_memory_note**](AgentsApi.md#update_memory_note) | **POST** /agents/memory_stores/{store_id}/notes/{note_id} | Update a memory note
+[**update_memory_store**](AgentsApi.md#update_memory_store) | **POST** /agents/memory_stores/{store_id} | Update a memory store
 
 
 
@@ -197,7 +212,7 @@ create_agent_environment().configuration(&configuration).create_agent_environmen
 > models::EnvironmentFileResource create_agent_environment_file(environment_id, hosted_environment_file_param, options)
 Write an agent environment file
 
-Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular file at the same path. Upload between turns and wait for success before starting the next turn. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
+Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes a suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success once their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and wait for all uploads to succeed before sending input. The next turn waits for all accepted files to be installed. If installation fails after a successful upload, the session fails and its error identifies the file. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
 
 ### Parameters
 
@@ -365,6 +380,109 @@ create_agent_session_stream().configuration(&configuration).options(&options).ca
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_history_store
+
+> models::HistoryStoreResource create_history_store(store_params, options)
+Create a history store
+
+Create a history store.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_params** | [**StoreParams**](StoreParams.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+create_history_store().configuration(&configuration).store_params(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HistoryStoreResource**](HistoryStoreResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_memory_note
+
+> models::MemoryNoteResource create_memory_note(store_id, create_note_params, options)
+Create a memory note
+
+Create a memory note.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**create_note_params** | [**CreateNoteParams**](CreateNoteParams.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+create_memory_note().configuration(&configuration).store_id(..).create_note_params(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryNoteResource**](MemoryNoteResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## create_memory_store
+
+> models::MemoryStoreResource create_memory_store(store_params, options)
+Create a memory store
+
+Create a memory store.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_params** | [**StoreParams**](StoreParams.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+create_memory_store().configuration(&configuration).store_params(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryStoreResource**](MemoryStoreResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## delete_agent
 
 > models::DeletedAgentResource delete_agent(agent_id, options)
@@ -472,7 +590,7 @@ delete_agent_environment_template().configuration(&configuration).environment_te
 > models::DeletedSessionResource delete_agent_session(session_id, options)
 Delete an agent session
 
-Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be cancelled first. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
 
 ### Parameters
 
@@ -523,6 +641,76 @@ delete_agent_session_artifact().configuration(&configuration).session_id(..).art
 ### Return type
 
 [**models::DeletedSessionArtifactResource**](DeletedSessionArtifactResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_history_store
+
+> models::DeletedHistoryStoreResource delete_history_store(store_id, options)
+Delete a history store
+
+Delete a history store without deleting its source sessions.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+delete_history_store().configuration(&configuration).store_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::DeletedHistoryStoreResource**](DeletedHistoryStoreResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_memory_note
+
+> models::DeletedMemoryResource delete_memory_note(store_id, note_id, expected_revision, options)
+Delete a memory note
+
+Delete a memory note.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**note_id** | **String** |  | [required] |
+**expected_revision** | **i64** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+delete_memory_note().configuration(&configuration).store_id(..).note_id(..).expected_revision(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::DeletedMemoryResource**](DeletedMemoryResource.md)
 
 ### Authorization
 
@@ -1057,7 +1245,7 @@ list_agent_session_subagents().configuration(&configuration).session_id(..).opti
 > models::SessionTraceListResource list_agent_session_traces(session_id, limit, order, after, options)
 List agent session traces
 
-Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped. Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response are limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a `trace_too_large` error.
 
 ### Parameters
 
@@ -1225,6 +1413,148 @@ list_agents().configuration(&configuration).options(&options).call().await
 ### Return type
 
 [**models::AgentListResource**](AgentListResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_history_store_sessions
+
+> models::HistoryStoreSessionList list_history_store_sessions(store_id, limit, page, options)
+List history store sessions
+
+List sessions enrolled in a history store.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**limit** | Option<**i64**> | Defaults to `20`. |  |[default to 20]
+**page** | Option<**String**> | Pass the next cursor from the previous page, even if that page was empty. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+list_history_store_sessions().configuration(&configuration).store_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HistoryStoreSessionList**](HistoryStoreSessionList.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_history_stores
+
+> models::HistoryStoreList list_history_stores(limit, page, options)
+List history stores
+
+List history stores.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**i64**> | Defaults to `20`. |  |[default to 20]
+**page** | Option<**String**> | Pass the next cursor from the previous page, even if that page was empty. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+list_history_stores().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::HistoryStoreList**](HistoryStoreList.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_memory_notes
+
+> models::MemoryNoteList list_memory_notes(store_id, limit, after, options)
+List memory notes
+
+List memory notes.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**limit** | Option<**i64**> | Defaults to `20`. |  |[default to 20]
+**after** | Option<**String**> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+list_memory_notes().configuration(&configuration).store_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryNoteList**](MemoryNoteList.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_memory_stores
+
+> models::MemoryStoreList list_memory_stores(limit, page, options)
+List memory stores
+
+List memory stores.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**i64**> | Defaults to `20`. |  |[default to 20]
+**page** | Option<**String**> | Pass the next cursor from the previous page, even if that page was empty. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+list_memory_stores().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryStoreList**](MemoryStoreList.md)
 
 ### Authorization
 
@@ -1618,6 +1948,109 @@ retrieve_agent_session_turn().configuration(&configuration).session_id(..).turn_
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## retrieve_history_store
+
+> models::HistoryStoreResource retrieve_history_store(store_id, options)
+Retrieve a history store
+
+Retrieve a history store.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieve_history_store().configuration(&configuration).store_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HistoryStoreResource**](HistoryStoreResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieve_memory_note
+
+> models::MemoryNoteResource retrieve_memory_note(store_id, note_id, options)
+Retrieve a memory note
+
+Retrieve a memory note.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**note_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieve_memory_note().configuration(&configuration).store_id(..).note_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryNoteResource**](MemoryNoteResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieve_memory_store
+
+> models::MemoryStoreResource retrieve_memory_store(store_id, options)
+Retrieve a memory store
+
+Retrieve a memory store.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieve_memory_store().configuration(&configuration).store_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryStoreResource**](MemoryStoreResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## update_agent
 
 > models::AgentResource update_agent(agent_id, update_agent_params, options)
@@ -1745,6 +2178,112 @@ update_agent_session().configuration(&configuration).session_id(..).options(&opt
 ### Return type
 
 [**models::SessionResource**](SessionResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_history_store
+
+> models::HistoryStoreResource update_history_store(store_id, store_params, options)
+Update a history store
+
+Update a history store name or metadata.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**store_params** | [**StoreParams**](StoreParams.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+update_history_store().configuration(&configuration).store_id(..).store_params(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HistoryStoreResource**](HistoryStoreResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_memory_note
+
+> models::MemoryNoteResource update_memory_note(store_id, note_id, update_note_params, options)
+Update a memory note
+
+Update a memory note.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**note_id** | **String** |  | [required] |
+**update_note_params** | [**UpdateNoteParams**](UpdateNoteParams.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+update_memory_note().configuration(&configuration).store_id(..).note_id(..).update_note_params(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryNoteResource**](MemoryNoteResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_memory_store
+
+> models::MemoryStoreResource update_memory_store(store_id, store_params, options)
+Update a memory store
+
+Update a memory store.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**store_id** | **String** |  | [required] |
+**store_params** | [**StoreParams**](StoreParams.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+update_memory_store().configuration(&configuration).store_id(..).store_params(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::MemoryStoreResource**](MemoryStoreResource.md)
 
 ### Authorization
 

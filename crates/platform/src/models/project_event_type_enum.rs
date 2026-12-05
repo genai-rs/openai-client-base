@@ -12,6 +12,10 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ProjectEventTypeEnum {
+    #[serde(rename = "health.alert.triggered")]
+    HealthAlertTriggered,
+    #[serde(rename = "health.alert.resolved")]
+    HealthAlertResolved,
     #[serde(rename = "batch.completed")]
     BatchCompleted,
     #[serde(rename = "batch.failed")]
@@ -71,6 +75,8 @@ pub enum ProjectEventTypeEnum {
 impl std::fmt::Display for ProjectEventTypeEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter) -> std::fmt::Result {
         match self {
+            Self::HealthAlertTriggered => write!(f, "health.alert.triggered"),
+            Self::HealthAlertResolved => write!(f, "health.alert.resolved"),
             Self::BatchCompleted => write!(f, "batch.completed"),
             Self::BatchFailed => write!(f, "batch.failed"),
             Self::BatchExpired => write!(f, "batch.expired"),
@@ -116,6 +122,8 @@ impl ::std::str::FromStr for ProjectEventTypeEnum {
 
     fn from_str(value: &str) -> ::std::result::Result<Self, crate::models::ParseEnumError> {
         match value {
+            "health.alert.triggered" => Ok(Self::HealthAlertTriggered),
+            "health.alert.resolved" => Ok(Self::HealthAlertResolved),
             "batch.completed" => Ok(Self::BatchCompleted),
             "batch.failed" => Ok(Self::BatchFailed),
             "batch.expired" => Ok(Self::BatchExpired),

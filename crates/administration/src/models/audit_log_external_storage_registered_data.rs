@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 #[builder(state_mod = audit_log_external_storage_registered_data_builder, finish_fn(vis = "", name = build_internal))]
 pub struct AuditLogExternalStorageRegisteredData {
     #[serde(rename = "provider", skip_serializing_if = "Option::is_none")]
-    pub provider: Option<models::Provider>,
+    pub provider: Option<models::AuditLogExternalStorageRegisteredDataProvider>,
     /// The OpenAI geography derived from the storage region.
     #[serde(rename = "geography", skip_serializing_if = "Option::is_none")]
     pub geography: Option<String>,

@@ -17,8 +17,10 @@ Method | HTTP request | Description
 [**create_platformworkloadidentityfederationrule**](DefaultApi.md#create_platformworkloadidentityfederationrule) | **POST** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules | Create Platform workload identity federation rule
 [**create_platformworkloadidentityprovider**](DefaultApi.md#create_platformworkloadidentityprovider) | **POST** /organization/workload_identity_providers | Create Platform workload identity provider
 [**create_webhook_endpoint**](DefaultApi.md#create_webhook_endpoint) | **POST** /webhook_endpoints | Create Webhook Endpoint
+[**createahealthalertrule**](DefaultApi.md#createahealthalertrule) | **POST** /organization/health/alert_rules | Create a health alert rule
 [**createan_ap_ikeyforaserviceaccount**](DefaultApi.md#createan_ap_ikeyforaserviceaccount) | **POST** /organization/projects/{project_id}/service_accounts/{service_account_id}/api_keys | Create an API key for a service account
 [**createanexternalstorageconfiguration**](DefaultApi.md#createanexternalstorageconfiguration) | **POST** /organization/external_storage | Create an external storage configuration
+[**createaprojecthealthalertrule**](DefaultApi.md#createaprojecthealthalertrule) | **POST** /organization/projects/{project_id}/health/alert_rules | Create a project health alert rule
 [**createcontentprovenancecheck**](DefaultApi.md#createcontentprovenancecheck) | **POST** /content_provenance_checks | Create content provenance check
 [**delete_container**](DefaultApi.md#delete_container) | **DELETE** /containers/{container_id} | Delete a container
 [**delete_container_file**](DefaultApi.md#delete_container_file) | **DELETE** /containers/{container_id}/files/{file_id} | Delete a container file
@@ -26,10 +28,13 @@ Method | HTTP request | Description
 [**delete_platformworkloadidentityprovider**](DefaultApi.md#delete_platformworkloadidentityprovider) | **DELETE** /organization/workload_identity_providers/{workload_identity_provider_id} | Delete Platform workload identity provider
 [**delete_thread_method**](DefaultApi.md#delete_thread_method) | **DELETE** /chatkit/threads/{thread_id} | Delete a ChatKit thread
 [**delete_webhook_endpoint**](DefaultApi.md#delete_webhook_endpoint) | **DELETE** /webhook_endpoints/{webhook_endpoint_id} | Delete Webhook Endpoint
+[**deleteahealthalertrule**](DefaultApi.md#deleteahealthalertrule) | **DELETE** /organization/health/alert_rules/{alert_rule_id} | Delete a health alert rule
 [**deleteanexternalkeyconfigfortheuser_quote_sorganization**](DefaultApi.md#deleteanexternalkeyconfigfortheuser_quote_sorganization) | **DELETE** /organization/external_keys/{external_key_id} | Delete an external key config for the user's organization
 [**deleteanexternalstorageconfiguration**](DefaultApi.md#deleteanexternalstorageconfiguration) | **DELETE** /organization/external_storage/{external_storage_id} | Delete an external storage configuration
+[**deleteaprojecthealthalertrule**](DefaultApi.md#deleteaprojecthealthalertrule) | **DELETE** /organization/projects/{project_id}/health/alert_rules/{alert_rule_id} | Delete a project health alert rule
 [**deleteorganizationspendlimit**](DefaultApi.md#deleteorganizationspendlimit) | **DELETE** /organization/spend_limit | Delete organization spend limit
 [**deleteprojectspendlimit**](DefaultApi.md#deleteprojectspendlimit) | **DELETE** /organization/projects/{project_id}/spend_limit | Delete project spend limit
+[**get_organization_profile**](DefaultApi.md#get_organization_profile) | **GET** /organization | Get organization
 [**get_thread_method**](DefaultApi.md#get_thread_method) | **GET** /chatkit/threads/{thread_id} | Retrieve a ChatKit thread
 [**getanexternalstorageconfiguration**](DefaultApi.md#getanexternalstorageconfiguration) | **GET** /organization/external_storage/{external_storage_id} | Get an external storage configuration
 [**getorganizationspendlimit**](DefaultApi.md#getorganizationspendlimit) | **GET** /organization/spend_limit | Get organization spend limit
@@ -45,6 +50,8 @@ Method | HTTP request | Description
 [**list_webhook_endpoints**](DefaultApi.md#list_webhook_endpoints) | **GET** /webhook_endpoints | List Webhook Endpoints
 [**list_webhook_event_types**](DefaultApi.md#list_webhook_event_types) | **GET** /webhook_event_types | List Webhook Event Types
 [**listexternalstorageconfigurations**](DefaultApi.md#listexternalstorageconfigurations) | **GET** /organization/external_storage | List external storage configurations
+[**listhealthalertrules**](DefaultApi.md#listhealthalertrules) | **GET** /organization/health/alert_rules | List health alert rules
+[**listprojecthealthalertrules**](DefaultApi.md#listprojecthealthalertrules) | **GET** /organization/projects/{project_id}/health/alert_rules | List project health alert rules
 [**listtheexternalkeyconfigsregisteredontheuser_quote_sorganization**](DefaultApi.md#listtheexternalkeyconfigsregisteredontheuser_quote_sorganization) | **GET** /organization/external_keys | List the external key configs registered on the user's organization
 [**organization_decisionsusage**](DefaultApi.md#organization_decisionsusage) | **GET** /organization/usage/decisions | Decisions
 [**retrieve_container**](DefaultApi.md#retrieve_container) | **GET** /containers/{container_id} | Retrieve container
@@ -53,13 +60,24 @@ Method | HTTP request | Description
 [**retrieve_platformworkloadidentityfederationrule**](DefaultApi.md#retrieve_platformworkloadidentityfederationrule) | **GET** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id} | Retrieve Platform workload identity federation rule
 [**retrieve_platformworkloadidentityprovider**](DefaultApi.md#retrieve_platformworkloadidentityprovider) | **GET** /organization/workload_identity_providers/{workload_identity_provider_id} | Retrieve Platform workload identity provider
 [**retrieve_webhook_endpoint**](DefaultApi.md#retrieve_webhook_endpoint) | **GET** /webhook_endpoints/{webhook_endpoint_id} | Retrieve Webhook Endpoint
+[**retrieveahealthalert**](DefaultApi.md#retrieveahealthalert) | **GET** /organization/health/alerts/{alert_id} | Retrieve a health alert
+[**retrieveahealthalertrule**](DefaultApi.md#retrieveahealthalertrule) | **GET** /organization/health/alert_rules/{alert_rule_id} | Retrieve a health alert rule
 [**retrieveanexternalkeyregistration**](DefaultApi.md#retrieveanexternalkeyregistration) | **GET** /organization/external_keys/{external_key_id} | Retrieve an external key registration
+[**retrieveaprojecthealthalert**](DefaultApi.md#retrieveaprojecthealthalert) | **GET** /organization/projects/{project_id}/health/alerts/{alert_id} | Retrieve a project health alert
+[**retrieveaprojecthealthalertrule**](DefaultApi.md#retrieveaprojecthealthalertrule) | **GET** /organization/projects/{project_id}/health/alert_rules/{alert_rule_id} | Retrieve a project health alert rule
+[**retrieveorganization_ap_ikeysettings**](DefaultApi.md#retrieveorganization_ap_ikeysettings) | **GET** /organization/api_key_settings | Retrieve organization API key settings
+[**retrieveorganizationservicetiersettings**](DefaultApi.md#retrieveorganizationservicetiersettings) | **GET** /organization/service_tier_settings | Retrieve organization service tier settings
 [**retrieveprojectservicetiersettings**](DefaultApi.md#retrieveprojectservicetiersettings) | **GET** /organization/projects/{project_id}/service_tier_settings | Retrieve project service tier settings
 [**rotate_webhook_endpoint_signing_secret**](DefaultApi.md#rotate_webhook_endpoint_signing_secret) | **POST** /webhook_endpoints/{webhook_endpoint_id}/rotate_secret | Rotate Webhook Endpoint Signing Secret
 [**test_webhook_endpoint**](DefaultApi.md#test_webhook_endpoint) | **POST** /webhook_endpoints/{webhook_endpoint_id}/test | Test Webhook Endpoint
+[**update_organization_profile**](DefaultApi.md#update_organization_profile) | **POST** /organization | Update organization
 [**update_platformworkloadidentityfederationrule**](DefaultApi.md#update_platformworkloadidentityfederationrule) | **POST** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id} | Update Platform workload identity federation rule
 [**update_platformworkloadidentityprovider**](DefaultApi.md#update_platformworkloadidentityprovider) | **POST** /organization/workload_identity_providers/{workload_identity_provider_id} | Update Platform workload identity provider
 [**update_webhook_endpoint**](DefaultApi.md#update_webhook_endpoint) | **POST** /webhook_endpoints/{webhook_endpoint_id} | Update Webhook Endpoint
+[**updateahealthalertrule**](DefaultApi.md#updateahealthalertrule) | **POST** /organization/health/alert_rules/{alert_rule_id} | Update a health alert rule
+[**updateaprojecthealthalertrule**](DefaultApi.md#updateaprojecthealthalertrule) | **POST** /organization/projects/{project_id}/health/alert_rules/{alert_rule_id} | Update a project health alert rule
+[**updateorganization_ap_ikeysettings**](DefaultApi.md#updateorganization_ap_ikeysettings) | **POST** /organization/api_key_settings | Update organization API key settings
+[**updateorganizationservicetiersettings**](DefaultApi.md#updateorganizationservicetiersettings) | **POST** /organization/service_tier_settings | Update organization service tier settings
 [**updateorganizationspendlimit**](DefaultApi.md#updateorganizationspendlimit) | **POST** /organization/spend_limit | Update organization spend limit
 [**updateprojectservicetiersettings**](DefaultApi.md#updateprojectservicetiersettings) | **POST** /organization/projects/{project_id}/service_tier_settings | Update project service tier settings
 [**updateprojectspendlimit**](DefaultApi.md#updateprojectspendlimit) | **POST** /organization/projects/{project_id}/spend_limit | Update project spend limit
@@ -516,6 +534,40 @@ create_webhook_endpoint().configuration(&configuration).options(&options).call()
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## createahealthalertrule
+
+> models::HealthAlertRuleResource createahealthalertrule(create_health_alert_rule_body, options)
+Create a health alert rule
+
+Create an organization-owned health alert rule.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**create_health_alert_rule_body** | Option<[**CreateHealthAlertRuleBody**](CreateHealthAlertRuleBody.md)> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+createahealthalertrule().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRuleResource**](HealthAlertRuleResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## createan_ap_ikeyforaserviceaccount
 
 > models::ServiceAccountApiKeyBody createan_ap_ikeyforaserviceaccount(project_id, service_account_id, create_project_service_account_api_key_body, options)
@@ -554,7 +606,7 @@ createan_ap_ikeyforaserviceaccount().configuration(&configuration).project_id(..
 
 ## createanexternalstorageconfiguration
 
-> models::ExternalStorageResponse createanexternalstorageconfiguration(create_external_storage_body, options)
+> models::ExternalStorageCreateResource createanexternalstorageconfiguration(create_external_storage_body, options)
 Create an external storage configuration
 
 Register one customer-managed external storage configuration.
@@ -572,7 +624,42 @@ createanexternalstorageconfiguration().configuration(&configuration).create_exte
 
 ### Return type
 
-[**models::ExternalStorageResponse**](ExternalStorageResponse.md)
+[**models::ExternalStorageCreateResource**](ExternalStorageCreateResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## createaprojecthealthalertrule
+
+> models::HealthAlertRuleResource createaprojecthealthalertrule(project_id, create_health_alert_rule_body, options)
+Create a project health alert rule
+
+Create a project-owned health alert rule. Project filters are bound to the URL project.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**create_health_alert_rule_body** | Option<[**CreateHealthAlertRuleBody**](CreateHealthAlertRuleBody.md)> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+createaprojecthealthalertrule().configuration(&configuration).project_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRuleResource**](HealthAlertRuleResource.md)
 
 ### Authorization
 
@@ -826,6 +913,41 @@ delete_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..).
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## deleteahealthalertrule
+
+> models::DeletedHealthAlertRuleResource deleteahealthalertrule(alert_rule_id, expected_version, options)
+Delete a health alert rule
+
+Delete an organization-owned health alert rule using its current version.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_rule_id** | **String** |  | [required] |
+**expected_version** | **i64** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+deleteahealthalertrule().configuration(&configuration).alert_rule_id(..).expected_version(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::DeletedHealthAlertRuleResource**](DeletedHealthAlertRuleResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## deleteanexternalkeyconfigfortheuser_quote_sorganization
 
 > models::ExternalKeyResource deleteanexternalkeyconfigfortheuser_quote_sorganization(external_key_id, options)
@@ -894,6 +1016,42 @@ deleteanexternalstorageconfiguration().configuration(&configuration).external_st
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## deleteaprojecthealthalertrule
+
+> models::DeletedHealthAlertRuleResource deleteaprojecthealthalertrule(alert_rule_id, project_id, expected_version, options)
+Delete a project health alert rule
+
+Delete a project-owned health alert rule using its current version.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_rule_id** | **String** |  | [required] |
+**project_id** | **String** |  | [required] |
+**expected_version** | **i64** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+deleteaprojecthealthalertrule().configuration(&configuration).alert_rule_id(..).project_id(..).expected_version(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::DeletedHealthAlertRuleResource**](DeletedHealthAlertRuleResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## deleteorganizationspendlimit
 
 > models::OrganizationSpendLimitDeletedResource deleteorganizationspendlimit(options)
@@ -948,6 +1106,39 @@ deleteprojectspendlimit().configuration(&configuration).project_id(..).options(&
 ### Return type
 
 [**models::ProjectSpendLimitDeletedResource**](ProjectSpendLimitDeletedResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_organization_profile
+
+> models::TypedOrganizationResource get_organization_profile(options)
+Get organization
+
+Retrieve the organization bound to the Admin API key. Requires organization.read.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+get_organization_profile().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::TypedOrganizationResource**](TypedOrganizationResource.md)
 
 ### Authorization
 
@@ -1493,6 +1684,81 @@ listexternalstorageconfigurations().configuration(&configuration).options(&optio
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## listhealthalertrules
+
+> models::HealthAlertRulePageResource listhealthalertrules(r#type, enabled, limit, page, options)
+List health alert rules
+
+List organization-owned health alert rules. Follow next even when a page has no data.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**r#type** | Option<[**RuleType**](RuleType.md)> |  |  |
+**enabled** | Option<**bool**> |  |  |
+**limit** | Option<**i64**> |  |  |
+**page** | Option<**String**> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+listhealthalertrules().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRulePageResource**](HealthAlertRulePageResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## listprojecthealthalertrules
+
+> models::HealthAlertRulePageResource listprojecthealthalertrules(project_id, r#type, enabled, limit, page, options)
+List project health alert rules
+
+List health alert rules owned by this project. Follow next even when a page has no data.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**r#type** | Option<[**RuleType**](RuleType.md)> |  |  |
+**enabled** | Option<**bool**> |  |  |
+**limit** | Option<**i64**> |  |  |
+**page** | Option<**String**> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+listprojecthealthalertrules().configuration(&configuration).project_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRulePageResource**](HealthAlertRulePageResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## listtheexternalkeyconfigsregisteredontheuser_quote_sorganization
 
 > models::ListExternalKeysResource listtheexternalkeyconfigsregisteredontheuser_quote_sorganization(limit, order, after, purpose, options)
@@ -1781,6 +2047,74 @@ retrieve_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## retrieveahealthalert
+
+> models::HealthAlertResource retrieveahealthalert(alert_id, options)
+Retrieve a health alert
+
+Retrieve an immutable trigger or recovery snapshot, retained for 30 days.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_id** | **String** | The notification ID from the webhook's data.id. | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieveahealthalert().configuration(&configuration).alert_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertResource**](HealthAlertResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieveahealthalertrule
+
+> models::HealthAlertRuleResource retrieveahealthalertrule(alert_rule_id, options)
+Retrieve a health alert rule
+
+Retrieve the current configuration of an organization-owned health alert rule.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_rule_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieveahealthalertrule().configuration(&configuration).alert_rule_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRuleResource**](HealthAlertRuleResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## retrieveanexternalkeyregistration
 
 > models::ExternalKeyResource retrieveanexternalkeyregistration(external_key_id, options)
@@ -1802,6 +2136,142 @@ retrieveanexternalkeyregistration().configuration(&configuration).external_key_i
 ### Return type
 
 [**models::ExternalKeyResource**](ExternalKeyResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieveaprojecthealthalert
+
+> models::HealthAlertResource retrieveaprojecthealthalert(alert_id, project_id, options)
+Retrieve a project health alert
+
+Retrieve a retained notification owned by this project using an organization Admin API key.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_id** | **String** | The notification ID from the webhook's data.id. | [required] |
+**project_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieveaprojecthealthalert().configuration(&configuration).alert_id(..).project_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertResource**](HealthAlertResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieveaprojecthealthalertrule
+
+> models::HealthAlertRuleResource retrieveaprojecthealthalertrule(alert_rule_id, project_id, options)
+Retrieve a project health alert rule
+
+Retrieve the current configuration of a health alert rule owned by this project.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_rule_id** | **String** |  | [required] |
+**project_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieveaprojecthealthalertrule().configuration(&configuration).alert_rule_id(..).project_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRuleResource**](HealthAlertRuleResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieveorganization_ap_ikeysettings
+
+> models::OrganizationApiKeySettingsResource retrieveorganization_ap_ikeysettings(options)
+Retrieve organization API key settings
+
+Retrieve the organization policy for creating new project-attached keys.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieveorganization_ap_ikeysettings().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationApiKeySettingsResource**](OrganizationApiKeySettingsResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## retrieveorganizationservicetiersettings
+
+> models::OrganizationServiceTierSettingsResource retrieveorganizationservicetiersettings(options)
+Retrieve organization service tier settings
+
+Retrieve the enabled tiers for the organization bound to the Admin API key.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieveorganizationservicetiersettings().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationServiceTierSettingsResource**](OrganizationServiceTierSettingsResource.md)
 
 ### Authorization
 
@@ -1919,6 +2389,40 @@ test_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..).op
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## update_organization_profile
+
+> models::TypedOrganizationResource update_organization_profile(update_organization_profile_body, options)
+Update organization
+
+Update the organization bound to the Admin API key. Requires organization.write.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_organization_profile_body** | [**UpdateOrganizationProfileBody**](UpdateOrganizationProfileBody.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+update_organization_profile().configuration(&configuration).update_organization_profile_body(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::TypedOrganizationResource**](TypedOrganizationResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## update_platformworkloadidentityfederationrule
 
 > models::PlatformFederationRule update_platformworkloadidentityfederationrule(workload_identity_provider_id, workload_identity_federation_rule_id, update_platform_workload_identity_federation_rule_body, options)
@@ -2016,6 +2520,145 @@ update_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..).
 ### Authorization
 
 [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## updateahealthalertrule
+
+> models::HealthAlertRuleResource updateahealthalertrule(alert_rule_id, update_health_alert_rule_body, options)
+Update a health alert rule
+
+Update an organization-owned health alert rule using its current version. Omitted fields are preserved.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_rule_id** | **String** |  | [required] |
+**update_health_alert_rule_body** | Option<[**UpdateHealthAlertRuleBody**](UpdateHealthAlertRuleBody.md)> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+updateahealthalertrule().configuration(&configuration).alert_rule_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRuleResource**](HealthAlertRuleResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## updateaprojecthealthalertrule
+
+> models::HealthAlertRuleResource updateaprojecthealthalertrule(alert_rule_id, project_id, update_health_alert_rule_body, options)
+Update a project health alert rule
+
+Update a project-owned health alert rule using its current version. Omitted fields are preserved.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**alert_rule_id** | **String** |  | [required] |
+**project_id** | **String** |  | [required] |
+**update_health_alert_rule_body** | Option<[**UpdateHealthAlertRuleBody**](UpdateHealthAlertRuleBody.md)> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+updateaprojecthealthalertrule().configuration(&configuration).alert_rule_id(..).project_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::HealthAlertRuleResource**](HealthAlertRuleResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## updateorganization_ap_ikeysettings
+
+> models::OrganizationApiKeySettingsResource updateorganization_ap_ikeysettings(update_organization_api_key_settings_body, options)
+Update organization API key settings
+
+Update which project-attached keys can be created. Requires organization.read and organization.write. Omitted key types retain their current policy.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_organization_api_key_settings_body** | [**UpdateOrganizationApiKeySettingsBody**](UpdateOrganizationApiKeySettingsBody.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+updateorganization_ap_ikeysettings().configuration(&configuration).update_organization_api_key_settings_body(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationApiKeySettingsResource**](OrganizationApiKeySettingsResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## updateorganizationservicetiersettings
+
+> models::OrganizationServiceTierSettingsResource updateorganizationservicetiersettings(update_organization_service_tier_settings_body, options)
+Update organization service tier settings
+
+Choose which service tiers requests in this organization can use. Requires organization.read and organization.write. See [`service_tier` in the Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_organization_service_tier_settings_body** | [**UpdateOrganizationServiceTierSettingsBody**](UpdateOrganizationServiceTierSettingsBody.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+updateorganizationservicetiersettings().configuration(&configuration).update_organization_service_tier_settings_body(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationServiceTierSettingsResource**](OrganizationServiceTierSettingsResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
 
 ### HTTP request headers
 

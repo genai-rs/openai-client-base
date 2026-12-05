@@ -59,7 +59,7 @@ pub struct TurnResource {
     /// A customer-safe error. Non-null only for a failed turn.
     #[serde(rename = "error", default)]
     pub error: Option<models::SessionTurnErrorResource>,
-    /// Best-effort token usage for the turn, or null if unknown. Recorded usage may change.
+    /// Best-effort token usage for the turn, or null if unknown. A root turn includes usage from subagent turns attributed to it. A subagent turn reports its own usage. Recorded usage may change.
     #[serde(rename = "usage", default)]
     pub usage: Option<models::TokenUsageResource>,
 }

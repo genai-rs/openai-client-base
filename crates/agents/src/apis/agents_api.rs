@@ -24,6 +24,7 @@ pub enum CreateAgentError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -38,6 +39,7 @@ pub enum CreateAgentAutomationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -52,6 +54,7 @@ pub enum CreateAgentAutomationInvocationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -95,6 +98,7 @@ pub enum CreateAgentEnvironmentTemplateError {
     Status401(models::ErrorResponse2),
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -124,6 +128,49 @@ pub enum CreateAgentSessionEventsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_history_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateHistoryStoreError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_memory_note`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMemoryNoteError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`create_memory_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateMemoryStoreError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -138,6 +185,7 @@ pub enum DeleteAgentError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -152,6 +200,7 @@ pub enum DeleteAgentAutomationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -166,6 +215,7 @@ pub enum DeleteAgentEnvironmentTemplateError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -180,6 +230,7 @@ pub enum DeleteAgentSessionError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -194,6 +245,35 @@ pub enum DeleteAgentSessionArtifactError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_history_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteHistoryStoreError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`delete_memory_note`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteMemoryNoteError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -208,6 +288,7 @@ pub enum GetAgentAutomationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -222,6 +303,7 @@ pub enum GetAgentAutomationInvocationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -236,6 +318,7 @@ pub enum ListAgentAutomationInvocationsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status501(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
@@ -251,6 +334,7 @@ pub enum ListAgentAutomationsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status501(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
@@ -266,6 +350,7 @@ pub enum ListAgentEnvironmentFilesError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -279,6 +364,7 @@ pub enum ListAgentEnvironmentTemplatesError {
     Status401(models::ErrorResponse2),
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -293,6 +379,7 @@ pub enum ListAgentEnvironmentsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -307,6 +394,7 @@ pub enum ListAgentSessionArtifactsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -321,6 +409,7 @@ pub enum ListAgentSessionEventsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -335,6 +424,7 @@ pub enum ListAgentSessionItemsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -349,6 +439,7 @@ pub enum ListAgentSessionSubagentItemsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -363,6 +454,7 @@ pub enum ListAgentSessionSubagentTurnItemsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -377,6 +469,7 @@ pub enum ListAgentSessionSubagentTurnsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -391,6 +484,7 @@ pub enum ListAgentSessionSubagentsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -405,6 +499,7 @@ pub enum ListAgentSessionTracesError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -419,6 +514,7 @@ pub enum ListAgentSessionTurnItemsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -433,6 +529,7 @@ pub enum ListAgentSessionTurnsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -447,6 +544,7 @@ pub enum ListAgentSessionsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -461,6 +559,63 @@ pub enum ListAgentsError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_history_store_sessions`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListHistoryStoreSessionsError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_history_stores`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListHistoryStoresError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_memory_notes`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListMemoryNotesError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_memory_stores`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListMemoryStoresError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -475,6 +630,7 @@ pub enum PauseAgentAutomationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -489,6 +645,7 @@ pub enum ResumeAgentAutomationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -503,6 +660,7 @@ pub enum RetrieveAgentError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -517,6 +675,7 @@ pub enum RetrieveAgentEnvironmentError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -530,6 +689,7 @@ pub enum RetrieveAgentEnvironmentTemplateError {
     Status401(models::ErrorResponse2),
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -544,6 +704,7 @@ pub enum RetrieveAgentSessionError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -558,6 +719,7 @@ pub enum RetrieveAgentSessionArtifactError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -572,6 +734,7 @@ pub enum RetrieveAgentSessionArtifactContentError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -586,6 +749,7 @@ pub enum RetrieveAgentSessionSubagentError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -600,6 +764,7 @@ pub enum RetrieveAgentSessionSubagentTurnError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -614,6 +779,49 @@ pub enum RetrieveAgentSessionTurnError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`retrieve_history_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveHistoryStoreError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`retrieve_memory_note`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveMemoryNoteError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`retrieve_memory_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveMemoryStoreError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -628,6 +836,7 @@ pub enum UpdateAgentError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -642,6 +851,7 @@ pub enum UpdateAgentAutomationError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -656,6 +866,7 @@ pub enum UpdateAgentEnvironmentTemplateError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -670,6 +881,49 @@ pub enum UpdateAgentSessionError {
     Status403(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_history_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateHistoryStoreError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_memory_note`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMemoryNoteError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`update_memory_store`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateMemoryStoreError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
     Status500(models::ErrorResponse2),
     Status503(models::ErrorResponse2),
     UnknownValue(serde_json::Value),
@@ -741,6 +995,9 @@ pub async fn create_agent(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentError::Status500),
@@ -837,6 +1094,9 @@ pub async fn create_agent_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentError::Status500),
@@ -939,6 +1199,9 @@ pub async fn create_agent_automation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationError::Status500),
@@ -1038,6 +1301,9 @@ pub async fn create_agent_automation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationError::Status500),
@@ -1146,6 +1412,9 @@ pub async fn create_agent_automation_invocation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationInvocationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentAutomationInvocationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationInvocationError::Status500),
@@ -1253,6 +1522,9 @@ pub async fn create_agent_automation_invocation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationInvocationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentAutomationInvocationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentAutomationInvocationError::Status500),
@@ -1517,7 +1789,7 @@ where
     }
 }
 
-/// Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular file at the same path. Upload between turns and wait for success before starting the next turn. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
+/// Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes a suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success once their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and wait for all uploads to succeed before sending input. The next turn waits for all accepted files to be installed. If installation fails after a successful upload, the session fails and its error identifies the file. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
 #[bon::builder(state_mod = create_agent_environment_file_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_agent_environment_file(
     configuration: &configuration::Configuration,
@@ -1630,7 +1902,7 @@ where
     }
 }
 
-/// Copies inline bytes or a Files API file into a connected execution environment, replacing an existing regular file at the same path. Upload between turns and wait for success before starting the next turn. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
+/// Writes inline bytes or a Files API file, replacing an existing regular file at the same path. Uploading wakes a suspended session-owned sandbox that supports restore. Early in that restore, uploads can return success once their files are durably saved. Later uploads wait for the sandbox to connect. Upload between turns and wait for all uploads to succeed before sending input. The next turn waits for all accepted files to be installed. If installation fails after a successful upload, the session fails and its error identifies the file. See [environment files](https://developers.openai.com/api/docs/guides/agents-api/environments/files).
 ///
 /// Sends the same request as [`create_agent_environment_file`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1808,6 +2080,9 @@ pub async fn create_agent_environment_template(
             404 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentEnvironmentTemplateError::Status404),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentEnvironmentTemplateError::Status500),
@@ -1908,6 +2183,9 @@ pub async fn create_agent_environment_template_response(
             404 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentEnvironmentTemplateError::Status404),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentEnvironmentTemplateError::Status500),
@@ -2219,6 +2497,9 @@ pub async fn create_agent_session_events(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentSessionEventsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentSessionEventsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentSessionEventsError::Status500),
@@ -2328,6 +2609,9 @@ pub async fn create_agent_session_events_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentSessionEventsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateAgentSessionEventsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(CreateAgentSessionEventsError::Status500),
@@ -2475,6 +2759,626 @@ where
     }
 }
 
+/// Create a history store.
+#[bon::builder(state_mod = create_history_store_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_history_store(
+    configuration: &configuration::Configuration,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HistoryStoreResource, Error<CreateHistoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_store_params = store_params;
+
+    let uri_str = format!("{}/agents/history_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HistoryStoreResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HistoryStoreResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: create_history_store_builder::State> CreateHistoryStoreBuilder<'_, '_, '_, S>
+where
+    S::Configuration: create_history_store_builder::IsSet,
+    S::StoreParams: create_history_store_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HistoryStoreResource, Error<CreateHistoryStoreError>> {
+        self.call_internal().await
+    }
+}
+
+/// Create a history store.
+///
+/// Sends the same request as [`create_history_store`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HistoryStoreResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = create_history_store_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_history_store_response(
+    configuration: &configuration::Configuration,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HistoryStoreResource>, Error<CreateHistoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_store_params = store_params;
+
+    let uri_str = format!("{}/agents/history_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(CreateHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: create_history_store_response_builder::State>
+    CreateHistoryStoreResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: create_history_store_response_builder::IsSet,
+    S::StoreParams: create_history_store_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::HistoryStoreResource>, Error<CreateHistoryStoreError>>
+    {
+        self.call_internal().await
+    }
+}
+
+/// Create a memory note.
+#[bon::builder(state_mod = create_memory_note_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_memory_note(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    create_note_params: &models::CreateNoteParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryNoteResource, Error<CreateMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_body_create_note_params = create_note_params;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_create_note_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryNoteResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryNoteResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: create_memory_note_builder::State> CreateMemoryNoteBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: create_memory_note_builder::IsSet,
+    S::StoreId: create_memory_note_builder::IsSet,
+    S::CreateNoteParams: create_memory_note_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::MemoryNoteResource, Error<CreateMemoryNoteError>> {
+        self.call_internal().await
+    }
+}
+
+/// Create a memory note.
+///
+/// Sends the same request as [`create_memory_note`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryNoteResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = create_memory_note_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_memory_note_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    create_note_params: &models::CreateNoteParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryNoteResource>, Error<CreateMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_body_create_note_params = create_note_params;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_create_note_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: create_memory_note_response_builder::State>
+    CreateMemoryNoteResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: create_memory_note_response_builder::IsSet,
+    S::StoreId: create_memory_note_response_builder::IsSet,
+    S::CreateNoteParams: create_memory_note_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryNoteResource>, Error<CreateMemoryNoteError>> {
+        self.call_internal().await
+    }
+}
+
+/// Create a memory store.
+#[bon::builder(state_mod = create_memory_store_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_memory_store(
+    configuration: &configuration::Configuration,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryStoreResource, Error<CreateMemoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_store_params = store_params;
+
+    let uri_str = format!("{}/agents/memory_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryStoreResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryStoreResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateMemoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: create_memory_store_builder::State> CreateMemoryStoreBuilder<'_, '_, '_, S>
+where
+    S::Configuration: create_memory_store_builder::IsSet,
+    S::StoreParams: create_memory_store_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::MemoryStoreResource, Error<CreateMemoryStoreError>> {
+        self.call_internal().await
+    }
+}
+
+/// Create a memory store.
+///
+/// Sends the same request as [`create_memory_store`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryStoreResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = create_memory_store_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_memory_store_response(
+    configuration: &configuration::Configuration,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryStoreResource>, Error<CreateMemoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_store_params = store_params;
+
+    let uri_str = format!("{}/agents/memory_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateMemoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(CreateMemoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: create_memory_store_response_builder::State> CreateMemoryStoreResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: create_memory_store_response_builder::IsSet,
+    S::StoreParams: create_memory_store_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryStoreResource>, Error<CreateMemoryStoreError>>
+    {
+        self.call_internal().await
+    }
+}
+
 /// Deletes a reusable agent. See [agent configuration](https://developers.openai.com/api/docs/guides/agents-api/configuration).
 #[bon::builder(state_mod = delete_agent_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_agent(
@@ -2544,6 +3448,9 @@ pub async fn delete_agent(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentError::Status500),
@@ -2644,6 +3551,9 @@ pub async fn delete_agent_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentError::Status500),
@@ -2750,6 +3660,9 @@ pub async fn delete_agent_automation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentAutomationError::Status500),
@@ -2853,6 +3766,9 @@ pub async fn delete_agent_automation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentAutomationError::Status500),
@@ -2964,6 +3880,9 @@ pub async fn delete_agent_environment_template(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentEnvironmentTemplateError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentEnvironmentTemplateError::Status500),
@@ -3073,6 +3992,9 @@ pub async fn delete_agent_environment_template_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentEnvironmentTemplateError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentEnvironmentTemplateError::Status500),
@@ -3114,7 +4036,7 @@ where
     }
 }
 
-/// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be cancelled first. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+/// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
 #[bon::builder(state_mod = delete_agent_session_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_agent_session(
     configuration: &configuration::Configuration,
@@ -3183,6 +4105,9 @@ pub async fn delete_agent_session(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentSessionError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionError::Status500),
@@ -3220,7 +4145,7 @@ where
     }
 }
 
-/// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Running execution must be cancelled first. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
+/// Removes a managed agent session from the public API and returns a deletion confirmation. If backend execution has ended, deletion can cancel a still-open public turn and abandon unpublished outputs. Deletion may stop an active turn. If an active turn prevents deletion, cancel it or wait for it to finish, then retry. Physical cleanup may continue asynchronously. See [managing sessions](https://developers.openai.com/api/docs/guides/agents-api/sessions/manage).
 ///
 /// Sends the same request as [`delete_agent_session`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -3285,6 +4210,9 @@ pub async fn delete_agent_session_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentSessionError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionError::Status500),
@@ -3396,6 +4324,9 @@ pub async fn delete_agent_session_artifact(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionArtifactError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentSessionArtifactError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionArtifactError::Status500),
@@ -3507,6 +4438,9 @@ pub async fn delete_agent_session_artifact_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionArtifactError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteAgentSessionArtifactError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(DeleteAgentSessionArtifactError::Status500),
@@ -3545,6 +4479,445 @@ where
         super::ApiResponse<models::DeletedSessionArtifactResource>,
         Error<DeleteAgentSessionArtifactError>,
     > {
+        self.call_internal().await
+    }
+}
+
+/// Delete a history store without deleting its source sessions.
+#[bon::builder(state_mod = delete_history_store_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn delete_history_store(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::DeletedHistoryStoreResource, Error<DeleteHistoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeletedHistoryStoreResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeletedHistoryStoreResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: delete_history_store_builder::State> DeleteHistoryStoreBuilder<'_, '_, '_, S>
+where
+    S::Configuration: delete_history_store_builder::IsSet,
+    S::StoreId: delete_history_store_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeletedHistoryStoreResource, Error<DeleteHistoryStoreError>> {
+        self.call_internal().await
+    }
+}
+
+/// Delete a history store without deleting its source sessions.
+///
+/// Sends the same request as [`delete_history_store`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::DeletedHistoryStoreResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = delete_history_store_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn delete_history_store_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::DeletedHistoryStoreResource>, Error<DeleteHistoryStoreError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(DeleteHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: delete_history_store_response_builder::State>
+    DeleteHistoryStoreResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: delete_history_store_response_builder::IsSet,
+    S::StoreId: delete_history_store_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::DeletedHistoryStoreResource>,
+        Error<DeleteHistoryStoreError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+/// Delete a memory note.
+#[bon::builder(state_mod = delete_memory_note_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn delete_memory_note(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    note_id: &str,
+    expected_revision: i64,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::DeletedMemoryResource, Error<DeleteMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_path_note_id = note_id;
+    let p_query_expected_revision = expected_revision;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes/{note_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id),
+        note_id = crate::apis::urlencode(p_path_note_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    req_builder =
+        req_builder.query(&[("expected_revision", &p_query_expected_revision.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeletedMemoryResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeletedMemoryResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: delete_memory_note_builder::State> DeleteMemoryNoteBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: delete_memory_note_builder::IsSet,
+    S::StoreId: delete_memory_note_builder::IsSet,
+    S::NoteId: delete_memory_note_builder::IsSet,
+    S::ExpectedRevision: delete_memory_note_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::DeletedMemoryResource, Error<DeleteMemoryNoteError>> {
+        self.call_internal().await
+    }
+}
+
+/// Delete a memory note.
+///
+/// Sends the same request as [`delete_memory_note`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::DeletedMemoryResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = delete_memory_note_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn delete_memory_note_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    note_id: &str,
+    expected_revision: i64,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::DeletedMemoryResource>, Error<DeleteMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_path_note_id = note_id;
+    let p_query_expected_revision = expected_revision;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes/{note_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id),
+        note_id = crate::apis::urlencode(p_path_note_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    req_builder =
+        req_builder.query(&[("expected_revision", &p_query_expected_revision.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(DeleteMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: delete_memory_note_response_builder::State>
+    DeleteMemoryNoteResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: delete_memory_note_response_builder::IsSet,
+    S::StoreId: delete_memory_note_response_builder::IsSet,
+    S::NoteId: delete_memory_note_response_builder::IsSet,
+    S::ExpectedRevision: delete_memory_note_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::DeletedMemoryResource>, Error<DeleteMemoryNoteError>>
+    {
         self.call_internal().await
     }
 }
@@ -3618,6 +4991,9 @@ pub async fn get_agent_automation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationError::Status500),
@@ -3718,6 +5094,9 @@ pub async fn get_agent_automation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationError::Status500),
@@ -3829,6 +5208,9 @@ pub async fn get_agent_automation_invocation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationInvocationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentAutomationInvocationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationInvocationError::Status500),
@@ -3940,6 +5322,9 @@ pub async fn get_agent_automation_invocation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationInvocationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentAutomationInvocationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(GetAgentAutomationInvocationError::Status500),
@@ -4069,6 +5454,9 @@ pub async fn list_agent_automation_invocations(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationInvocationsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentAutomationInvocationsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationInvocationsError::Status500),
@@ -4196,6 +5584,9 @@ pub async fn list_agent_automation_invocations_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationInvocationsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentAutomationInvocationsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationInvocationsError::Status500),
@@ -4323,6 +5714,9 @@ pub async fn list_agent_automations(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentAutomationsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationsError::Status500),
@@ -4444,6 +5838,9 @@ pub async fn list_agent_automations_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentAutomationsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentAutomationsError::Status500),
@@ -4576,6 +5973,9 @@ pub async fn list_agent_environment_files(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentFilesError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentEnvironmentFilesError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentFilesError::Status500),
@@ -4702,6 +6102,9 @@ pub async fn list_agent_environment_files_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentFilesError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentEnvironmentFilesError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentFilesError::Status500),
@@ -4818,6 +6221,9 @@ pub async fn list_agent_environment_templates(
             404 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentTemplatesError::Status404),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentEnvironmentTemplatesError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentTemplatesError::Status500),
@@ -4930,6 +6336,9 @@ pub async fn list_agent_environment_templates_response(
             404 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentTemplatesError::Status404),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentEnvironmentTemplatesError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentTemplatesError::Status500),
@@ -5053,6 +6462,9 @@ pub async fn list_agent_environments(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentEnvironmentsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentsError::Status500),
@@ -5171,6 +6583,9 @@ pub async fn list_agent_environments_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentEnvironmentsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentEnvironmentsError::Status500),
@@ -5300,6 +6715,9 @@ pub async fn list_agent_session_artifacts(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionArtifactsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionArtifactsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionArtifactsError::Status500),
@@ -5426,6 +6844,9 @@ pub async fn list_agent_session_artifacts_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionArtifactsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionArtifactsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionArtifactsError::Status500),
@@ -5533,6 +6954,9 @@ pub async fn list_agent_session_events(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionEventsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionEventsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionEventsError::Status500),
@@ -5666,6 +7090,9 @@ pub async fn list_agent_session_items(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionItemsError::Status500),
@@ -5784,6 +7211,9 @@ pub async fn list_agent_session_items_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionItemsError::Status500),
@@ -5912,6 +7342,9 @@ pub async fn list_agent_session_subagent_items(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentItemsError::Status500),
@@ -6037,6 +7470,9 @@ pub async fn list_agent_session_subagent_items_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentItemsError::Status500),
@@ -6169,6 +7605,9 @@ pub async fn list_agent_session_subagent_turn_items(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentTurnItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnItemsError::Status500),
@@ -6299,6 +7738,9 @@ pub async fn list_agent_session_subagent_turn_items_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentTurnItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnItemsError::Status500),
@@ -6429,6 +7871,9 @@ pub async fn list_agent_session_subagent_turns(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentTurnsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnsError::Status500),
@@ -6554,6 +7999,9 @@ pub async fn list_agent_session_subagent_turns_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentTurnsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentTurnsError::Status500),
@@ -6680,6 +8128,9 @@ pub async fn list_agent_session_subagents(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentsError::Status500),
@@ -6802,6 +8253,9 @@ pub async fn list_agent_session_subagents_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionSubagentsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionSubagentsError::Status500),
@@ -6843,7 +8297,7 @@ where
     }
 }
 
-/// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped. Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response are limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+/// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a `trace_too_large` error.
 #[bon::builder(state_mod = list_agent_session_traces_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_agent_session_traces(
     configuration: &configuration::Configuration,
@@ -6927,6 +8381,9 @@ pub async fn list_agent_session_traces(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTracesError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionTracesError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTracesError::Status500),
@@ -6964,7 +8421,7 @@ where
     }
 }
 
-/// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped. Each page returns data available when read; it does not wait for late traces. Trace reads and the JSON response are limited to 16 MiB per request. If the limit is exceeded, request fewer traces.
+/// Lists published root-turn traces as OTLP JSON, ordered by turn creation time and ID. Unpublished traces are skipped. Each page returns data available when read; it does not wait for late traces. Pages may contain fewer traces than requested to fit the 16 MiB response limit. When `has_more` is true, pass `last_id` as `after` to continue. If the first trace exceeds 16 MiB before conversion or cannot fit on a page by itself, the API returns a `trace_too_large` error.
 ///
 /// Sends the same request as [`list_agent_session_traces`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -7045,6 +8502,9 @@ pub async fn list_agent_session_traces_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTracesError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionTracesError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTracesError::Status500),
@@ -7173,6 +8633,9 @@ pub async fn list_agent_session_turn_items(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionTurnItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnItemsError::Status500),
@@ -7298,6 +8761,9 @@ pub async fn list_agent_session_turn_items_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnItemsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionTurnItemsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnItemsError::Status500),
@@ -7424,6 +8890,9 @@ pub async fn list_agent_session_turns(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionTurnsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnsError::Status500),
@@ -7542,6 +9011,9 @@ pub async fn list_agent_session_turns_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionTurnsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionTurnsError::Status500),
@@ -7674,6 +9146,9 @@ pub async fn list_agent_sessions(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionsError::Status500),
@@ -7795,6 +9270,9 @@ pub async fn list_agent_sessions_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentSessionsError::Status500),
@@ -7911,6 +9389,9 @@ pub async fn list_agents(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentsError::Status500),
@@ -8019,6 +9500,9 @@ pub async fn list_agents_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentsError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ListAgentsError::Status500),
@@ -8051,6 +9535,890 @@ where
     pub async fn call(
         self,
     ) -> Result<super::ApiResponse<models::AgentListResource>, Error<ListAgentsError>> {
+        self.call_internal().await
+    }
+}
+
+/// List sessions enrolled in a history store.
+#[bon::builder(state_mod = list_history_store_sessions_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_history_store_sessions(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HistoryStoreSessionList, Error<ListHistoryStoreSessionsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}/sessions",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HistoryStoreSessionList`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HistoryStoreSessionList`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListHistoryStoreSessionsError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_history_store_sessions_builder::State>
+    ListHistoryStoreSessionsBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: list_history_store_sessions_builder::IsSet,
+    S::StoreId: list_history_store_sessions_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HistoryStoreSessionList, Error<ListHistoryStoreSessionsError>> {
+        self.call_internal().await
+    }
+}
+
+/// List sessions enrolled in a history store.
+///
+/// Sends the same request as [`list_history_store_sessions`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HistoryStoreSessionList` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = list_history_store_sessions_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_history_store_sessions_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HistoryStoreSessionList>, Error<ListHistoryStoreSessionsError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}/sessions",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListHistoryStoreSessionsError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoreSessionsError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_history_store_sessions_response_builder::State>
+    ListHistoryStoreSessionsResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: list_history_store_sessions_response_builder::IsSet,
+    S::StoreId: list_history_store_sessions_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HistoryStoreSessionList>,
+        Error<ListHistoryStoreSessionsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+/// List history stores.
+#[bon::builder(state_mod = list_history_stores_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_history_stores(
+    configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HistoryStoreList, Error<ListHistoryStoresError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!("{}/agents/history_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HistoryStoreList`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HistoryStoreList`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListHistoryStoresError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_history_stores_builder::State> ListHistoryStoresBuilder<'_, '_, '_, S>
+where
+    S::Configuration: list_history_stores_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::HistoryStoreList, Error<ListHistoryStoresError>> {
+        self.call_internal().await
+    }
+}
+
+/// List history stores.
+///
+/// Sends the same request as [`list_history_stores`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HistoryStoreList` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = list_history_stores_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_history_stores_response(
+    configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HistoryStoreList>, Error<ListHistoryStoresError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!("{}/agents/history_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListHistoryStoresError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListHistoryStoresError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_history_stores_response_builder::State> ListHistoryStoresResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: list_history_stores_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::HistoryStoreList>, Error<ListHistoryStoresError>> {
+        self.call_internal().await
+    }
+}
+
+/// List memory notes.
+#[bon::builder(state_mod = list_memory_notes_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_memory_notes(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    limit: Option<i64>,
+    after: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryNoteList, Error<ListMemoryNotesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_query_limit = limit;
+    let p_query_after = after;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryNoteList`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryNoteList`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListMemoryNotesError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_memory_notes_builder::State> ListMemoryNotesBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: list_memory_notes_builder::IsSet,
+    S::StoreId: list_memory_notes_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::MemoryNoteList, Error<ListMemoryNotesError>> {
+        self.call_internal().await
+    }
+}
+
+/// List memory notes.
+///
+/// Sends the same request as [`list_memory_notes`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryNoteList` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = list_memory_notes_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_memory_notes_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    limit: Option<i64>,
+    after: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryNoteList>, Error<ListMemoryNotesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_query_limit = limit;
+    let p_query_after = after;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListMemoryNotesError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryNotesError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_memory_notes_response_builder::State> ListMemoryNotesResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: list_memory_notes_response_builder::IsSet,
+    S::StoreId: list_memory_notes_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryNoteList>, Error<ListMemoryNotesError>> {
+        self.call_internal().await
+    }
+}
+
+/// List memory stores.
+#[bon::builder(state_mod = list_memory_stores_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_memory_stores(
+    configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryStoreList, Error<ListMemoryStoresError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!("{}/agents/memory_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryStoreList`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryStoreList`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListMemoryStoresError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_memory_stores_builder::State> ListMemoryStoresBuilder<'_, '_, '_, S>
+where
+    S::Configuration: list_memory_stores_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::MemoryStoreList, Error<ListMemoryStoresError>> {
+        self.call_internal().await
+    }
+}
+
+/// List memory stores.
+///
+/// Sends the same request as [`list_memory_stores`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryStoreList` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = list_memory_stores_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_memory_stores_response(
+    configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryStoreList>, Error<ListMemoryStoresError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!("{}/agents/memory_stores", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListMemoryStoresError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListMemoryStoresError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_memory_stores_response_builder::State> ListMemoryStoresResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: list_memory_stores_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryStoreList>, Error<ListMemoryStoresError>> {
         self.call_internal().await
     }
 }
@@ -8124,6 +10492,9 @@ pub async fn pause_agent_automation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(PauseAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(PauseAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(PauseAgentAutomationError::Status500),
@@ -8226,6 +10597,9 @@ pub async fn pause_agent_automation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(PauseAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(PauseAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(PauseAgentAutomationError::Status500),
@@ -8334,6 +10708,9 @@ pub async fn resume_agent_automation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ResumeAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ResumeAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ResumeAgentAutomationError::Status500),
@@ -8436,6 +10813,9 @@ pub async fn resume_agent_automation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(ResumeAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ResumeAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(ResumeAgentAutomationError::Status500),
@@ -8544,6 +10924,9 @@ pub async fn retrieve_agent(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentError::Status500),
@@ -8644,6 +11027,9 @@ pub async fn retrieve_agent_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentError::Status500),
@@ -8750,6 +11136,9 @@ pub async fn retrieve_agent_environment(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentEnvironmentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentError::Status500),
@@ -8855,6 +11244,9 @@ pub async fn retrieve_agent_environment_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentEnvironmentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentError::Status500),
@@ -8962,6 +11354,9 @@ pub async fn retrieve_agent_environment_template(
             404 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentTemplateError::Status404),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentTemplateError::Status500),
@@ -9066,6 +11461,9 @@ pub async fn retrieve_agent_environment_template_response(
             404 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentTemplateError::Status404),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentEnvironmentTemplateError::Status500),
@@ -9176,6 +11574,9 @@ pub async fn retrieve_agent_session(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionError::Status500),
@@ -9276,6 +11677,9 @@ pub async fn retrieve_agent_session_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionError::Status500),
@@ -9386,6 +11790,9 @@ pub async fn retrieve_agent_session_artifact(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionArtifactError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionArtifactError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionArtifactError::Status500),
@@ -9496,6 +11903,9 @@ pub async fn retrieve_agent_session_artifact_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionArtifactError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionArtifactError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionArtifactError::Status500),
@@ -9599,6 +12009,9 @@ pub async fn retrieve_agent_session_artifact_content(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionArtifactContentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionArtifactContentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionArtifactContentError::Status500),
@@ -9710,6 +12123,9 @@ pub async fn retrieve_agent_session_subagent(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionSubagentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentError::Status500),
@@ -9818,6 +12234,9 @@ pub async fn retrieve_agent_session_subagent_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionSubagentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentError::Status500),
@@ -9935,6 +12354,9 @@ pub async fn retrieve_agent_session_subagent_turn(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentTurnError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionSubagentTurnError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentTurnError::Status500),
@@ -10047,6 +12469,9 @@ pub async fn retrieve_agent_session_subagent_turn_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentTurnError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionSubagentTurnError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionSubagentTurnError::Status500),
@@ -10162,6 +12587,9 @@ pub async fn retrieve_agent_session_turn(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionTurnError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionTurnError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionTurnError::Status500),
@@ -10267,6 +12695,9 @@ pub async fn retrieve_agent_session_turn_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionTurnError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveAgentSessionTurnError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(RetrieveAgentSessionTurnError::Status500),
@@ -10302,6 +12733,642 @@ where
     pub async fn call(
         self,
     ) -> Result<super::ApiResponse<models::TurnResource>, Error<RetrieveAgentSessionTurnError>>
+    {
+        self.call_internal().await
+    }
+}
+
+/// Retrieve a history store.
+#[bon::builder(state_mod = retrieve_history_store_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_history_store(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HistoryStoreResource, Error<RetrieveHistoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HistoryStoreResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HistoryStoreResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: retrieve_history_store_builder::State> RetrieveHistoryStoreBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieve_history_store_builder::IsSet,
+    S::StoreId: retrieve_history_store_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HistoryStoreResource, Error<RetrieveHistoryStoreError>> {
+        self.call_internal().await
+    }
+}
+
+/// Retrieve a history store.
+///
+/// Sends the same request as [`retrieve_history_store`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HistoryStoreResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieve_history_store_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_history_store_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HistoryStoreResource>, Error<RetrieveHistoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: retrieve_history_store_response_builder::State>
+    RetrieveHistoryStoreResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieve_history_store_response_builder::IsSet,
+    S::StoreId: retrieve_history_store_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::HistoryStoreResource>, Error<RetrieveHistoryStoreError>>
+    {
+        self.call_internal().await
+    }
+}
+
+/// Retrieve a memory note.
+#[bon::builder(state_mod = retrieve_memory_note_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_memory_note(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    note_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryNoteResource, Error<RetrieveMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_path_note_id = note_id;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes/{note_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id),
+        note_id = crate::apis::urlencode(p_path_note_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryNoteResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryNoteResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: retrieve_memory_note_builder::State> RetrieveMemoryNoteBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: retrieve_memory_note_builder::IsSet,
+    S::StoreId: retrieve_memory_note_builder::IsSet,
+    S::NoteId: retrieve_memory_note_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::MemoryNoteResource, Error<RetrieveMemoryNoteError>> {
+        self.call_internal().await
+    }
+}
+
+/// Retrieve a memory note.
+///
+/// Sends the same request as [`retrieve_memory_note`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryNoteResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieve_memory_note_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_memory_note_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    note_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryNoteResource>, Error<RetrieveMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_path_note_id = note_id;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes/{note_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id),
+        note_id = crate::apis::urlencode(p_path_note_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: retrieve_memory_note_response_builder::State>
+    RetrieveMemoryNoteResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: retrieve_memory_note_response_builder::IsSet,
+    S::StoreId: retrieve_memory_note_response_builder::IsSet,
+    S::NoteId: retrieve_memory_note_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryNoteResource>, Error<RetrieveMemoryNoteError>>
+    {
+        self.call_internal().await
+    }
+}
+
+/// Retrieve a memory store.
+#[bon::builder(state_mod = retrieve_memory_store_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_memory_store(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryStoreResource, Error<RetrieveMemoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryStoreResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryStoreResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveMemoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: retrieve_memory_store_builder::State> RetrieveMemoryStoreBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieve_memory_store_builder::IsSet,
+    S::StoreId: retrieve_memory_store_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::MemoryStoreResource, Error<RetrieveMemoryStoreError>> {
+        self.call_internal().await
+    }
+}
+
+/// Retrieve a memory store.
+///
+/// Sends the same request as [`retrieve_memory_store`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryStoreResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieve_memory_store_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_memory_store_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryStoreResource>, Error<RetrieveMemoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveMemoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveMemoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: retrieve_memory_store_response_builder::State>
+    RetrieveMemoryStoreResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieve_memory_store_response_builder::IsSet,
+    S::StoreId: retrieve_memory_store_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryStoreResource>, Error<RetrieveMemoryStoreError>>
     {
         self.call_internal().await
     }
@@ -10379,6 +13446,9 @@ pub async fn update_agent(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentError::Status500),
@@ -10482,6 +13552,9 @@ pub async fn update_agent_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentError::Status500),
@@ -10591,6 +13664,9 @@ pub async fn update_agent_automation(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentAutomationError::Status500),
@@ -10697,6 +13773,9 @@ pub async fn update_agent_automation_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentAutomationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentAutomationError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentAutomationError::Status500),
@@ -10809,6 +13888,9 @@ pub async fn update_agent_environment_template(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentEnvironmentTemplateError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentEnvironmentTemplateError::Status500),
@@ -10919,6 +14001,9 @@ pub async fn update_agent_environment_template_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentEnvironmentTemplateError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentEnvironmentTemplateError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentEnvironmentTemplateError::Status500),
@@ -11032,6 +14117,9 @@ pub async fn update_agent_session(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentSessionError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentSessionError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentSessionError::Status500),
@@ -11135,6 +14223,9 @@ pub async fn update_agent_session_response(
             409 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentSessionError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateAgentSessionError::Status429),
             500 => serde_json::from_str(&content)
                 .ok()
                 .map(UpdateAgentSessionError::Status500),
@@ -11169,6 +14260,663 @@ where
     pub async fn call(
         self,
     ) -> Result<super::ApiResponse<models::SessionResource>, Error<UpdateAgentSessionError>> {
+        self.call_internal().await
+    }
+}
+
+/// Update a history store name or metadata.
+#[bon::builder(state_mod = update_history_store_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_history_store(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HistoryStoreResource, Error<UpdateHistoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_body_store_params = store_params;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HistoryStoreResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HistoryStoreResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: update_history_store_builder::State> UpdateHistoryStoreBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: update_history_store_builder::IsSet,
+    S::StoreId: update_history_store_builder::IsSet,
+    S::StoreParams: update_history_store_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HistoryStoreResource, Error<UpdateHistoryStoreError>> {
+        self.call_internal().await
+    }
+}
+
+/// Update a history store name or metadata.
+///
+/// Sends the same request as [`update_history_store`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HistoryStoreResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = update_history_store_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_history_store_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HistoryStoreResource>, Error<UpdateHistoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_body_store_params = store_params;
+
+    let uri_str = format!(
+        "{}/agents/history_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateHistoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateHistoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: update_history_store_response_builder::State>
+    UpdateHistoryStoreResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: update_history_store_response_builder::IsSet,
+    S::StoreId: update_history_store_response_builder::IsSet,
+    S::StoreParams: update_history_store_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::HistoryStoreResource>, Error<UpdateHistoryStoreError>>
+    {
+        self.call_internal().await
+    }
+}
+
+/// Update a memory note.
+#[bon::builder(state_mod = update_memory_note_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_memory_note(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    note_id: &str,
+    update_note_params: &models::UpdateNoteParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryNoteResource, Error<UpdateMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_path_note_id = note_id;
+    let p_body_update_note_params = update_note_params;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes/{note_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id),
+        note_id = crate::apis::urlencode(p_path_note_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_note_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryNoteResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryNoteResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: update_memory_note_builder::State> UpdateMemoryNoteBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: update_memory_note_builder::IsSet,
+    S::StoreId: update_memory_note_builder::IsSet,
+    S::NoteId: update_memory_note_builder::IsSet,
+    S::UpdateNoteParams: update_memory_note_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::MemoryNoteResource, Error<UpdateMemoryNoteError>> {
+        self.call_internal().await
+    }
+}
+
+/// Update a memory note.
+///
+/// Sends the same request as [`update_memory_note`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryNoteResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = update_memory_note_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_memory_note_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    note_id: &str,
+    update_note_params: &models::UpdateNoteParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryNoteResource>, Error<UpdateMemoryNoteError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_path_note_id = note_id;
+    let p_body_update_note_params = update_note_params;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}/notes/{note_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id),
+        note_id = crate::apis::urlencode(p_path_note_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_note_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateMemoryNoteError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryNoteError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: update_memory_note_response_builder::State>
+    UpdateMemoryNoteResponseBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: update_memory_note_response_builder::IsSet,
+    S::StoreId: update_memory_note_response_builder::IsSet,
+    S::NoteId: update_memory_note_response_builder::IsSet,
+    S::UpdateNoteParams: update_memory_note_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryNoteResource>, Error<UpdateMemoryNoteError>> {
+        self.call_internal().await
+    }
+}
+
+/// Update a memory store.
+#[bon::builder(state_mod = update_memory_store_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_memory_store(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::MemoryStoreResource, Error<UpdateMemoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_body_store_params = store_params;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::MemoryStoreResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::MemoryStoreResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateMemoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: update_memory_store_builder::State> UpdateMemoryStoreBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: update_memory_store_builder::IsSet,
+    S::StoreId: update_memory_store_builder::IsSet,
+    S::StoreParams: update_memory_store_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<models::MemoryStoreResource, Error<UpdateMemoryStoreError>> {
+        self.call_internal().await
+    }
+}
+
+/// Update a memory store.
+///
+/// Sends the same request as [`update_memory_store`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::MemoryStoreResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = update_memory_store_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_memory_store_response(
+    configuration: &configuration::Configuration,
+    store_id: &str,
+    store_params: &models::StoreParams,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::MemoryStoreResource>, Error<UpdateMemoryStoreError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_store_id = store_id;
+    let p_body_store_params = store_params;
+
+    let uri_str = format!(
+        "{}/agents/memory_stores/{store_id}",
+        configuration.base_path,
+        store_id = crate::apis::urlencode(p_path_store_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_store_params);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateMemoryStoreError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateMemoryStoreError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: update_memory_store_response_builder::State>
+    UpdateMemoryStoreResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: update_memory_store_response_builder::IsSet,
+    S::StoreId: update_memory_store_response_builder::IsSet,
+    S::StoreParams: update_memory_store_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::MemoryStoreResource>, Error<UpdateMemoryStoreError>>
+    {
         self.call_internal().await
     }
 }

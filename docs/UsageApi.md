@@ -163,7 +163,7 @@ Name | Type | Description  | Required | Notes
 **api_key_ids** | Option<**Vec<String>**> | Return only usage for these API keys. |  |
 **models** | Option<**Vec<String>**> | Return only usage for these models. |  |
 **batch** | Option<**bool**> | If `true`, return batch jobs only. If `false`, return non-batch jobs only. By default, return both.  |  |
-**group_by** | Option<**Vec<String>**> | Group the usage data by the specified fields. Support fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. |  |
+**group_by** | Option<**Vec<String>**> | Group the usage data by the specified fields. Supported fields include `project_id`, `user_id`, `api_key_id`, `model`, `batch`, `service_tier`, `api_source`, `completion_window` or any combination of them. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Completion window is separate from `service_tier`; Batch's 24h window and legacy Flex scheduling are not included. Keep the same grouping and filters when following `next_page`. |  |
 **limit** | Option<**i64**> | Specifies the number of buckets to return. - `bucket_width=1d`: default: 7, max: 31 - `bucket_width=1h`: default: 24, max: 168 - `bucket_width=1m`: default: 60, max: 1440  |  |
 **page** | Option<**String**> | A cursor for use in pagination. Corresponding to the `next_page` field from the previous response. |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
@@ -190,7 +190,7 @@ usage_completions().configuration(&configuration).start_time(..).options(&option
 
 ## usage_costs
 
-> models::UsageResponse usage_costs(start_time, end_time, bucket_width, project_ids, api_key_ids, line_items, group_by, limit, page, options)
+> models::PublicOrganizationCostsResource usage_costs(start_time, end_time, bucket_width, project_ids, api_key_ids, line_items, group_by, limit, page, options)
 Costs
 
 Get costs details for the organization.
@@ -205,7 +205,7 @@ Name | Type | Description  | Required | Notes
 **project_ids** | Option<**Vec<String>**> | Return only costs for these projects. |  |
 **api_key_ids** | Option<**Vec<String>**> | Return only costs for these API keys. |  |
 **line_items** | Option<**Vec<String>**> | Return only costs for these exact line item names. Each value must match the complete `line_item` value, for example `gpt-6.2-astra, input_tokens`. |  |
-**group_by** | Option<**Vec<String>**> | Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, and `api_source`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. |  |
+**group_by** | Option<**Vec<String>**> | Group the costs by the specified fields. Supported fields include `project_id`, `user_id`, `line_item`, `api_key_id`, `api_source`, and `completion_window`. Support for combining `user_id` with `project_id` grouping or the `project_ids` filter depends on the organization and requested time range. Unsupported combinations return HTTP 400. When grouped by `api_source`, results use `agents_api` for attributed Agents API activity and `unlabeled` for all other activity. Without source grouping, `api_source` is null. When grouped by `completion_window`, results use `2h`, `8h`, or `unlabeled` when no known or applicable window is available. Without window grouping, `completion_window` is null. Unlabeled does not imply Standard traffic. The field may be omitted when completion-window reporting is unavailable. Batch's 24h window and legacy Flex scheduling are not included. Existing line item names and exact-name filters are unchanged. Keep the same grouping and filters when following `next_page`. |  |
 **limit** | Option<**i64**> | A limit on the number of buckets to be returned. Limit can range between 1 and 180, and the default is 7.  Defaults to `7`. |  |[default to 7]
 **page** | Option<**String**> | A cursor for use in pagination. Corresponding to the `next_page` field from the previous response. |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
@@ -216,7 +216,7 @@ usage_costs().configuration(&configuration).start_time(..).options(&options).cal
 
 ### Return type
 
-[**models::UsageResponse**](UsageResponse.md)
+[**models::PublicOrganizationCostsResource**](PublicOrganizationCostsResource.md)
 
 ### Authorization
 

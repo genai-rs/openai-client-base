@@ -1862,7 +1862,7 @@ where
     }
 }
 
-/// Returns a list of API keys in the project.
+/// Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering, which can include expired keys.  Status-filtered lists may take time to reflect changes, including revocations. Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained metadata, use the retrieve endpoint with `include_disabled=true`. Keys whose owner or redacted value is no longer retained are omitted.
 #[bon::builder(state_mod = list_project_api_keys_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_project_api_keys(
     configuration: &configuration::Configuration,
@@ -1870,6 +1870,7 @@ pub async fn list_project_api_keys(
     limit: Option<i64>,
     after: Option<&str>,
     owner_project_access: Option<&str>,
+    status: Option<models::ProjectApiKeyStatusFilter>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
 ) -> Result<models::ProjectApiKeyListResponse, Error<ListProjectApiKeysError>> {
     // add a prefix to parameters to efficiently prevent name collisions
@@ -1877,6 +1878,7 @@ pub async fn list_project_api_keys(
     let p_query_limit = limit;
     let p_query_after = after;
     let p_query_owner_project_access = owner_project_access;
+    let p_query_status = status;
 
     let uri_str = format!(
         "{}/organization/projects/{project_id}/api_keys",
@@ -1895,6 +1897,9 @@ pub async fn list_project_api_keys(
     }
     if let Some(ref param_value) = p_query_owner_project_access {
         req_builder = req_builder.query(&[("owner_project_access", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_status {
+        req_builder = req_builder.query(&[("status", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder =
@@ -1974,7 +1979,7 @@ where
     }
 }
 
-/// Returns a list of API keys in the project.
+/// Returns a list of API keys in the project. Use `status` to list active, inactive, or all retained keys. Inactive keys include expired, disabled, and revoked keys. Omitting `status` preserves the existing results and ordering, which can include expired keys.  Status-filtered lists may take time to reflect changes, including revocations. Keep filters unchanged between pages; each page is a separate read. To check a known key's current retained metadata, use the retrieve endpoint with `include_disabled=true`. Keys whose owner or redacted value is no longer retained are omitted.
 ///
 /// Sends the same request as [`list_project_api_keys`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1987,6 +1992,7 @@ pub async fn list_project_api_keys_response(
     limit: Option<i64>,
     after: Option<&str>,
     owner_project_access: Option<&str>,
+    status: Option<models::ProjectApiKeyStatusFilter>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
 ) -> Result<super::ApiResponse<models::ProjectApiKeyListResponse>, Error<ListProjectApiKeysError>> {
     // add a prefix to parameters to efficiently prevent name collisions
@@ -1994,6 +2000,7 @@ pub async fn list_project_api_keys_response(
     let p_query_limit = limit;
     let p_query_after = after;
     let p_query_owner_project_access = owner_project_access;
+    let p_query_status = status;
 
     let uri_str = format!(
         "{}/organization/projects/{project_id}/api_keys",
@@ -2012,6 +2019,9 @@ pub async fn list_project_api_keys_response(
     }
     if let Some(ref param_value) = p_query_owner_project_access {
         req_builder = req_builder.query(&[("owner_project_access", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_status {
+        req_builder = req_builder.query(&[("status", &param_value.to_string())]);
     }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder =
@@ -3523,17 +3533,19 @@ where
     }
 }
 
-/// Retrieves an API key in the project.
+/// Retrieves an API key's current retained metadata in the project.  Set `include_disabled=true` to retrieve disabled or revoked keys, or active keys whose owners have lost project access. Revoked keys return `status: \"inactive\"`. Without this option, existing not-found responses are preserved. Keys whose owner or redacted value is no longer retained return `404` even when `include_disabled=true`.
 #[bon::builder(state_mod = retrieve_project_api_key_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn retrieve_project_api_key(
     configuration: &configuration::Configuration,
     project_id: &str,
     api_key_id: &str,
+    include_disabled: Option<bool>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
 ) -> Result<models::ProjectApiKey, Error<RetrieveProjectApiKeyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_project_id = project_id;
     let p_path_api_key_id = api_key_id;
+    let p_query_include_disabled = include_disabled;
 
     let uri_str = format!(
         "{}/organization/projects/{project_id}/api_keys/{api_key_id}",
@@ -3545,6 +3557,9 @@ pub async fn retrieve_project_api_key(
         .client
         .request(timvw_rust_runtime::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_include_disabled {
+        req_builder = req_builder.query(&[("include_disabled", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder =
             req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
@@ -3622,7 +3637,7 @@ where
     }
 }
 
-/// Retrieves an API key in the project.
+/// Retrieves an API key's current retained metadata in the project.  Set `include_disabled=true` to retrieve disabled or revoked keys, or active keys whose owners have lost project access. Revoked keys return `status: \"inactive\"`. Without this option, existing not-found responses are preserved. Keys whose owner or redacted value is no longer retained return `404` even when `include_disabled=true`.
 ///
 /// Sends the same request as [`retrieve_project_api_key`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -3633,11 +3648,13 @@ pub async fn retrieve_project_api_key_response(
     configuration: &configuration::Configuration,
     project_id: &str,
     api_key_id: &str,
+    include_disabled: Option<bool>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
 ) -> Result<super::ApiResponse<models::ProjectApiKey>, Error<RetrieveProjectApiKeyError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_path_project_id = project_id;
     let p_path_api_key_id = api_key_id;
+    let p_query_include_disabled = include_disabled;
 
     let uri_str = format!(
         "{}/organization/projects/{project_id}/api_keys/{api_key_id}",
@@ -3649,6 +3666,9 @@ pub async fn retrieve_project_api_key_response(
         .client
         .request(timvw_rust_runtime::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_include_disabled {
+        req_builder = req_builder.query(&[("include_disabled", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder =
             req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
@@ -4321,7 +4341,7 @@ where
     }
 }
 
-/// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned key. Requires permission to write project API keys.  Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay unchanged; neither field accepts `null`. Both changes are saved together.  `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions, subject to the owner's effective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only access or specific scopes such as `[\"api.files.read\"]` for restricted access. This does not change user or service-account roles or grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits.  Provide `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's and project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new request. The response contains only the redacted key, not its secret.
+/// Updates the scopes, expiration, or monthly hard spend limit of an existing project API key, including keys owned by service accounts. Requires permission to write project API keys.  Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`. Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.  `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions, subject to the owner's effective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only access or specific scopes such as `[\"api.files.read\"]` for restricted access. This does not change user or service-account roles or grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits.  Provide `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's and project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new request. The response contains only the redacted key, not its secret.
 #[bon::builder(state_mod = update_project_api_key_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn update_project_api_key(
     configuration: &configuration::Configuration,
@@ -4424,7 +4444,7 @@ where
     }
 }
 
-/// Updates the scopes and/or expiration of an existing API key in the project, including a service-account-owned key. Requires permission to write project API keys.  Provide at least one of `scopes` or `expires_in_seconds`. Omitted fields stay unchanged; neither field accepts `null`. Both changes are saved together.  `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions, subject to the owner's effective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only access or specific scopes such as `[\"api.files.read\"]` for restricted access. This does not change user or service-account roles or grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits.  Provide `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's and project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new request. The response contains only the redacted key, not its secret.
+/// Updates the scopes, expiration, or monthly hard spend limit of an existing project API key, including keys owned by service accounts. Requires permission to write project API keys.  Provide at least one of `scopes`, `expires_in_seconds`, or `spend_limit`. Omitted fields stay unchanged. Set `spend_limit` to `null` to remove the limit.  `scopes` replaces the key's scope restrictions using the same scope identifiers as the dashboard. An empty array means All permissions, subject to the owner's effective access; it does not mean no access. Use `[\"api.all.read\"]` for read-only access or specific scopes such as `[\"api.files.read\"]` for restricted access. This does not change user or service-account roles or grant admin permissions. Scope changes follow the same authentication-cache propagation as dashboard edits.  Provide `expires_in_seconds` to set the expiration relative to this request. The value must satisfy the organization's and project's expiry policies. Expired keys cannot be updated. Retrying resets the expiration relative to the new request. The response contains only the redacted key, not its secret.
 ///
 /// Sends the same request as [`update_project_api_key`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as

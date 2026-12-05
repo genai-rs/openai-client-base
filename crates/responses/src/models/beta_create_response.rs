@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_create_response_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaCreateResponse {
-    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format, and querying for objects via API or the dashboard.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
+    /// Set of 16 key-value pairs that can be attached to an object. This can be useful for storing additional information about the object in a structured format.  Keys are strings with a maximum length of 64 characters. Values are strings with a maximum length of 512 characters.
     #[serde(
         rename = "metadata",
         default,
@@ -124,6 +124,13 @@ pub struct BetaCreateResponse {
     pub prompt: Option<Option<models::BetaPrompt>>,
     #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
     pub access_programs: Option<models::BetaAccessProgramsParam>,
+    #[serde(
+        rename = "storage_routing",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub storage_routing: Option<Option<models::BetastorageRouting>>,
     #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
     pub image: Option<models::BetaImageOptionsParam>,
     #[serde(
@@ -267,6 +274,7 @@ impl BetaCreateResponse {
             tool_choice: None,
             prompt: None,
             access_programs: None,
+            storage_routing: None,
             image: None,
             prompt_cache_options: None,
             service_tier: None,
@@ -327,6 +335,11 @@ impl crate::models::validation::Validate for BetaCreateResponse {
         crate::models::validation::Validate::validate_into(
             &self.tools,
             &path.field("tools"),
+            errors,
+        );
+        crate::models::validation::Validate::validate_into(
+            &self.storage_routing,
+            &path.field("storage_routing"),
             errors,
         );
         crate::models::validation::Validate::validate_into(
