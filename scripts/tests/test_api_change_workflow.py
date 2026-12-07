@@ -44,6 +44,11 @@ class APIChangeWorkflowTests(unittest.TestCase):
         self.assertIn("removals_flagged", pr["with"]["draft"])
         self.assertIn("== 'true' && 'always-true'", pr["with"]["draft"])
         self.assertIn("stays in draft", pr["with"]["body"])
+        # release-plz bumps from the commit message (rebase merges), so the
+        # report's commit type goes into the commit and the title.
+        self.assertIn("commit_type=", candidate["run"])
+        self.assertTrue(pr["with"]["commit-message"].startswith("${{ steps.api-report.outputs.commit_type }}: "))
+        self.assertTrue(pr["with"]["title"].startswith("${{ steps.api-report.outputs.commit_type }}: "))
 
         self.assertNotIn("Enable auto-merge for generated PR", [s.get("name") for s in self.steps])
         # Generation is not gated on whether a consumer of this crate compiles.

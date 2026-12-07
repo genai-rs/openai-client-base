@@ -1,0 +1,263 @@
+#!/usr/bin/env python3
+"""Track the OpenAI spec version the client was generated from.
+
+The crates keep their own semver; the spec's ``info.version`` and the date the
+spec was taken ride along as semver build metadata, e.g.
+``0.38.0+openai.2.3.0.20261207``. Cargo ignores build metadata when resolving
+versions, so it is informational only. The same
+``+<upstream>.<version>.<YYYYMMDD>`` shape is used by the other genai-rs
+generated clients (langfuse-client-base: scripts/langfuse_version.py). The date
+matters here: OpenAI often changes the spec without changing ``info.version``.
+
+Two steps, at two moments:
+
+``record``
+    Run by client generation when the upstream spec changes. Stores the spec's
+    ``info.version`` and today's UTC date in Cargo.toml under
+    ``[package.metadata.openai]``. The version is left alone.
+
+``stamp``
+    Run on the release-plz release PR. Rewrites ``[workspace.package] version``
+    (which every crate of the workspace inherits) to
+    ``<release-plz version>+openai.<version>.<date>``, keeps the ``=`` pins of
+    ``[workspace.dependencies]`` on the plain version, updates the workspace
+    crates in Cargo.lock, and updates the new CHANGELOG entry to match.
+
+The metadata must not be stamped on main outside a release PR: release-plz
+orders versions including build metadata, so ``0.37.1+openai.x`` on main would
+look like a manual bump past the published ``0.37.1``, and crates.io rejects a
+version that differs from a published one only in build metadata. Bumping the
+base version in the generation PR instead would skip release-plz's own choice
+of the next version.
+"""
+
+from __future__ import annotations
+
+import argparse
+import datetime
+import json
+import re
+import sys
+import tomllib
+from pathlib import Path
+
+METADATA_SECTION = "[package.metadata.openai]"
+WORKSPACE_PACKAGE = "[workspace.package]"
+WORKSPACE_DEPENDENCIES = "[workspace.dependencies]"
+CRATE_PREFIX = "openai-client-base"
+# Build metadata identifiers allow [0-9A-Za-z-]; the spec reports plain X.Y.Z.
+SPEC_VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
+DATE_RE = re.compile(r"^\d{8}$")
+SECTION_RE = re.compile(r"^\[.*\]\s*$", re.MULTILINE)
+
+
+def _validate(version: str) -> str:
+    if not isinstance(version, str) or not SPEC_VERSION_RE.match(version):
+        raise ValueError(f"unexpected OpenAI spec version: {version!r}")
+    return version
+
+
+def _validate_date(date: str) -> str:
+    if not isinstance(date, str) or not DATE_RE.match(date):
+        raise ValueError(f"unexpected spec date: {date!r}")
+    datetime.datetime.strptime(date, "%Y%m%d")
+    return date
+
+
+def version_from_spec(spec_json: str) -> str:
+    return _validate(json.loads(spec_json)["info"]["version"])
+
+
+def recorded(cargo_text: str) -> tuple[str, str] | None:
+    """Return the recorded (version, date), or None if nothing is recorded."""
+    data = tomllib.loads(cargo_text)
+    section = data.get("package", {}).get("metadata", {}).get("openai")
+    if section is None:
+        return None
+    return _validate(section.get("version")), _validate_date(section.get("spec-date"))
+
+
+def _section_span(text: str, header: str) -> tuple[int, int] | None:
+    """Return the (start, end) of a section's body, after its header line."""
+    match = re.search(rf"^{re.escape(header)}\s*$", text, re.MULTILINE)
+    if match is None:
+        return None
+    start = match.end()
+    following = SECTION_RE.search(text, start)
+    return start, following.start() if following else len(text)
+
+
+def _replace_key(text: str, header: str, key: str, value: str) -> str:
+    span = _section_span(text, header)
+    if span is None:
+        raise ValueError(f"{header} not found")
+    start, end = span
+    body, count = re.subn(
+        rf'^{re.escape(key)}\s*=\s*"[^"]*"',
+        f'{key} = "{value}"',
+        text[start:end],
+        count=1,
+        flags=re.MULTILINE,
+    )
+    if count != 1:
+        raise ValueError(f"no {key} key in {header}")
+    return text[:start] + body + text[end:]
+
+
+def record(cargo_text: str, spec_version: str, spec_date: str) -> str:
+    _validate(spec_version)
+    _validate_date(spec_date)
+    if _section_span(cargo_text, METADATA_SECTION) is None:
+        block = (
+            "\n# The OpenAI spec version (info.version) and date of the spec the client was\n"
+            "# last generated from; written by scripts/openai_version.py and added to\n"
+            "# release versions as build metadata (+openai.<version>.<spec-date>).\n"
+            f"{METADATA_SECTION}\n"
+            f'version = "{spec_version}"\n'
+            f'spec-date = "{spec_date}"\n'
+        )
+        # With the facade's [package] tables: before [workspace] and the comment
+        # lines directly above it, which belong to it.
+        anchor = re.search(r"(?:^#[^\n]*\n)*^\[workspace\]\s*$", cargo_text, re.MULTILINE)
+        if anchor is None:
+            result = cargo_text.rstrip("\n") + "\n" + block
+        else:
+            head = cargo_text[: anchor.start()].rstrip("\n") + "\n"
+            result = head + block + "\n" + cargo_text[anchor.start():]
+    else:
+        result = _replace_key(cargo_text, METADATA_SECTION, "version", spec_version)
+        result = _replace_key(result, METADATA_SECTION, "spec-date", spec_date)
+    assert recorded(result) == (spec_version, spec_date)
+    return result
+
+
+def stamped_version(cargo_text: str) -> tuple[str, str] | None:
+    """Return (current, stamped) workspace versions, or None if nothing is recorded."""
+    values = recorded(cargo_text)
+    if values is None:
+        return None
+    spec_version, spec_date = values
+    current = tomllib.loads(cargo_text)["workspace"]["package"]["version"]
+    base = current.split("+", 1)[0]
+    return current, f"{base}+openai.{spec_version}.{spec_date}"
+
+
+def _pin_plain(cargo_text: str, base: str) -> str:
+    """Keep the workspace crates' `=` pins on the plain version.
+
+    Cargo ignores build metadata in requirements (and warns about it), so the
+    pins stay `=X.Y.Z` even if release-plz wrote the stamped version into them.
+    """
+    span = _section_span(cargo_text, WORKSPACE_DEPENDENCIES)
+    if span is None:
+        return cargo_text
+    start, end = span
+    body = re.sub(
+        rf'^({re.escape(CRATE_PREFIX)}-[A-Za-z0-9_-]+\s*=\s*\{{[^\n]*?version\s*=\s*")=[^"]*(")',
+        rf"\g<1>={base}\g<2>",
+        cargo_text[start:end],
+        flags=re.MULTILINE,
+    )
+    return cargo_text[:start] + body + cargo_text[end:]
+
+
+def stamp_cargo(cargo_text: str) -> str:
+    versions = stamped_version(cargo_text)
+    if versions is None:
+        return cargo_text
+    _, new = versions
+    result = _replace_key(cargo_text, WORKSPACE_PACKAGE, "version", new)
+    result = _pin_plain(result, new.split("+", 1)[0])
+    assert tomllib.loads(result)["workspace"]["package"]["version"] == new
+    return result
+
+
+def stamp_lock(lock_text: str, version: str) -> str:
+    """Set the version of the workspace crates (path packages: no `source`) in Cargo.lock."""
+    pattern = re.compile(
+        rf'^(name = "{re.escape(CRATE_PREFIX)}(?:-[A-Za-z0-9_-]+)?"\nversion = )"[^"]*"(?!\nsource = )',
+        re.MULTILINE,
+    )
+    return pattern.sub(rf'\g<1>"{version}"', lock_text)
+
+
+def stamp_changelog(changelog_text: str, version: str) -> str:
+    """Point the newest entry for ``version``'s base at the stamped version.
+
+    release-plz writes ``## [0.38.0](.../compare/v0.37.0...v0.38.0)`` from the
+    version it chose; the tag it creates on release is ``v{version}``.
+    """
+    base = version.split("+", 1)[0]
+    header = re.compile(
+        rf"^## \[{re.escape(base)}(?:\+[0-9A-Za-z.-]+)?\]\((?P<link>[^)]*)\)",
+        re.MULTILINE,
+    )
+    match = header.search(changelog_text)
+    if match is None:
+        return changelog_text
+    link = re.sub(
+        rf"v{re.escape(base)}(?:\+[0-9A-Za-z.-]+)?$", f"v{version}", match["link"]
+    )
+    replacement = f"## [{version}]({link})"
+    return changelog_text[: match.start()] + replacement + changelog_text[match.end():]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    sub = parser.add_subparsers(dest="command", required=True)
+
+    rec = sub.add_parser("record", help="store the current OpenAI spec version")
+    rec.add_argument("--cargo", type=Path, required=True)
+    rec.add_argument("--spec", type=Path, required=True, help="the OpenAPI spec (openapi.json)")
+    rec.add_argument(
+        "--date",
+        default=datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d"),
+        help="spec date as YYYYMMDD (default: today, UTC)",
+    )
+    rec.add_argument(
+        "--if-missing",
+        action="store_true",
+        help="only record when no version is recorded yet",
+    )
+
+    st = sub.add_parser("stamp", help="add the recorded version as build metadata")
+    st.add_argument("--cargo", type=Path, required=True)
+    st.add_argument("--lock", type=Path)
+    st.add_argument("--changelog", type=Path)
+
+    args = parser.parse_args(argv)
+    cargo_text = args.cargo.read_text()
+
+    if args.command == "record":
+        if args.if_missing and recorded(cargo_text) is not None:
+            print("OpenAI spec version already recorded: %s (%s)" % recorded(cargo_text))
+            return 0
+        version = version_from_spec(args.spec.read_text())
+        args.cargo.write_text(record(cargo_text, version, args.date))
+        print(f"Recorded OpenAI spec version {version} ({args.date})")
+        return 0
+
+    versions = stamped_version(cargo_text)
+    if versions is None:
+        print("No OpenAI spec version recorded; leaving the version unchanged")
+        return 0
+    current, new = versions
+    stamped = stamp_cargo(cargo_text)
+    if stamped != cargo_text:
+        args.cargo.write_text(stamped)
+    if args.lock is not None and args.lock.exists():
+        lock = args.lock.read_text()
+        updated = stamp_lock(lock, new)
+        if updated != lock:
+            args.lock.write_text(updated)
+    if args.changelog is not None and args.changelog.exists():
+        changelog = args.changelog.read_text()
+        updated = stamp_changelog(changelog, new)
+        if updated != changelog:
+            args.changelog.write_text(updated)
+    print(f"Workspace version: {current} -> {new}" if current != new else f"Workspace version: {new}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

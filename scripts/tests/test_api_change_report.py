@@ -36,6 +36,8 @@ class APIChangeReportTests(unittest.TestCase):
         report = compare(self.capture("before"), self.capture("breaking"))
         self.assertTrue(report["review_required"])
         self.assertTrue(report["removals_flagged"])
+        self.assertTrue(report["breaking"])
+        self.assertEqual(report["commit_type"], "feat!")
         self.assertEqual(report["changes"]["operations"]["removed"], ["POST /widgets"])
         self.assertEqual(report["changes"]["models"]["removed"], ["Legacy"])
         self.assertEqual(report["changes"]["required"], [{
@@ -43,12 +45,25 @@ class APIChangeReportTests(unittest.TestCase):
         self.assertEqual(report["changes"]["enums"], [{
             "location": "#/components/schemas/Widget/properties/status", "removed": ['"pending"'], "added": []}])
 
+    def test_requiredness_change_alone_is_breaking(self):
+        after = self.spec()
+        after["components"]["schemas"]["Widget"].setdefault("required", []).append("metadata")
+        path = self.root / "required.json"
+        path.write_text(json.dumps(after))
+        report = compare(self.capture("before"), snapshot(path, self.root,
+                         "https://example.test/openapi.json", "7.15.0", "a" * 40))
+        self.assertFalse(report["removals_flagged"])
+        self.assertTrue(report["breaking"])
+        self.assertEqual(report["commit_type"], "feat!")
+        self.assertIn("Commit type: **<code>feat!</code>**", markdown(report))
+
     def test_reordered_equivalent_input_has_no_changes_but_keeps_raw_hashes(self):
         before, after = self.capture("before"), self.capture("reordered")
         self.assertNotEqual(before["provenance"]["input_sha256"], after["provenance"]["input_sha256"])
         report = compare(before, after)
         self.assertFalse(report["review_required"])
         self.assertFalse(report["removals_flagged"])
+        self.assertEqual(report["commit_type"], "chore")
         self.assertIn("No covered changes detected", markdown(report))
 
     def test_additive_fixture_does_not_claim_removals_or_compatibility(self):
@@ -57,6 +72,8 @@ class APIChangeReportTests(unittest.TestCase):
         self.assertTrue(report["review_required"])
         self.assertEqual(report["changes"]["models"]["added"], ["NewModel"])
         self.assertEqual(report["changes"]["operations"]["added"], ["GET /widgets/{id}"])
+        self.assertFalse(report["breaking"])
+        self.assertEqual(report["commit_type"], "feat")
         self.assertIn("not complete Rust semver analysis", markdown(report))
 
     def test_nested_inline_schema_and_operation_rename(self):

@@ -98,3 +98,31 @@ checks when rustdoc's memory usage improves or a suitable runner is available.
 To validate release preparation without publishing or updating a GitHub PR,
 run `release-plz update` in a disposable clone; it updates only that clone's
 version, lockfile, and changelog.
+
+## Version bump and spec build metadata
+
+The nightly generated-client commit carries the conventional-commit type from
+the API change report (`commit_type` in `report.json`): `feat!` when an
+operation, model, enum value or generated file was removed, an operation was
+renamed, or a field's requiredness changed; `feat` for any other covered change;
+`chore` when nothing covered changed. The repository rebase-merges, so this
+commit message, not the PR title, is what release-plz bumps from. On 0.x,
+`feat!` releases a new minor version and the others a patch. The report is
+limited evidence: it does not see, for example, that adding a field to a struct
+with public fields breaks struct literals. Fix the type in the commit before
+merging when the review disagrees.
+
+Releases carry the spec they were generated from as semver build metadata:
+`<version>+openai.<info.version>.<YYYYMMDD>`, e.g. `0.38.0+openai.2.3.0.20261119`.
+OpenAI often changes the spec without changing `info.version`, hence the date.
+`scripts/openai_version.py record` (run by `generate.sh` when `openapi.json`
+differs from the committed one) stores both under `[package.metadata.openai]`
+in Cargo.toml. `.github/workflows/release-version-metadata.yml` runs
+`scripts/openai_version.py stamp` on the release-plz PR: it appends the metadata
+to `[workspace.package] version`, keeps the `=` pins of `[workspace.dependencies]`
+on the plain version, updates the workspace crates in Cargo.lock and the new
+CHANGELOG entry, and pushes that as a `github-actions[bot]` commit (release-plz
+keeps updating a PR whose extra commits are by bots). The metadata is never
+added on main: release-plz orders versions including build metadata, and
+crates.io rejects a version that differs from a published one only in build
+metadata. langfuse-client-base uses the same shape (`+langfuse.…`).
