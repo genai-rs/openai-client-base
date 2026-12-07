@@ -54,6 +54,18 @@ else
     bash "$SCRIPT_DIR/fetch_spec.sh"
 fi
 
+# Record the spec version (info.version) and today's date. Release PRs add them
+# to the crate version as build metadata (+openai.X.Y.Z.YYYYMMDD); see
+# scripts/openai_version.py. OpenAI changes the spec without changing
+# info.version, so the date is re-recorded whenever the spec content differs
+# from the committed one, and left alone otherwise.
+echo "🏷️ Recording the OpenAI spec version..."
+RECORD_ARGS=(--cargo "$PROJECT_ROOT/Cargo.toml" --spec "$SPEC_IN")
+if git -C "$PROJECT_ROOT" diff --quiet HEAD -- openapi.json 2>/dev/null; then
+    RECORD_ARGS+=(--if-missing)
+fi
+python3 "$SCRIPT_DIR/openai_version.py" record "${RECORD_ARGS[@]}"
+
 # Step 2: Validate the spec. The spec decisions (webhook module, string ids,
 # deepObject query parameters) are options of the generator, in
 # scripts/generator-config.json.

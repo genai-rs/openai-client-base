@@ -122,6 +122,10 @@ jobs:
           report = json.loads(Path('target/reports/api-change/report.json').read_text())
           print(f"review_required={str(report['review_required']).lower()}")
           print(f"removals_flagged={str(report['removals_flagged']).lower()}")
+          # The commit type release-plz bumps from (rebase merges: the commit
+          # message reaches main): feat! for a breaking change, else feat.
+          assert report['commit_type'] in ('feat!', 'feat', 'chore'), report['commit_type']
+          print(f"commit_type={report['commit_type']}")
           PY
 
       - name: Upload API change review evidence
@@ -197,8 +201,8 @@ jobs:
         uses: peter-evans/create-pull-request@v8
         with:
           token: ${{ steps.app-token.outputs.token }}
-          commit-message: "chore: update generated client from latest OpenAPI spec"
-          title: "chore: update generated client"
+          commit-message: "${{ steps.api-report.outputs.commit_type }}: update generated client from latest OpenAPI spec"
+          title: "${{ steps.api-report.outputs.commit_type }}: update generated client"
           body: |
             ## 🤖 Automated Client Update
             
@@ -216,6 +220,16 @@ jobs:
             ✅ All tests pass
             ✅ Clippy checks pass
             
+            ### Version bump
+
+            The commit type `${{ steps.api-report.outputs.commit_type }}` comes from the API
+            change report: `feat!` (removed operations, models, enum values or
+            generated files; renamed operations; changed requiredness) releases a
+            new minor version, `feat` and `chore` a patch. release-plz bumps from
+            the commit message, so fix the type in the commit before merging if the
+            review disagrees. Release PRs add the spec version as build metadata
+            (`+openai.<info.version>.<date>`, see scripts/openai_version.py).
+
             ### API compatibility review required
 
             This PR does not auto-merge. Review the **api-change-report** artifact and

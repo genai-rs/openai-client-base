@@ -217,11 +217,20 @@ def compare(before, after):
                      or changes["generated_files"]["removed"])
                 or any(c["removed"] for c in changes["enums"]))
     changed = any(any(v.values()) if isinstance(v, dict) else bool(v) for v in changes.values())
+    # The conventional-commit type of the generated-client commit, which is what
+    # release-plz bumps from (the repository rebase-merges, so the commit message
+    # reaches main, not the PR title). Breaking: anything removed, an operation
+    # renamed (its Rust function), a field's requiredness changed (constructor
+    # arguments and Option<T> types). Added operations, models, enum values and
+    # optional fields count as a feature. Limited evidence, like the report.
+    breaking = removals or bool(changes["operation_ids"] or changes["required"])
+    commit_type = "feat!" if breaking else "feat" if changed else "chore"
     return {"format_version": FORMAT_VERSION, "baseline_sha": before["provenance"]["revision"],
             "before": before["provenance"], "after": after["provenance"],
             "before_snapshot_sha256": digest(canonical(before).encode()),
             "after_snapshot_sha256": digest(canonical(after).encode()),
             "review_required": changed, "removals_flagged": removals,
+            "breaking": breaking, "commit_type": commit_type,
             "limitations": DISCLAIMER, "changes": changes}
 
 
@@ -236,6 +245,7 @@ def markdown(report):
              "**Explicit maintainer or designated senior reviewer approval required before merging.**"
              if report["review_required"] else "No covered changes detected; manual Rust API review remains required.",
              "", f"Removals flagged: **{'yes' if report['removals_flagged'] else 'no'}**.", "",
+             f"Commit type: **{code(report['commit_type'])}**.", "",
              "Record the reviewed head, affected surface, migration and version decision in the PR.", "",
              "## Provenance", "", "| Input | Before | After |", "| --- | --- | --- |"]
     for field in ("revision", "source_url", "input_sha256", "generator_version"):
