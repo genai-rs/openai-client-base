@@ -23,6 +23,8 @@ Method | HTTP request | Description
 [**fine_tuning_job_cancelled_post**](OpenAiClientBaseWebhooksApi.md#fine_tuning_job_cancelled_post) | **POST** /fine_tuning_job_cancelled | 
 [**fine_tuning_job_failed_post**](OpenAiClientBaseWebhooksApi.md#fine_tuning_job_failed_post) | **POST** /fine_tuning_job_failed | 
 [**fine_tuning_job_succeeded_post**](OpenAiClientBaseWebhooksApi.md#fine_tuning_job_succeeded_post) | **POST** /fine_tuning_job_succeeded | 
+[**health_alert_resolved_post**](OpenAiClientBaseWebhooksApi.md#health_alert_resolved_post) | **POST** /health_alert_resolved | 
+[**health_alert_triggered_post**](OpenAiClientBaseWebhooksApi.md#health_alert_triggered_post) | **POST** /health_alert_triggered | 
 [**live_call_incoming_post**](OpenAiClientBaseWebhooksApi.md#live_call_incoming_post) | **POST** /live_call_incoming | 
 [**live_transport_connected_post**](OpenAiClientBaseWebhooksApi.md#live_transport_connected_post) | **POST** /live_transport_connected | 
 [**live_transport_incoming_post**](OpenAiClientBaseWebhooksApi.md#live_transport_incoming_post) | **POST** /live_transport_incoming | 
@@ -666,6 +668,74 @@ Name | Type | Description  | Required | Notes
 
 ```rust,ignore
 fine_tuning_job_succeeded_post().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## health_alert_resolved_post
+
+> health_alert_resolved_post(webhook_health_alert_resolved, options)
+
+
+Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key. 
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_health_alert_resolved** | Option<[**WebhookHealthAlertResolved**](WebhookHealthAlertResolved.md)> | The event payload sent by the API. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+health_alert_resolved_post().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## health_alert_triggered_post
+
+> health_alert_triggered_post(webhook_health_alert_triggered, options)
+
+
+Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key. 
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_health_alert_triggered** | Option<[**WebhookHealthAlertTriggered**](WebhookHealthAlertTriggered.md)> | The event payload sent by the API. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+health_alert_triggered_post().configuration(&configuration).options(&options).call().await
 ```
 
 ### Return type

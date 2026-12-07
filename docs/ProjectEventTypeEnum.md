@@ -4,6 +4,8 @@
 
 | Name | Value |
 |---- | -----|
+| HealthAlertTriggered | health.alert.triggered |
+| HealthAlertResolved | health.alert.resolved |
 | BatchCompleted | batch.completed |
 | BatchFailed | batch.failed |
 | BatchExpired | batch.expired |

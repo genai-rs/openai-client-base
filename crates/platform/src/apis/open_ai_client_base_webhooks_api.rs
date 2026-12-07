@@ -148,6 +148,20 @@ pub enum FineTuningJobSucceededPostError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`health_alert_resolved_post`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HealthAlertResolvedPostError {
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`health_alert_triggered_post`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum HealthAlertTriggeredPostError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`live_call_incoming_post`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -1451,6 +1465,134 @@ where
     /// Finishes building and performs the requested action.
     #[inline(always)]
     pub async fn call(self) -> Result<(), Error<FineTuningJobSucceededPostError>> {
+        self.call_internal().await
+    }
+}
+
+/// Sent when a health alert is resolved. Retrieve the notification using `data.id` and an organization Admin API key.
+#[bon::builder(state_mod = health_alert_resolved_post_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn health_alert_resolved_post(
+    configuration: &configuration::Configuration,
+    webhook_health_alert_resolved: Option<&models::WebhookHealthAlertResolved>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<(), Error<HealthAlertResolvedPostError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_webhook_health_alert_resolved = webhook_health_alert_resolved;
+
+    // a webhook goes to the receiver's endpoint, base_path itself
+    let uri_str = configuration.base_path.clone();
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_webhook_health_alert_resolved);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<HealthAlertResolvedPostError> = serde_json::from_str(&content)
+            .ok()
+            .map(HealthAlertResolvedPostError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: health_alert_resolved_post_builder::State> HealthAlertResolvedPostBuilder<'_, '_, '_, S>
+where
+    S::Configuration: health_alert_resolved_post_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<(), Error<HealthAlertResolvedPostError>> {
+        self.call_internal().await
+    }
+}
+
+/// Sent when a health alert is triggered. Retrieve the notification using `data.id` and an organization Admin API key.
+#[bon::builder(state_mod = health_alert_triggered_post_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn health_alert_triggered_post(
+    configuration: &configuration::Configuration,
+    webhook_health_alert_triggered: Option<&models::WebhookHealthAlertTriggered>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<(), Error<HealthAlertTriggeredPostError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_webhook_health_alert_triggered = webhook_health_alert_triggered;
+
+    // a webhook goes to the receiver's endpoint, base_path itself
+    let uri_str = configuration.base_path.clone();
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_webhook_health_alert_triggered);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<HealthAlertTriggeredPostError> = serde_json::from_str(&content)
+            .ok()
+            .map(HealthAlertTriggeredPostError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: health_alert_triggered_post_builder::State> HealthAlertTriggeredPostBuilder<'_, '_, '_, S>
+where
+    S::Configuration: health_alert_triggered_post_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<(), Error<HealthAlertTriggeredPostError>> {
         self.call_internal().await
     }
 }

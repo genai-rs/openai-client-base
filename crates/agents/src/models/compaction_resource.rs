@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = compaction_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CompactionResource {
-    /// Whether context is compacted in the background. Defaults to false.
+    /// Always false. Context compaction is blocking.
     #[serde(rename = "async")]
     pub r#async: bool,
 }

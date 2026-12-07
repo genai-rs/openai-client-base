@@ -83,6 +83,14 @@ pub enum CreatePlatformworkloadidentityproviderError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`createahealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateahealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`createan_ap_ikeyforaserviceaccount`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -107,6 +115,14 @@ pub enum CreateanexternalstorageconfigurationError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`createaprojecthealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateaprojecthealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`delete_platformworkloadidentityfederationrule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -119,6 +135,14 @@ pub enum DeletePlatformworkloadidentityfederationruleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum DeletePlatformworkloadidentityproviderError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`deleteahealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteahealthalertruleError {
     UnknownValue(serde_json::Value),
 }
 
@@ -142,6 +166,14 @@ pub enum DeleteanexternalstorageconfigurationError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`deleteaprojecthealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteaprojecthealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`deleteorganizationspendlimit`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -159,6 +191,14 @@ pub enum DeleteprojectspendlimitError {
     Status400(models::ErrorResponse),
     Status403(models::PermissionErrorResponse),
     Status404(models::ErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`get_organization_profile`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOrganizationProfileError {
     UnknownValue(serde_json::Value),
 }
 
@@ -218,6 +258,22 @@ pub enum ListexternalstorageconfigurationsError {
     Status400(models::ErrorResponse),
     Status403(models::ErrorResponse),
     Status404(models::ErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`listhealthalertrules`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListhealthalertrulesError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`listprojecthealthalertrules`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListprojecthealthalertrulesError {
     UnknownValue(serde_json::Value),
 }
 
@@ -292,6 +348,22 @@ pub enum RetrievePlatformworkloadidentityproviderError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`retrieveahealthalert`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveahealthalertError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`retrieveahealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveahealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`retrieveanexternalkeyregistration`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -300,10 +372,50 @@ pub enum RetrieveanexternalkeyregistrationError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`retrieveaprojecthealthalert`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveaprojecthealthalertError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`retrieveaprojecthealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveaprojecthealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`retrieveorganization_ap_ikeysettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveorganizationApIkeysettingsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`retrieveorganizationservicetiersettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveorganizationservicetiersettingsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`retrieveprojectservicetiersettings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum RetrieveprojectservicetiersettingsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`update_organization_profile`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateOrganizationProfileError {
     UnknownValue(serde_json::Value),
 }
 
@@ -320,6 +432,38 @@ pub enum UpdatePlatformworkloadidentityfederationruleError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdatePlatformworkloadidentityproviderError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`updateahealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateahealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`updateaprojecthealthalertrule`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateaprojecthealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`updateorganization_ap_ikeysettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateorganizationApIkeysettingsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`updateorganizationservicetiersettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateorganizationservicetiersettingsError {
     UnknownValue(serde_json::Value),
 }
 
@@ -1643,6 +1787,169 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// Create an organization-owned health alert rule.
+#[bon::builder(state_mod = createahealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn createahealthalertrule(
+    configuration: &configuration::Configuration,
+    create_health_alert_rule_body: Option<&models::CreateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRuleResource, Error<CreateahealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_create_health_alert_rule_body = create_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_create_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(CreateahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: createahealthalertrule_builder::State> CreateahealthalertruleBuilder<'_, '_, '_, S>
+where
+    S::Configuration: createahealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRuleResource, Error<CreateahealthalertruleError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Create an organization-owned health alert rule.
+///
+/// Sends the same request as [`createahealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = createahealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn createahealthalertrule_response(
+    configuration: &configuration::Configuration,
+    create_health_alert_rule_body: Option<&models::CreateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HealthAlertRuleResource>, Error<CreateahealthalertruleError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_create_health_alert_rule_body = create_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_create_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(CreateahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: createahealthalertrule_response_builder::State>
+    CreateahealthalertruleResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: createahealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRuleResource>,
+        Error<CreateahealthalertruleError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// Creates an API key for a service account in the project.
 #[bon::builder(state_mod = createan_ap_ikeyforaserviceaccount_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn createan_ap_ikeyforaserviceaccount(
@@ -1872,7 +2179,8 @@ pub async fn createanexternalstorageconfiguration(
     configuration: &configuration::Configuration,
     create_external_storage_body: &models::CreateExternalStorageBody,
     options: Option<&timvw_rust_runtime::RequestOptions>,
-) -> Result<models::ExternalStorageResponse, Error<CreateanexternalstorageconfigurationError>> {
+) -> Result<models::ExternalStorageCreateResource, Error<CreateanexternalstorageconfigurationError>>
+{
     // add a prefix to parameters to efficiently prevent name collisions
     let p_body_create_external_storage_body = create_external_storage_body;
 
@@ -1910,8 +2218,8 @@ pub async fn createanexternalstorageconfiguration(
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ExternalStorageResponse`"))),
-            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ExternalStorageResponse`")))),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ExternalStorageCreateResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ExternalStorageCreateResource`")))),
         }
     } else {
         let headers = resp.headers().clone();
@@ -1957,8 +2265,10 @@ where
     #[inline(always)]
     pub async fn call(
         self,
-    ) -> Result<models::ExternalStorageResponse, Error<CreateanexternalstorageconfigurationError>>
-    {
+    ) -> Result<
+        models::ExternalStorageCreateResource,
+        Error<CreateanexternalstorageconfigurationError>,
+    > {
         self.call_internal().await
     }
 }
@@ -1968,7 +2278,7 @@ where
 ///
 /// Sends the same request as [`createanexternalstorageconfiguration`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
-/// `models::ExternalStorageResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// `models::ExternalStorageCreateResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
 #[bon::builder(state_mod = createanexternalstorageconfiguration_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn createanexternalstorageconfiguration_response(
@@ -1976,7 +2286,7 @@ pub async fn createanexternalstorageconfiguration_response(
     create_external_storage_body: &models::CreateExternalStorageBody,
     options: Option<&timvw_rust_runtime::RequestOptions>,
 ) -> Result<
-    super::ApiResponse<models::ExternalStorageResponse>,
+    super::ApiResponse<models::ExternalStorageCreateResource>,
     Error<CreateanexternalstorageconfigurationError>,
 > {
     // add a prefix to parameters to efficiently prevent name collisions
@@ -2055,8 +2365,182 @@ where
     pub async fn call(
         self,
     ) -> Result<
-        super::ApiResponse<models::ExternalStorageResponse>,
+        super::ApiResponse<models::ExternalStorageCreateResource>,
         Error<CreateanexternalstorageconfigurationError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Create a project-owned health alert rule. Project filters are bound to the URL project.
+#[bon::builder(state_mod = createaprojecthealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn createaprojecthealthalertrule(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    create_health_alert_rule_body: Option<&models::CreateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRuleResource, Error<CreateaprojecthealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_body_create_health_alert_rule_body = create_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_create_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(CreateaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: createaprojecthealthalertrule_builder::State>
+    CreateaprojecthealthalertruleBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: createaprojecthealthalertrule_builder::IsSet,
+    S::ProjectId: createaprojecthealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRuleResource, Error<CreateaprojecthealthalertruleError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Create a project-owned health alert rule. Project filters are bound to the URL project.
+///
+/// Sends the same request as [`createaprojecthealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = createaprojecthealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn createaprojecthealthalertrule_response(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    create_health_alert_rule_body: Option<&models::CreateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::HealthAlertRuleResource>,
+    Error<CreateaprojecthealthalertruleError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_body_create_health_alert_rule_body = create_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_create_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(CreateaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: createaprojecthealthalertrule_response_builder::State>
+    CreateaprojecthealthalertruleResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: createaprojecthealthalertrule_response_builder::IsSet,
+    S::ProjectId: createaprojecthealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRuleResource>,
+        Error<CreateaprojecthealthalertruleError>,
     > {
         self.call_internal().await
     }
@@ -2412,6 +2896,181 @@ where
     ) -> Result<
         super::ApiResponse<models::PlatformProviderDeletedResource>,
         Error<DeletePlatformworkloadidentityproviderError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Delete an organization-owned health alert rule using its current version.
+#[bon::builder(state_mod = deleteahealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn deleteahealthalertrule(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    expected_version: i64,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::DeletedHealthAlertRuleResource, Error<DeleteahealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_query_expected_version = expected_version;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    req_builder = req_builder.query(&[("expected_version", &p_query_expected_version.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeletedHealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeletedHealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(DeleteahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: deleteahealthalertrule_builder::State> DeleteahealthalertruleBuilder<'_, '_, '_, S>
+where
+    S::Configuration: deleteahealthalertrule_builder::IsSet,
+    S::AlertRuleId: deleteahealthalertrule_builder::IsSet,
+    S::ExpectedVersion: deleteahealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeletedHealthAlertRuleResource, Error<DeleteahealthalertruleError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Delete an organization-owned health alert rule using its current version.
+///
+/// Sends the same request as [`deleteahealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::DeletedHealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = deleteahealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn deleteahealthalertrule_response(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    expected_version: i64,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::DeletedHealthAlertRuleResource>,
+    Error<DeleteahealthalertruleError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_query_expected_version = expected_version;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    req_builder = req_builder.query(&[("expected_version", &p_query_expected_version.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(DeleteahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: deleteahealthalertrule_response_builder::State>
+    DeleteahealthalertruleResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: deleteahealthalertrule_response_builder::IsSet,
+    S::AlertRuleId: deleteahealthalertrule_response_builder::IsSet,
+    S::ExpectedVersion: deleteahealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::DeletedHealthAlertRuleResource>,
+        Error<DeleteahealthalertruleError>,
     > {
         self.call_internal().await
     }
@@ -2796,6 +3455,191 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// Delete a project-owned health alert rule using its current version.
+#[bon::builder(state_mod = deleteaprojecthealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn deleteaprojecthealthalertrule(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    project_id: &str,
+    expected_version: i64,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::DeletedHealthAlertRuleResource, Error<DeleteaprojecthealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_path_project_id = project_id;
+    let p_query_expected_version = expected_version;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    req_builder = req_builder.query(&[("expected_version", &p_query_expected_version.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::DeletedHealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::DeletedHealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(DeleteaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: deleteaprojecthealthalertrule_builder::State>
+    DeleteaprojecthealthalertruleBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: deleteaprojecthealthalertrule_builder::IsSet,
+    S::AlertRuleId: deleteaprojecthealthalertrule_builder::IsSet,
+    S::ProjectId: deleteaprojecthealthalertrule_builder::IsSet,
+    S::ExpectedVersion: deleteaprojecthealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::DeletedHealthAlertRuleResource, Error<DeleteaprojecthealthalertruleError>>
+    {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Delete a project-owned health alert rule using its current version.
+///
+/// Sends the same request as [`deleteaprojecthealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::DeletedHealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = deleteaprojecthealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn deleteaprojecthealthalertrule_response(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    project_id: &str,
+    expected_version: i64,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::DeletedHealthAlertRuleResource>,
+    Error<DeleteaprojecthealthalertruleError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_path_project_id = project_id;
+    let p_query_expected_version = expected_version;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    req_builder = req_builder.query(&[("expected_version", &p_query_expected_version.to_string())]);
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(DeleteaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: deleteaprojecthealthalertrule_response_builder::State>
+    DeleteaprojecthealthalertruleResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: deleteaprojecthealthalertrule_response_builder::IsSet,
+    S::AlertRuleId: deleteaprojecthealthalertrule_response_builder::IsSet,
+    S::ProjectId: deleteaprojecthealthalertrule_response_builder::IsSet,
+    S::ExpectedVersion: deleteaprojecthealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::DeletedHealthAlertRuleResource>,
+        Error<DeleteaprojecthealthalertruleError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// Delete the organization's hard spend limit.
 #[bon::builder(state_mod = deleteorganizationspendlimit_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn deleteorganizationspendlimit(
@@ -3160,6 +4004,153 @@ where
     ) -> Result<
         super::ApiResponse<models::ProjectSpendLimitDeletedResource>,
         Error<DeleteprojectspendlimitError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the organization bound to the Admin API key. Requires organization.read.
+#[bon::builder(state_mod = get_organization_profile_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_organization_profile(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::TypedOrganizationResource, Error<GetOrganizationProfileError>> {
+    let uri_str = format!("{}/organization", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TypedOrganizationResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TypedOrganizationResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetOrganizationProfileError> = serde_json::from_str(&content)
+            .ok()
+            .map(GetOrganizationProfileError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: get_organization_profile_builder::State> GetOrganizationProfileBuilder<'_, '_, S>
+where
+    S::Configuration: get_organization_profile_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::TypedOrganizationResource, Error<GetOrganizationProfileError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the organization bound to the Admin API key. Requires organization.read.
+///
+/// Sends the same request as [`get_organization_profile`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::TypedOrganizationResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = get_organization_profile_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_organization_profile_response(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::TypedOrganizationResource>, Error<GetOrganizationProfileError>>
+{
+    let uri_str = format!("{}/organization", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetOrganizationProfileError> = serde_json::from_str(&content)
+            .ok()
+            .map(GetOrganizationProfileError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: get_organization_profile_response_builder::State>
+    GetOrganizationProfileResponseBuilder<'_, '_, S>
+where
+    S::Configuration: get_organization_profile_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::TypedOrganizationResource>,
+        Error<GetOrganizationProfileError>,
     > {
         self.call_internal().await
     }
@@ -4359,6 +5350,411 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// List organization-owned health alert rules. Follow next even when a page has no data.
+#[bon::builder(state_mod = listhealthalertrules_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn listhealthalertrules(
+    configuration: &configuration::Configuration,
+    r#type: Option<models::RuleType>,
+    enabled: Option<bool>,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRulePageResource, Error<ListhealthalertrulesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_type = r#type;
+    let p_query_enabled = enabled;
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_type {
+        req_builder = req_builder.query(&[("type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_enabled {
+        req_builder = req_builder.query(&[("enabled", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRulePageResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRulePageResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListhealthalertrulesError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListhealthalertrulesError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: listhealthalertrules_builder::State> ListhealthalertrulesBuilder<'_, '_, '_, S>
+where
+    S::Configuration: listhealthalertrules_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRulePageResource, Error<ListhealthalertrulesError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// List organization-owned health alert rules. Follow next even when a page has no data.
+///
+/// Sends the same request as [`listhealthalertrules`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRulePageResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = listhealthalertrules_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn listhealthalertrules_response(
+    configuration: &configuration::Configuration,
+    r#type: Option<models::RuleType>,
+    enabled: Option<bool>,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HealthAlertRulePageResource>, Error<ListhealthalertrulesError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_type = r#type;
+    let p_query_enabled = enabled;
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_type {
+        req_builder = req_builder.query(&[("type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_enabled {
+        req_builder = req_builder.query(&[("enabled", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListhealthalertrulesError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListhealthalertrulesError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: listhealthalertrules_response_builder::State>
+    ListhealthalertrulesResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: listhealthalertrules_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRulePageResource>,
+        Error<ListhealthalertrulesError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// List health alert rules owned by this project. Follow next even when a page has no data.
+#[bon::builder(state_mod = listprojecthealthalertrules_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn listprojecthealthalertrules(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    r#type: Option<models::RuleType>,
+    enabled: Option<bool>,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRulePageResource, Error<ListprojecthealthalertrulesError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_query_type = r#type;
+    let p_query_enabled = enabled;
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_type {
+        req_builder = req_builder.query(&[("type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_enabled {
+        req_builder = req_builder.query(&[("enabled", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRulePageResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRulePageResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListprojecthealthalertrulesError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListprojecthealthalertrulesError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: listprojecthealthalertrules_builder::State>
+    ListprojecthealthalertrulesBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: listprojecthealthalertrules_builder::IsSet,
+    S::ProjectId: listprojecthealthalertrules_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRulePageResource, Error<ListprojecthealthalertrulesError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// List health alert rules owned by this project. Follow next even when a page has no data.
+///
+/// Sends the same request as [`listprojecthealthalertrules`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRulePageResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = listprojecthealthalertrules_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn listprojecthealthalertrules_response(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    r#type: Option<models::RuleType>,
+    enabled: Option<bool>,
+    limit: Option<i64>,
+    page: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::HealthAlertRulePageResource>,
+    Error<ListprojecthealthalertrulesError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_query_type = r#type;
+    let p_query_enabled = enabled;
+    let p_query_limit = limit;
+    let p_query_page = page;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_type {
+        req_builder = req_builder.query(&[("type", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_enabled {
+        req_builder = req_builder.query(&[("enabled", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_page {
+        req_builder = req_builder.query(&[("page", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListprojecthealthalertrulesError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListprojecthealthalertrulesError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: listprojecthealthalertrules_response_builder::State>
+    ListprojecthealthalertrulesResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: listprojecthealthalertrules_response_builder::IsSet,
+    S::ProjectId: listprojecthealthalertrules_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRulePageResource>,
+        Error<ListprojecthealthalertrulesError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// List the external key configs registered on the user's organization
 #[bon::builder(state_mod = listtheexternalkeyconfigsregisteredontheuser_quote_sorganization_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn listtheexternalkeyconfigsregisteredontheuser_quote_sorganization(
@@ -5235,6 +6631,333 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// Retrieve an immutable trigger or recovery snapshot, retained for 30 days.
+#[bon::builder(state_mod = retrieveahealthalert_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveahealthalert(
+    configuration: &configuration::Configuration,
+    alert_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertResource, Error<RetrieveahealthalertError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_id = alert_id;
+
+    let uri_str = format!(
+        "{}/organization/health/alerts/{alert_id}",
+        configuration.base_path,
+        alert_id = crate::apis::urlencode(p_path_alert_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveahealthalertError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveahealthalertError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveahealthalert_builder::State> RetrieveahealthalertBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieveahealthalert_builder::IsSet,
+    S::AlertId: retrieveahealthalert_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertResource, Error<RetrieveahealthalertError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve an immutable trigger or recovery snapshot, retained for 30 days.
+///
+/// Sends the same request as [`retrieveahealthalert`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieveahealthalert_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveahealthalert_response(
+    configuration: &configuration::Configuration,
+    alert_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HealthAlertResource>, Error<RetrieveahealthalertError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_id = alert_id;
+
+    let uri_str = format!(
+        "{}/organization/health/alerts/{alert_id}",
+        configuration.base_path,
+        alert_id = crate::apis::urlencode(p_path_alert_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveahealthalertError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveahealthalertError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveahealthalert_response_builder::State>
+    RetrieveahealthalertResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieveahealthalert_response_builder::IsSet,
+    S::AlertId: retrieveahealthalert_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<super::ApiResponse<models::HealthAlertResource>, Error<RetrieveahealthalertError>>
+    {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the current configuration of an organization-owned health alert rule.
+#[bon::builder(state_mod = retrieveahealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveahealthalertrule(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRuleResource, Error<RetrieveahealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveahealthalertrule_builder::State> RetrieveahealthalertruleBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieveahealthalertrule_builder::IsSet,
+    S::AlertRuleId: retrieveahealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRuleResource, Error<RetrieveahealthalertruleError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the current configuration of an organization-owned health alert rule.
+///
+/// Sends the same request as [`retrieveahealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieveahealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveahealthalertrule_response(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HealthAlertRuleResource>, Error<RetrieveahealthalertruleError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveahealthalertrule_response_builder::State>
+    RetrieveahealthalertruleResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieveahealthalertrule_response_builder::IsSet,
+    S::AlertRuleId: retrieveahealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRuleResource>,
+        Error<RetrieveahealthalertruleError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// Retrieve a stored external key registration for the user's organization.
 #[bon::builder(state_mod = retrieveanexternalkeyregistration_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn retrieveanexternalkeyregistration(
@@ -5397,6 +7120,678 @@ where
     ) -> Result<
         super::ApiResponse<models::ExternalKeyResource>,
         Error<RetrieveanexternalkeyregistrationError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve a retained notification owned by this project using an organization Admin API key.
+#[bon::builder(state_mod = retrieveaprojecthealthalert_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveaprojecthealthalert(
+    configuration: &configuration::Configuration,
+    alert_id: &str,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertResource, Error<RetrieveaprojecthealthalertError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_id = alert_id;
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alerts/{alert_id}",
+        configuration.base_path,
+        alert_id = crate::apis::urlencode(p_path_alert_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveaprojecthealthalertError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveaprojecthealthalertError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveaprojecthealthalert_builder::State>
+    RetrieveaprojecthealthalertBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: retrieveaprojecthealthalert_builder::IsSet,
+    S::AlertId: retrieveaprojecthealthalert_builder::IsSet,
+    S::ProjectId: retrieveaprojecthealthalert_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertResource, Error<RetrieveaprojecthealthalertError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve a retained notification owned by this project using an organization Admin API key.
+///
+/// Sends the same request as [`retrieveaprojecthealthalert`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieveaprojecthealthalert_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveaprojecthealthalert_response(
+    configuration: &configuration::Configuration,
+    alert_id: &str,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HealthAlertResource>, Error<RetrieveaprojecthealthalertError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_id = alert_id;
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alerts/{alert_id}",
+        configuration.base_path,
+        alert_id = crate::apis::urlencode(p_path_alert_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveaprojecthealthalertError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveaprojecthealthalertError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveaprojecthealthalert_response_builder::State>
+    RetrieveaprojecthealthalertResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: retrieveaprojecthealthalert_response_builder::IsSet,
+    S::AlertId: retrieveaprojecthealthalert_response_builder::IsSet,
+    S::ProjectId: retrieveaprojecthealthalert_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertResource>,
+        Error<RetrieveaprojecthealthalertError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the current configuration of a health alert rule owned by this project.
+#[bon::builder(state_mod = retrieveaprojecthealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveaprojecthealthalertrule(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRuleResource, Error<RetrieveaprojecthealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveaprojecthealthalertrule_builder::State>
+    RetrieveaprojecthealthalertruleBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: retrieveaprojecthealthalertrule_builder::IsSet,
+    S::AlertRuleId: retrieveaprojecthealthalertrule_builder::IsSet,
+    S::ProjectId: retrieveaprojecthealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRuleResource, Error<RetrieveaprojecthealthalertruleError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the current configuration of a health alert rule owned by this project.
+///
+/// Sends the same request as [`retrieveaprojecthealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieveaprojecthealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveaprojecthealthalertrule_response(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::HealthAlertRuleResource>,
+    Error<RetrieveaprojecthealthalertruleError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(RetrieveaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveaprojecthealthalertrule_response_builder::State>
+    RetrieveaprojecthealthalertruleResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: retrieveaprojecthealthalertrule_response_builder::IsSet,
+    S::AlertRuleId: retrieveaprojecthealthalertrule_response_builder::IsSet,
+    S::ProjectId: retrieveaprojecthealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRuleResource>,
+        Error<RetrieveaprojecthealthalertruleError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the organization policy for creating new project-attached keys.
+#[bon::builder(state_mod = retrieveorganization_ap_ikeysettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveorganization_ap_ikeysettings(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationApiKeySettingsResource,
+    Error<RetrieveorganizationApIkeysettingsError>,
+> {
+    let uri_str = format!("{}/organization/api_key_settings", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationApiKeySettingsResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationApiKeySettingsResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveorganizationApIkeysettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveorganizationApIkeysettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveorganization_ap_ikeysettings_builder::State>
+    RetrieveorganizationApIkeysettingsBuilder<'_, '_, S>
+where
+    S::Configuration: retrieveorganization_ap_ikeysettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationApiKeySettingsResource,
+        Error<RetrieveorganizationApIkeysettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the organization policy for creating new project-attached keys.
+///
+/// Sends the same request as [`retrieveorganization_ap_ikeysettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationApiKeySettingsResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieveorganization_ap_ikeysettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveorganization_ap_ikeysettings_response(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationApiKeySettingsResource>,
+    Error<RetrieveorganizationApIkeysettingsError>,
+> {
+    let uri_str = format!("{}/organization/api_key_settings", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveorganizationApIkeysettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveorganizationApIkeysettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveorganization_ap_ikeysettings_response_builder::State>
+    RetrieveorganizationApIkeysettingsResponseBuilder<'_, '_, S>
+where
+    S::Configuration: retrieveorganization_ap_ikeysettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationApiKeySettingsResource>,
+        Error<RetrieveorganizationApIkeysettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the enabled tiers for the organization bound to the Admin API key.
+#[bon::builder(state_mod = retrieveorganizationservicetiersettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveorganizationservicetiersettings(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationServiceTierSettingsResource,
+    Error<RetrieveorganizationservicetiersettingsError>,
+> {
+    let uri_str = format!(
+        "{}/organization/service_tier_settings",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationServiceTierSettingsResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationServiceTierSettingsResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveorganizationservicetiersettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveorganizationservicetiersettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveorganizationservicetiersettings_builder::State>
+    RetrieveorganizationservicetiersettingsBuilder<'_, '_, S>
+where
+    S::Configuration: retrieveorganizationservicetiersettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationServiceTierSettingsResource,
+        Error<RetrieveorganizationservicetiersettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the enabled tiers for the organization bound to the Admin API key.
+///
+/// Sends the same request as [`retrieveorganizationservicetiersettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationServiceTierSettingsResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieveorganizationservicetiersettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieveorganizationservicetiersettings_response(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationServiceTierSettingsResource>,
+    Error<RetrieveorganizationservicetiersettingsError>,
+> {
+    let uri_str = format!(
+        "{}/organization/service_tier_settings",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveorganizationservicetiersettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveorganizationservicetiersettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieveorganizationservicetiersettings_response_builder::State>
+    RetrieveorganizationservicetiersettingsResponseBuilder<'_, '_, S>
+where
+    S::Configuration: retrieveorganizationservicetiersettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationServiceTierSettingsResource>,
+        Error<RetrieveorganizationservicetiersettingsError>,
     > {
         self.call_internal().await
     }
@@ -5573,6 +7968,167 @@ where
     ) -> Result<
         super::ApiResponse<models::ProjectServiceTierSettingsResource>,
         Error<RetrieveprojectservicetiersettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update the organization bound to the Admin API key. Requires organization.write.
+#[bon::builder(state_mod = update_organization_profile_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_organization_profile(
+    configuration: &configuration::Configuration,
+    update_organization_profile_body: &models::UpdateOrganizationProfileBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::TypedOrganizationResource, Error<UpdateOrganizationProfileError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_profile_body = update_organization_profile_body;
+
+    let uri_str = format!("{}/organization", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_profile_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::TypedOrganizationResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::TypedOrganizationResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateOrganizationProfileError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateOrganizationProfileError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: update_organization_profile_builder::State> UpdateOrganizationProfileBuilder<'_, '_, '_, S>
+where
+    S::Configuration: update_organization_profile_builder::IsSet,
+    S::UpdateOrganizationProfileBody: update_organization_profile_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::TypedOrganizationResource, Error<UpdateOrganizationProfileError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update the organization bound to the Admin API key. Requires organization.write.
+///
+/// Sends the same request as [`update_organization_profile`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::TypedOrganizationResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = update_organization_profile_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_organization_profile_response(
+    configuration: &configuration::Configuration,
+    update_organization_profile_body: &models::UpdateOrganizationProfileBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::TypedOrganizationResource>,
+    Error<UpdateOrganizationProfileError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_profile_body = update_organization_profile_body;
+
+    let uri_str = format!("{}/organization", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_profile_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateOrganizationProfileError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateOrganizationProfileError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: update_organization_profile_response_builder::State>
+    UpdateOrganizationProfileResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: update_organization_profile_response_builder::IsSet,
+    S::UpdateOrganizationProfileBody: update_organization_profile_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::TypedOrganizationResource>,
+        Error<UpdateOrganizationProfileError>,
     > {
         self.call_internal().await
     }
@@ -5944,6 +8500,708 @@ where
     ) -> Result<
         super::ApiResponse<models::PlatformProvider>,
         Error<UpdatePlatformworkloadidentityproviderError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update an organization-owned health alert rule using its current version. Omitted fields are preserved.
+#[bon::builder(state_mod = updateahealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateahealthalertrule(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    update_health_alert_rule_body: Option<&models::UpdateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRuleResource, Error<UpdateahealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_body_update_health_alert_rule_body = update_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_update_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateahealthalertrule_builder::State> UpdateahealthalertruleBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: updateahealthalertrule_builder::IsSet,
+    S::AlertRuleId: updateahealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRuleResource, Error<UpdateahealthalertruleError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update an organization-owned health alert rule using its current version. Omitted fields are preserved.
+///
+/// Sends the same request as [`updateahealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = updateahealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateahealthalertrule_response(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    update_health_alert_rule_body: Option<&models::UpdateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<super::ApiResponse<models::HealthAlertRuleResource>, Error<UpdateahealthalertruleError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_body_update_health_alert_rule_body = update_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_update_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateahealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateahealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateahealthalertrule_response_builder::State>
+    UpdateahealthalertruleResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: updateahealthalertrule_response_builder::IsSet,
+    S::AlertRuleId: updateahealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRuleResource>,
+        Error<UpdateahealthalertruleError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update a project-owned health alert rule using its current version. Omitted fields are preserved.
+#[bon::builder(state_mod = updateaprojecthealthalertrule_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateaprojecthealthalertrule(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    project_id: &str,
+    update_health_alert_rule_body: Option<&models::UpdateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::HealthAlertRuleResource, Error<UpdateaprojecthealthalertruleError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_path_project_id = project_id;
+    let p_body_update_health_alert_rule_body = update_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_update_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::HealthAlertRuleResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::HealthAlertRuleResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateaprojecthealthalertrule_builder::State>
+    UpdateaprojecthealthalertruleBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: updateaprojecthealthalertrule_builder::IsSet,
+    S::AlertRuleId: updateaprojecthealthalertrule_builder::IsSet,
+    S::ProjectId: updateaprojecthealthalertrule_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::HealthAlertRuleResource, Error<UpdateaprojecthealthalertruleError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update a project-owned health alert rule using its current version. Omitted fields are preserved.
+///
+/// Sends the same request as [`updateaprojecthealthalertrule`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::HealthAlertRuleResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = updateaprojecthealthalertrule_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateaprojecthealthalertrule_response(
+    configuration: &configuration::Configuration,
+    alert_rule_id: &str,
+    project_id: &str,
+    update_health_alert_rule_body: Option<&models::UpdateHealthAlertRuleBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::HealthAlertRuleResource>,
+    Error<UpdateaprojecthealthalertruleError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_alert_rule_id = alert_rule_id;
+    let p_path_project_id = project_id;
+    let p_body_update_health_alert_rule_body = update_health_alert_rule_body;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/health/alert_rules/{alert_rule_id}",
+        configuration.base_path,
+        alert_rule_id = crate::apis::urlencode(p_path_alert_rule_id),
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_update_health_alert_rule_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateaprojecthealthalertruleError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateaprojecthealthalertruleError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateaprojecthealthalertrule_response_builder::State>
+    UpdateaprojecthealthalertruleResponseBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: updateaprojecthealthalertrule_response_builder::IsSet,
+    S::AlertRuleId: updateaprojecthealthalertrule_response_builder::IsSet,
+    S::ProjectId: updateaprojecthealthalertrule_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::HealthAlertRuleResource>,
+        Error<UpdateaprojecthealthalertruleError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update which project-attached keys can be created. Requires organization.read and organization.write. Omitted key types retain their current policy.
+#[bon::builder(state_mod = updateorganization_ap_ikeysettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateorganization_ap_ikeysettings(
+    configuration: &configuration::Configuration,
+    update_organization_api_key_settings_body: &models::UpdateOrganizationApiKeySettingsBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::OrganizationApiKeySettingsResource, Error<UpdateorganizationApIkeysettingsError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_api_key_settings_body =
+        update_organization_api_key_settings_body;
+
+    let uri_str = format!("{}/organization/api_key_settings", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_api_key_settings_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationApiKeySettingsResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationApiKeySettingsResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateorganizationApIkeysettingsError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateorganizationApIkeysettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateorganization_ap_ikeysettings_builder::State>
+    UpdateorganizationApIkeysettingsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: updateorganization_ap_ikeysettings_builder::IsSet,
+    S::UpdateOrganizationApiKeySettingsBody: updateorganization_ap_ikeysettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationApiKeySettingsResource,
+        Error<UpdateorganizationApIkeysettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Update which project-attached keys can be created. Requires organization.read and organization.write. Omitted key types retain their current policy.
+///
+/// Sends the same request as [`updateorganization_ap_ikeysettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationApiKeySettingsResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = updateorganization_ap_ikeysettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateorganization_ap_ikeysettings_response(
+    configuration: &configuration::Configuration,
+    update_organization_api_key_settings_body: &models::UpdateOrganizationApiKeySettingsBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationApiKeySettingsResource>,
+    Error<UpdateorganizationApIkeysettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_api_key_settings_body =
+        update_organization_api_key_settings_body;
+
+    let uri_str = format!("{}/organization/api_key_settings", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_api_key_settings_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateorganizationApIkeysettingsError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateorganizationApIkeysettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateorganization_ap_ikeysettings_response_builder::State>
+    UpdateorganizationApIkeysettingsResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: updateorganization_ap_ikeysettings_response_builder::IsSet,
+    S::UpdateOrganizationApiKeySettingsBody:
+        updateorganization_ap_ikeysettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationApiKeySettingsResource>,
+        Error<UpdateorganizationApIkeysettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Choose which service tiers requests in this organization can use. Requires organization.read and organization.write. See [`service_tier` in the Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
+#[bon::builder(state_mod = updateorganizationservicetiersettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateorganizationservicetiersettings(
+    configuration: &configuration::Configuration,
+    update_organization_service_tier_settings_body: &models::UpdateOrganizationServiceTierSettingsBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationServiceTierSettingsResource,
+    Error<UpdateorganizationservicetiersettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_service_tier_settings_body =
+        update_organization_service_tier_settings_body;
+
+    let uri_str = format!(
+        "{}/organization/service_tier_settings",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_service_tier_settings_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationServiceTierSettingsResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationServiceTierSettingsResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateorganizationservicetiersettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateorganizationservicetiersettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateorganizationservicetiersettings_builder::State>
+    UpdateorganizationservicetiersettingsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: updateorganizationservicetiersettings_builder::IsSet,
+    S::UpdateOrganizationServiceTierSettingsBody:
+        updateorganizationservicetiersettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationServiceTierSettingsResource,
+        Error<UpdateorganizationservicetiersettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Choose which service tiers requests in this organization can use. Requires organization.read and organization.write. See [`service_tier` in the Responses API](https://developers.openai.com/api/reference/resources/responses/methods/create).
+///
+/// Sends the same request as [`updateorganizationservicetiersettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationServiceTierSettingsResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = updateorganizationservicetiersettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateorganizationservicetiersettings_response(
+    configuration: &configuration::Configuration,
+    update_organization_service_tier_settings_body: &models::UpdateOrganizationServiceTierSettingsBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationServiceTierSettingsResource>,
+    Error<UpdateorganizationservicetiersettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_service_tier_settings_body =
+        update_organization_service_tier_settings_body;
+
+    let uri_str = format!(
+        "{}/organization/service_tier_settings",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_service_tier_settings_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateorganizationservicetiersettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateorganizationservicetiersettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateorganizationservicetiersettings_response_builder::State>
+    UpdateorganizationservicetiersettingsResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: updateorganizationservicetiersettings_response_builder::IsSet,
+    S::UpdateOrganizationServiceTierSettingsBody:
+        updateorganizationservicetiersettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationServiceTierSettingsResource>,
+        Error<UpdateorganizationservicetiersettingsError>,
     > {
         self.call_internal().await
     }

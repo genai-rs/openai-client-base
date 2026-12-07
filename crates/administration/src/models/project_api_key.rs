@@ -15,6 +15,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = project_api_key_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ProjectApiKey {
+    #[serde(
+        rename = "spend_limit",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub spend_limit: Option<Option<models::SpendLimit>>,
     /// The object type, which is always `organization.project.api_key`
     #[serde(rename = "object")]
     pub object: Object,
@@ -27,6 +34,16 @@ pub struct ProjectApiKey {
     /// The Unix timestamp (in seconds) of when the API key was created
     #[serde(rename = "created_at", with = "super::unix_time")]
     pub created_at: jiff::Timestamp,
+    #[serde(rename = "status")]
+    pub status: models::ProjectApiKeyStatus,
+    /// The Unix timestamp (in seconds) when the key was revoked, or null if unavailable.
+    #[serde(
+        rename = "deleted_at",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "super::unix_time::double_option"
+    )]
+    pub deleted_at: Option<Option<jiff::Timestamp>>,
     /// The Unix timestamp (in seconds) when the API key expires, or null if it does not expire.
     #[serde(
         rename = "expires_at",
@@ -55,16 +72,20 @@ impl ProjectApiKey {
         redacted_value: String,
         name: String,
         created_at: jiff::Timestamp,
+        status: models::ProjectApiKeyStatus,
         last_used_at: Option<jiff::Timestamp>,
         id: String,
         owner_project_access: OwnerProjectAccess,
         owner: models::ProjectApiKeyOwner,
     ) -> ProjectApiKey {
         ProjectApiKey {
+            spend_limit: None,
             object,
             redacted_value,
             name,
             created_at,
+            status,
+            deleted_at: None,
             expires_at: None,
             last_used_at,
             id,
@@ -80,6 +101,7 @@ where
     S::RedactedValue: project_api_key_builder::IsSet,
     S::Name: project_api_key_builder::IsSet,
     S::CreatedAt: project_api_key_builder::IsSet,
+    S::Status: project_api_key_builder::IsSet,
     S::Id: project_api_key_builder::IsSet,
     S::OwnerProjectAccess: project_api_key_builder::IsSet,
     S::Owner: project_api_key_builder::IsSet,

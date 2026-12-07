@@ -18,6 +18,7 @@ pub enum CreateExternalStorageBodyProvider {
     AzureExternalStorageProviderParams(models::AzureExternalStorageProviderParams),
     GcpExternalStorageProviderParams(models::GcpExternalStorageProviderParams),
     OciExternalStorageProviderParams(models::OciExternalStorageProviderParams),
+    CustomEndpointProviderParams(models::CustomEndpointProviderParams),
 }
 
 impl<'de> Deserialize<'de> for CreateExternalStorageBodyProvider {
@@ -48,6 +49,10 @@ impl CreateExternalStorageBodyProvider {
                 .map(Self::GcpExternalStorageProviderParams),
             Tag::Value("oci") => dispatch::decode(value, UNION, "OciExternalStorageProviderParams")
                 .map(Self::OciExternalStorageProviderParams),
+            Tag::Value("custom_endpoint") => {
+                dispatch::decode(value, UNION, "CustomEndpointProviderParams")
+                    .map(Self::CustomEndpointProviderParams)
+            }
             Tag::Value(other) => Err(dispatch::unknown_tag(UNION, TAG, other)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -74,6 +79,10 @@ impl std::fmt::Display for CreateExternalStorageBodyProvider {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::CustomEndpointProviderParams(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
         }
     }
 }
@@ -81,8 +90,11 @@ impl std::fmt::Display for CreateExternalStorageBodyProvider {
 impl crate::models::validation::Validate for CreateExternalStorageBodyProvider {
     fn validate_into(
         &self,
-        _path: &crate::models::validation::Path<'_>,
-        _errors: &mut Vec<crate::models::validation::ValidationError>,
+        path: &crate::models::validation::Path<'_>,
+        errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
+        if let Self::CustomEndpointProviderParams(value) = self {
+            crate::models::validation::Validate::validate_into(value, path, errors);
+        }
     }
 }
