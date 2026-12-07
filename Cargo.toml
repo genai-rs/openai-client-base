@@ -242,7 +242,7 @@ members = [
 ]
 
 [workspace.package]
-version = "0.37.1"
+version = "0.37.1+openai.2.3.0.20261119"
 authors = ["Tim Van Wassenhove <github@timvw.be>"]
 license = "MIT OR Apache-2.0"
 edition = "2021"
