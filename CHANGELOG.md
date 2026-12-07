@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.38.0+openai.2.3.0.20261119](https://github.com/genai-rs/openai-client-base/compare/v0.37.1+openai.2.3.0.20261119...v0.38.0+openai.2.3.0.20261119) - 2026-12-07
+## [0.38.0+openai.2.3.0.20261207](https://github.com/genai-rs/openai-client-base/compare/v0.37.1+openai.2.3.0.20261119...v0.38.0+openai.2.3.0.20261207) - 2026-12-07
 
 ### Added
 
