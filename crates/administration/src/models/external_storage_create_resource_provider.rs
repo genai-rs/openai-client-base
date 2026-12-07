@@ -13,16 +13,17 @@ use serde::{Deserialize, Serialize};
 
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
-pub enum Provider {
+pub enum ExternalStorageCreateResourceProvider {
     AwsExternalStorageProviderResponse(models::AwsExternalStorageProviderResponse),
     AzureExternalStorageProviderResponse(models::AzureExternalStorageProviderResponse),
     GcpExternalStorageProviderResponse(models::GcpExternalStorageProviderResponse),
     OciExternalStorageProviderResponse(models::OciExternalStorageProviderResponse),
+    CreatedCustomEndpointProviderResponse(models::CreatedCustomEndpointProviderResponse),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
 
-impl<'de> Deserialize<'de> for Provider {
+impl<'de> Deserialize<'de> for ExternalStorageCreateResourceProvider {
     fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
     where
         D: serde::Deserializer<'de>,
@@ -32,12 +33,12 @@ impl<'de> Deserialize<'de> for Provider {
     }
 }
 
-impl Provider {
+impl ExternalStorageCreateResourceProvider {
     /// Decodes the variant that `type` selects, so an error is that variant's.
     #[inline]
     fn dispatch(value: serde_json::Value) -> Result<Self, String> {
         use models::union_dispatch::{self as dispatch, Tag};
-        const UNION: &str = "Provider";
+        const UNION: &str = "ExternalStorageCreateResourceProvider";
         const TAG: &str = "type";
         match dispatch::tag(&value, UNION, TAG)? {
             Tag::Value("aws") => {
@@ -56,6 +57,10 @@ impl Provider {
                 dispatch::decode(value, UNION, "OciExternalStorageProviderResponse")
                     .map(Self::OciExternalStorageProviderResponse)
             }
+            Tag::Value("custom_endpoint") => {
+                dispatch::decode(value, UNION, "CreatedCustomEndpointProviderResponse")
+                    .map(Self::CreatedCustomEndpointProviderResponse)
+            }
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -63,7 +68,7 @@ impl Provider {
     }
 }
 
-impl std::fmt::Display for Provider {
+impl std::fmt::Display for ExternalStorageCreateResourceProvider {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::AwsExternalStorageProviderResponse(value) => match serde_json::to_string(value) {
@@ -83,12 +88,18 @@ impl std::fmt::Display for Provider {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::CreatedCustomEndpointProviderResponse(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
 }
 
-impl crate::models::validation::Validate for Provider {
+impl crate::models::validation::Validate for ExternalStorageCreateResourceProvider {
     fn validate_into(
         &self,
         _path: &crate::models::validation::Path<'_>,

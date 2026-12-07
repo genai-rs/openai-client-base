@@ -17,6 +17,8 @@ pub struct BetaTokenCountsBody {
     /// ID of the model to use
     #[serde(rename = "model", skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
+    #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
+    pub access_programs: Option<models::BetaTokenCountAccessProgramsParam>,
     #[serde(
         rename = "input",
         default,
@@ -94,6 +96,7 @@ impl BetaTokenCountsBody {
     pub fn new() -> BetaTokenCountsBody {
         BetaTokenCountsBody {
             model: None,
+            access_programs: None,
             input: None,
             previous_response_id: None,
             tools: None,

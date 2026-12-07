@@ -559,6 +559,10 @@ pub mod image_gen_usage;
 #[cfg(feature = "image-types")]
 pub use self::image_gen_usage::ImageGenUsage;
 #[cfg(feature = "image-types")]
+pub mod image_moderation;
+#[cfg(feature = "image-types")]
+pub use self::image_moderation::ImageModeration;
+#[cfg(feature = "image-types")]
 pub mod image_ref_param;
 #[cfg(feature = "image-types")]
 pub use self::image_ref_param::ImageRefParam;

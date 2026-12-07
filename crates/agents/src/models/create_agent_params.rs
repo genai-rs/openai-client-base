@@ -94,7 +94,7 @@ pub struct CreateAgentParams {
         skip_serializing_if = "Option::is_none"
     )]
     pub multi_agent: Option<Option<models::MultiAgentConfigCurrentParam>>,
-    /// Context compaction settings. Omission or null uses blocking compaction.
+    /// Context compaction settings.
     #[serde(
         rename = "compaction",
         default,

@@ -22,6 +22,8 @@ pub enum AgentToolResource {
     WebSearch(models::AgentToolResourceWebSearch),
     ComputerUse(models::AgentToolResourceComputerUse),
     Automations(models::AgentToolResourceAutomations),
+    Memory(models::AgentToolResourceMemory),
+    History(models::AgentToolResourceHistory),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -61,6 +63,8 @@ impl AgentToolResource {
             Tag::Value("automations") => {
                 dispatch::decode(value, UNION, "Automations").map(Self::Automations)
             }
+            Tag::Value("memory") => dispatch::decode(value, UNION, "Memory").map(Self::Memory),
+            Tag::Value("history") => dispatch::decode(value, UNION, "History").map(Self::History),
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -95,6 +99,14 @@ impl std::fmt::Display for AgentToolResource {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::Memory(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::History(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
@@ -114,6 +126,12 @@ impl crate::models::validation::Validate for AgentToolResource {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::WebSearch(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::Memory(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::History(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

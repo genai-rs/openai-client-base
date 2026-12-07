@@ -1665,7 +1665,7 @@ pub async fn usage_costs(
     limit: Option<i64>,
     page: Option<&str>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
-) -> Result<models::UsageResponse, Error<UsageCostsError>> {
+) -> Result<models::PublicOrganizationCostsResource, Error<UsageCostsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_start_time = start_time;
     let p_query_end_time = end_time;
@@ -1747,8 +1747,8 @@ pub async fn usage_costs(
         let content = resp.text().await?;
         match content_type {
             ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
-            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::UsageResponse`"))),
-            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::UsageResponse`")))),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::PublicOrganizationCostsResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::PublicOrganizationCostsResource`")))),
         }
     } else {
         let headers = resp.headers().clone();
@@ -1787,7 +1787,9 @@ where
 {
     /// Finishes building and performs the requested action.
     #[inline(always)]
-    pub async fn call(self) -> Result<models::UsageResponse, Error<UsageCostsError>> {
+    pub async fn call(
+        self,
+    ) -> Result<models::PublicOrganizationCostsResource, Error<UsageCostsError>> {
         self.call_internal().await
     }
 }
@@ -1796,7 +1798,7 @@ where
 ///
 /// Sends the same request as [`usage_costs`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
-/// `models::UsageResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// `models::PublicOrganizationCostsResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
 #[bon::builder(state_mod = usage_costs_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn usage_costs_response(
@@ -1811,7 +1813,7 @@ pub async fn usage_costs_response(
     limit: Option<i64>,
     page: Option<&str>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
-) -> Result<super::ApiResponse<models::UsageResponse>, Error<UsageCostsError>> {
+) -> Result<super::ApiResponse<models::PublicOrganizationCostsResource>, Error<UsageCostsError>> {
     // add a prefix to parameters to efficiently prevent name collisions
     let p_query_start_time = start_time;
     let p_query_end_time = end_time;
@@ -1926,7 +1928,8 @@ where
     #[inline(always)]
     pub async fn call(
         self,
-    ) -> Result<super::ApiResponse<models::UsageResponse>, Error<UsageCostsError>> {
+    ) -> Result<super::ApiResponse<models::PublicOrganizationCostsResource>, Error<UsageCostsError>>
+    {
         self.call_internal().await
     }
 }

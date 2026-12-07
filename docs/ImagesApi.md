@@ -50,7 +50,7 @@ create_image().configuration(&configuration).create_image_request(..).options(&o
 
 ## create_image_edit
 
-> models::ImagesResponse create_image_edit(image, prompt, model, frame_count, frame_duration_ms, complexity, mask, markup, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
+> models::ImagesResponse create_image_edit(image, prompt, model, frame_count, frame_duration_ms, complexity, mask, markup, moderation, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
 Create image edit
 
 Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT Image models.
@@ -67,6 +67,7 @@ Name | Type | Description  | Required | Notes
 **complexity** | Option<[**models::Complexity**](Complexity.md)> |  |  |
 **mask** | Option<**timvw_rust_runtime::Upload**> | An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where `image` should be edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG file, less than 4MB, and have the same dimensions as `image`. |  |
 **markup** | Option<**timvw_rust_runtime::Upload**> | A transparent PNG overlaid on the first image to guide the edit. Must match that image's dimensions after orientation and contain transparent pixels. Supports GPT Image 2.5 and 2.6. Cannot be combined with mask. |  |
+**moderation** | Option<[**models::ImageModeration**](ImageModeration.md)> |  |  |
 **background** | Option<**String**> | Set the background of the generated image(s). This parameter is only supported for the GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default value). When `auto` is used, the model will automatically determine the best background for the image.  `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\\\"auto\\\"`. |  |
 **n** | Option<**i64**> | The number of images to generate. Must be between 1 and 10.  Defaults to `1`. |  |
 **size** | Option<[**models::CreateImageEditRequestSize**](CreateImageEditRequestSize.md)> |  |  |
@@ -172,7 +173,7 @@ create_image_edit_json_stream().configuration(&configuration).edit_image_body_js
 
 ## create_image_edit_stream
 
-> models::ImageEditStreamEvent create_image_edit_stream(image, prompt, model, frame_count, frame_duration_ms, complexity, mask, markup, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
+> models::ImageEditStreamEvent create_image_edit_stream(image, prompt, model, frame_count, frame_duration_ms, complexity, mask, markup, moderation, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
 Create image edit
 
 Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT Image models.
@@ -189,6 +190,7 @@ Name | Type | Description  | Required | Notes
 **complexity** | Option<[**models::Complexity**](Complexity.md)> |  |  |
 **mask** | Option<**timvw_rust_runtime::Upload**> | An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where `image` should be edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG file, less than 4MB, and have the same dimensions as `image`. |  |
 **markup** | Option<**timvw_rust_runtime::Upload**> | A transparent PNG overlaid on the first image to guide the edit. Must match that image's dimensions after orientation and contain transparent pixels. Supports GPT Image 2.5 and 2.6. Cannot be combined with mask. |  |
+**moderation** | Option<[**models::ImageModeration**](ImageModeration.md)> |  |  |
 **background** | Option<**String**> | Set the background of the generated image(s). This parameter is only supported for the GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default value). When `auto` is used, the model will automatically determine the best background for the image.  `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\\\"auto\\\"`. |  |
 **n** | Option<**i64**> | The number of images to generate. Must be between 1 and 10.  Defaults to `1`. |  |
 **size** | Option<[**models::CreateImageEditRequestSize**](CreateImageEditRequestSize.md)> |  |  |

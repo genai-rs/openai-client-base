@@ -371,6 +371,7 @@ pub async fn create_image_edit(
     complexity: Option<models::Complexity>,
     #[builder(into)] mask: Option<timvw_rust_runtime::Upload>,
     #[builder(into)] markup: Option<timvw_rust_runtime::Upload>,
+    moderation: Option<models::ImageModeration>,
     background: Option<&str>,
     n: Option<i64>,
     size: Option<models::CreateImageEditRequestSize>,
@@ -395,6 +396,7 @@ pub async fn create_image_edit(
     let p_form_complexity = complexity;
     let p_form_mask = mask;
     let p_form_markup = markup;
+    let p_form_moderation = moderation;
     let p_form_background = background;
     let p_form_n = n;
     let p_form_size = size;
@@ -445,6 +447,9 @@ pub async fn create_image_edit(
         // Add file to multipart form
         multipart_form =
             multipart_helper::add_file_to_form(multipart_form, param_value, "markup").await?;
+    }
+    if let Some(param_value) = p_form_moderation {
+        multipart_form = multipart_form.text("moderation", param_value.to_string());
     }
     if let Some(param_value) = p_form_background {
         multipart_form = multipart_form.text("background", param_value.to_string());
@@ -586,6 +591,7 @@ pub async fn create_image_edit_response(
     complexity: Option<models::Complexity>,
     #[builder(into)] mask: Option<timvw_rust_runtime::Upload>,
     #[builder(into)] markup: Option<timvw_rust_runtime::Upload>,
+    moderation: Option<models::ImageModeration>,
     background: Option<&str>,
     n: Option<i64>,
     size: Option<models::CreateImageEditRequestSize>,
@@ -610,6 +616,7 @@ pub async fn create_image_edit_response(
     let p_form_complexity = complexity;
     let p_form_mask = mask;
     let p_form_markup = markup;
+    let p_form_moderation = moderation;
     let p_form_background = background;
     let p_form_n = n;
     let p_form_size = size;
@@ -660,6 +667,9 @@ pub async fn create_image_edit_response(
         // Add file to multipart form
         multipart_form =
             multipart_helper::add_file_to_form(multipart_form, param_value, "markup").await?;
+    }
+    if let Some(param_value) = p_form_moderation {
+        multipart_form = multipart_form.text("moderation", param_value.to_string());
     }
     if let Some(param_value) = p_form_background {
         multipart_form = multipart_form.text("background", param_value.to_string());
@@ -1097,6 +1107,7 @@ pub async fn create_image_edit_stream(
     complexity: Option<models::Complexity>,
     #[builder(into)] mask: Option<timvw_rust_runtime::Upload>,
     #[builder(into)] markup: Option<timvw_rust_runtime::Upload>,
+    moderation: Option<models::ImageModeration>,
     background: Option<&str>,
     n: Option<i64>,
     size: Option<models::CreateImageEditRequestSize>,
@@ -1124,6 +1135,7 @@ pub async fn create_image_edit_stream(
     let p_form_complexity = complexity;
     let p_form_mask = mask;
     let p_form_markup = markup;
+    let p_form_moderation = moderation;
     let p_form_background = background;
     let p_form_n = n;
     let p_form_size = size;
@@ -1174,6 +1186,9 @@ pub async fn create_image_edit_stream(
         // Add file to multipart form
         multipart_form =
             multipart_helper::add_file_to_form(multipart_form, param_value, "markup").await?;
+    }
+    if let Some(param_value) = p_form_moderation {
+        multipart_form = multipart_form.text("moderation", param_value.to_string());
     }
     if let Some(param_value) = p_form_background {
         multipart_form = multipart_form.text("background", param_value.to_string());

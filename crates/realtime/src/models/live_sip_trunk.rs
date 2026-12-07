@@ -25,6 +25,14 @@ pub struct LiveSipTrunk {
     /// Validation: `pattern: ^\+[1-9][0-9]{1,14}$`.
     #[serde(rename = "caller_number")]
     pub caller_number: String,
+    /// Audio codec profiles to offer to the SIP provider, most preferred first. Names are case-insensitive and each profile may appear only once. Omit this field to offer all profiles in the order shown.  - `opus` offers Opus as `opus/48000/2` (48 kHz RTP clock, 2 channels). - `PCMU` offers G.711 μ-law as `PCMU/8000` (8 kHz RTP clock, 1 channel). - `PCMA` offers G.711 A-law as `PCMA/8000` (8 kHz RTP clock, 1 channel). - `AMR-WB` offers octet-aligned AMR-WB, mode 2 at 12.65 kbit/s as `AMR-WB/16000` (16 kHz RTP clock, 1 channel). SDP format parameters are `max-red=0;mode-change-capability=2;mode-set=2;octet-align=1`.
+    ///
+    /// Validation: `minItems: 1`, `uniqueItems: true`; each item: `pattern: ^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$`.
+    #[serde(
+        rename = "audio_codec_preferences",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub audio_codec_preferences: Option<Vec<String>>,
 }
 
 impl LiveSipTrunk {
@@ -38,6 +46,7 @@ impl LiveSipTrunk {
             provider_url,
             auth,
             caller_number,
+            audio_codec_preferences: None,
         }
     }
 }
@@ -69,8 +78,37 @@ impl crate::models::validation::Validate for LiveSipTrunk {
             &path.field("caller_number"),
             errors,
         );
+        if let Some(value0) = &self.audio_codec_preferences {
+            crate::models::validation::items(
+                value0.len(),
+                Some(1),
+                None,
+                &path.field("audio_codec_preferences"),
+                errors,
+            );
+            crate::models::validation::unique_items(
+                value0,
+                &path.field("audio_codec_preferences"),
+                errors,
+            );
+            for (index1, item1) in value0.iter().enumerate() {
+                crate::models::validation::pattern(
+                    item1,
+                    &PATTERN_1,
+                    r"^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$",
+                    &path.field("audio_codec_preferences").index(index1),
+                    errors,
+                );
+            }
+        }
     }
 }
 
 static PATTERN_0: std::sync::LazyLock<Option<regex::Regex>> =
     std::sync::LazyLock::new(|| regex::Regex::new(r"^\+[1-9][0-9]{1,14}$").ok());
+static PATTERN_1: std::sync::LazyLock<Option<regex::Regex>> = std::sync::LazyLock::new(|| {
+    regex::Regex::new(
+        r"^([oO][pP][uU][sS]|[pP][cC][mM][uU]|[pP][cC][mM][aA]|[aA][mM][rR]-[wW][bB])$",
+    )
+    .ok()
+});

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**usage** | Option<[**models::TokenUsageResource**](TokenUsageResource.md)> | Best-effort token usage across this subagent's own turns, including turns after a resume. On list and retrieve, null means a subtotal is unavailable. Nested subagents have their own subtotals. Session usage already includes these tokens. | [optional]
 **id** | **String** | The ID of the subagent. | 
 **object** | [**models::SubagentObjectResource**](SubagentObjectResource.md) |  | 
 **session_id** | **String** | The ID of the session that owns the subagent. | 
