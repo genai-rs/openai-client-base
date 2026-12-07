@@ -186,6 +186,41 @@ class StampTests(unittest.TestCase):
         self.assertNotIn("20261207", twice)
 
 
+class ReleasePrTextTests(unittest.TestCase):
+    BODY = (
+        "## openai-client-base 0.37.1+openai.2.3.0.20261119 → 0.38.0+openai.2.3.0.20261119\n"
+        "[since v0.37.1+openai.2.3.0.20261119](https://x/compare/v0.37.1+openai.2.3.0.20261119...HEAD)\n"
+        "## [0.38.0+openai.2.3.0.20261119](https://x/compare/v0.37.1+openai.2.3.0.20261119"
+        "...v0.38.0+openai.2.3.0.20261119) - 2026-12-07\n"
+    )
+
+    def test_old_metadata_is_replaced_in_title_and_body(self):
+        title, body = MODULE.release_pr_text(
+            "chore: release version 0.38.0+openai.2.3.0.20261119", self.BODY, "0.38.0+openai.2.3.0.20261207"
+        )
+        self.assertEqual(title, "chore: release version 0.38.0+openai.2.3.0.20261207")
+        self.assertIn("→ 0.38.0+openai.2.3.0.20261207\n", body)
+        self.assertIn("## [0.38.0+openai.2.3.0.20261207](", body)
+        self.assertIn("...v0.38.0+openai.2.3.0.20261207)", body)
+        # The previous release keeps its own metadata.
+        self.assertEqual(body.count("0.37.1+openai.2.3.0.20261119"), 4)
+
+    def test_plain_version_gets_metadata_but_not_inside_other_versions(self):
+        body = "0.37.1 → 0.38.0\n[0.38.0](https://x/compare/v0.37.1...v0.38.0)\n10.38.0 0.38.0.1 0.38.0+x\n"
+        title, result = MODULE.release_pr_text("chore: release version 0.38.0", body, "0.38.0+openai.2.3.0.20261207")
+        self.assertEqual(title, "chore: release version 0.38.0+openai.2.3.0.20261207")
+        self.assertIn("0.37.1 → 0.38.0+openai.2.3.0.20261207\n", result)
+        self.assertIn("...v0.38.0+openai.2.3.0.20261207)", result)
+        self.assertIn("10.38.0 0.38.0.1 0.38.0+x", result)
+
+    def test_unchanged_when_already_stamped_or_another_version(self):
+        stamped = "chore: release version 0.38.0+openai.2.3.0.20261207"
+        self.assertEqual(MODULE.release_pr_text(stamped, "b", "0.38.0+openai.2.3.0.20261207"), (stamped, "b"))
+        other = "chore: release version 0.39.0"
+        self.assertEqual(MODULE.release_pr_text(other, "b", "0.38.0+openai.2.3.0.20261207"), (other, "b"))
+        self.assertEqual(MODULE.release_pr_text("chore: deps", "b", "0.38.0+x"), ("chore: deps", "b"))
+
+
 class WorkflowTests(unittest.TestCase):
     def test_stamp_runs_on_release_prs_and_commits_as_a_bot(self):
         import yaml
@@ -198,6 +233,7 @@ class WorkflowTests(unittest.TestCase):
         self.assertIn("--lock Cargo.lock", run)
         self.assertIn('user.name "github-actions[bot]"', run)
         self.assertIn('"chore: add the OpenAI spec version as build metadata"', run)
+        self.assertIn("openai_version.py pr-text", run)
         # release-plz's branch prefix (release-plz.toml) is what the job matches.
         config = tomllib.loads((ROOT / "release-plz.toml").read_text())
         self.assertEqual(config["workspace"]["pr_branch_prefix"], "automated/release-plz/")

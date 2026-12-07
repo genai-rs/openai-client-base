@@ -122,7 +122,9 @@ in Cargo.toml. `.github/workflows/release-version-metadata.yml` runs
 to `[workspace.package] version`, keeps the `=` pins of `[workspace.dependencies]`
 on the plain version, updates the workspace crates in Cargo.lock and the new
 CHANGELOG entry, and pushes that as a `github-actions[bot]` commit (release-plz
-keeps updating a PR whose extra commits are by bots). The metadata is never
+keeps updating a PR whose extra commits are by bots). It also replaces the version
+release-plz chose (which still carries the previous release's metadata) in the
+release PR's title and body (`openai_version.py pr-text`). The metadata is never
 added on main: release-plz orders versions including build metadata, and
 crates.io rejects a version that differs from a published one only in build
 metadata. langfuse-client-base uses the same shape (`+langfuse.…`).
