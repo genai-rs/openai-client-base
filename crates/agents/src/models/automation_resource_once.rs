@@ -43,7 +43,7 @@ pub struct AutomationResourceOnce {
     pub metadata: std::collections::HashMap<String, String>,
     #[serde(rename = "created_by")]
     pub created_by: models::AutomationCreatedByResource,
-    /// Why the service paused this schedule, or null for other schedules.  Defaults to `\"target_session_failed\"`.
+    /// Why the service paused this schedule, or null for other schedules.
     #[serde(
         rename = "pause_reason",
         default,
@@ -167,7 +167,7 @@ pub enum Object {
     Unknown,
 }
 
-/// Why the service paused this schedule, or null for other schedules.  Defaults to `\"target_session_failed\"`.
+/// Why the service paused this schedule, or null for other schedules.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum PauseReason {
     #[serde(rename = "target_session_failed")]

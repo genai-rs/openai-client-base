@@ -43,7 +43,7 @@ pub struct AutomationInvocationResource {
     pub session_id: Option<String>,
     #[serde(rename = "status")]
     pub status: models::AutomationInvocationStatusResource,
-    /// Why an occurrence was skipped, or null when it was not skipped.  Defaults to `\"pending_delivery\"`.
+    /// Why an occurrence was skipped, or null when it was not skipped.
     #[serde(rename = "skip_reason", default)]
     pub skip_reason: Option<SkipReason>,
     /// The permanent delivery failure, or null when no failure occurred.
@@ -142,7 +142,7 @@ pub enum Object {
     Unknown,
 }
 
-/// Why an occurrence was skipped, or null when it was not skipped.  Defaults to `\"pending_delivery\"`.
+/// Why an occurrence was skipped, or null when it was not skipped.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum SkipReason {
     #[serde(rename = "pending_delivery")]
