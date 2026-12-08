@@ -222,7 +222,7 @@ workspace = true
 # release versions as build metadata (+openai.<version>.<spec-date>).
 [package.metadata.openai]
 version = "2.3.0"
-spec-date = "20261207"
+spec-date = "20261208"
 
 # splitCrates: this crate is the facade of a workspace; the models and API functions are in the crates below,
 # which it re-exports under its own paths.
