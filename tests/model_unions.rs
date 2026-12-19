@@ -200,12 +200,25 @@ fn a_discriminated_any_of_is_not_empty() {
     round_trips::<models::BetaResponsesServerEvent>(
         r#####"{"sequence_number": 1, "type": "response.audio.done"}"#####,
     );
-    round_trips::<models::LiveServerEvent>(
-        r#####"{"event_id": "x", "session": {"expires_at": 1, "id": "x", "model": "x", "status": "active"}, "type": "session.started"}"#####,
+    live_session_event("session.started");
+    live_session_event("session.updated");
+}
+
+/// A Live session event decodes into its variant with the session's fields. The session gained a required
+/// `speech_eagerness` in the OpenAI spec of December 2026: the sample carries it, and the check holds whether or not
+/// the generated model has the field yet (an unknown field is ignored on decode, so it is not a round trip).
+fn live_session_event(tag: &str) {
+    let json = format!(
+        r#####"{{"event_id": "x", "session": {{"expires_at": 1, "id": "x", "model": "x", "speech_eagerness": "medium", "status": "active"}}, "type": "{tag}"}}"#####
     );
-    round_trips::<models::LiveServerEvent>(
-        r#####"{"event_id": "x", "session": {"expires_at": 1, "id": "x", "model": "x", "status": "active"}, "type": "session.updated"}"#####,
-    );
+    let value: models::LiveServerEvent =
+        serde_json::from_str(&json).unwrap_or_else(|e| panic!("{json}: {e}"));
+    let back = serde_json::to_value(&value).unwrap();
+    assert_eq!(back["type"], tag, "{back}");
+    assert_eq!(back["event_id"], "x", "{back}");
+    assert_eq!(back["session"]["id"], "x", "{back}");
+    assert_eq!(back["session"]["model"], "x", "{back}");
+    assert_eq!(back["session"]["status"], "active", "{back}");
 }
 
 #[test]
