@@ -50,7 +50,7 @@ create_image().configuration(&configuration).create_image_request(..).options(&o
 
 ## create_image_edit
 
-> models::ImagesResponse create_image_edit(image, prompt, model, frame_count, frame_duration_ms, complexity, mask, markup, moderation, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
+> models::ImagesResponse create_image_edit(image, prompt, model, frame_count, frame_duration_ms, complexity, encrypted_edit_state, mask, markup, moderation, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
 Create image edit
 
 Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT Image models.
@@ -65,10 +65,11 @@ Name | Type | Description  | Required | Notes
 **frame_count** | Option<**i64**> | Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model. |  |
 **frame_duration_ms** | Option<**i64**> | Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif. |  |
 **complexity** | Option<[**models::Complexity**](Complexity.md)> |  |  |
+**encrypted_edit_state** | Option<**String**> | To help preserve details, send the latest image and its edit state unchanged. Put that image first. |  |
 **mask** | Option<**timvw_rust_runtime::Upload**> | An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where `image` should be edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG file, less than 4MB, and have the same dimensions as `image`. |  |
 **markup** | Option<**timvw_rust_runtime::Upload**> | A transparent PNG overlaid on the first image to guide the edit. Must match that image's dimensions after orientation and contain transparent pixels. Supports GPT Image 2.5 and 2.6. Cannot be combined with mask. |  |
 **moderation** | Option<[**models::ImageModeration**](ImageModeration.md)> |  |  |
-**background** | Option<**String**> | Set the background of the generated image(s). This parameter is only supported for the GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default value). When `auto` is used, the model will automatically determine the best background for the image.  `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\\\"auto\\\"`. |  |
+**background** | Option<**String**> | Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.  Defaults to `\\\"auto\\\"`. |  |
 **n** | Option<**i64**> | The number of images to generate. Must be between 1 and 10.  Defaults to `1`. |  |
 **size** | Option<[**models::CreateImageEditRequestSize**](CreateImageEditRequestSize.md)> |  |  |
 **response_format** | Option<**String**> | Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return base64-encoded images. |  |
@@ -80,7 +81,7 @@ Name | Type | Description  | Required | Notes
 **input_fidelity** | Option<[**models::InputFidelity**](InputFidelity.md)> |  |  |
 **stream** | Option<**bool**> | Edit the image in streaming mode. Defaults to `false`. See the [Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.  |  |
 **partial_images** | Option<**i64**> | The number of partial images to generate. This parameter is used for streaming responses that return partial images. Value must be between 0 and 3. When set to 0, the response will be a single image sent in one streaming event.  Note that the final image may be sent before the full number of partial images are generated if the full image is generated more quickly.  |  |
-**quality** | Option<**String**> | The quality of the image that will be generated for GPT image models. The GPT image models support `low`, `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.  Defaults to `\\\"auto\\\"`. |  |
+**quality** | Option<**String**> | Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.  Defaults to `\\\"auto\\\"`. |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore
@@ -173,7 +174,7 @@ create_image_edit_json_stream().configuration(&configuration).edit_image_body_js
 
 ## create_image_edit_stream
 
-> models::ImageEditStreamEvent create_image_edit_stream(image, prompt, model, frame_count, frame_duration_ms, complexity, mask, markup, moderation, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
+> models::ImageEditStreamEvent create_image_edit_stream(image, prompt, model, frame_count, frame_duration_ms, complexity, encrypted_edit_state, mask, markup, moderation, background, n, size, response_format, output_format, svg, output_compression, safety_identifier, user, input_fidelity, stream, partial_images, quality, options)
 Create image edit
 
 Creates an edited or extended image given one or more source images and a prompt. This endpoint supports GPT Image models.
@@ -188,10 +189,11 @@ Name | Type | Description  | Required | Notes
 **frame_count** | Option<**i64**> | Number of frames for GIF output. Accepts integers from 2 through 16. Defaults to 9 when omitted. Only supported with output_format=gif. The requested size must satisfy the selected model's GIF size limits. GIF output does not support streaming, partial images, masks, or custom output compression. Requires access to the GIF preview for the selected model. |  |
 **frame_duration_ms** | Option<**i64**> | Requested delay per GIF frame, in milliseconds. Defaults to 200 when omitted. GIF output rounds to the nearest 10 ms and caps the encoded delay at 655,350 ms per frame. Only supported with output_format=gif. |  |
 **complexity** | Option<[**models::Complexity**](Complexity.md)> |  |  |
+**encrypted_edit_state** | Option<**String**> | To help preserve details, send the latest image and its edit state unchanged. Put that image first. |  |
 **mask** | Option<**timvw_rust_runtime::Upload**> | An additional image whose fully transparent areas (e.g. where alpha is zero) indicate where `image` should be edited. If there are multiple images provided, the mask will be applied on the first image. Must be a valid PNG file, less than 4MB, and have the same dimensions as `image`. |  |
 **markup** | Option<**timvw_rust_runtime::Upload**> | A transparent PNG overlaid on the first image to guide the edit. Must match that image's dimensions after orientation and contain transparent pixels. Supports GPT Image 2.5 and 2.6. Cannot be combined with mask. |  |
 **moderation** | Option<[**models::ImageModeration**](ImageModeration.md)> |  |  |
-**background** | Option<**String**> | Set the background of the generated image(s). This parameter is only supported for the GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default value). When `auto` is used, the model will automatically determine the best background for the image.  `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\\\"auto\\\"`. |  |
+**background** | Option<**String**> | Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.  Defaults to `\\\"auto\\\"`. |  |
 **n** | Option<**i64**> | The number of images to generate. Must be between 1 and 10.  Defaults to `1`. |  |
 **size** | Option<[**models::CreateImageEditRequestSize**](CreateImageEditRequestSize.md)> |  |  |
 **response_format** | Option<**String**> | Legacy response format parameter for retired image models. Unsupported for GPT image models, which always return base64-encoded images. |  |
@@ -203,7 +205,7 @@ Name | Type | Description  | Required | Notes
 **input_fidelity** | Option<[**models::InputFidelity**](InputFidelity.md)> |  |  |
 **stream** | Option<**bool**> | Edit the image in streaming mode. Defaults to `false`. See the [Image generation guide](https://developers.openai.com/api/docs/guides/image-generation) for more information.  |  |
 **partial_images** | Option<**i64**> | The number of partial images to generate. This parameter is used for streaming responses that return partial images. Value must be between 0 and 3. When set to 0, the response will be a single image sent in one streaming event.  Note that the final image may be sent before the full number of partial images are generated if the full image is generated more quickly.  |  |
-**quality** | Option<**String**> | The quality of the image that will be generated for GPT image models. The GPT image models support `low`, `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.  Defaults to `\\\"auto\\\"`. |  |
+**quality** | Option<**String**> | Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.  Defaults to `\\\"auto\\\"`. |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore
@@ -265,7 +267,7 @@ create_image_stream().configuration(&configuration).create_image_request(..).opt
 > models::ImagesResponse create_image_variation(image, model, n, response_format, size, user, options)
 Create image variation
 
-This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a prompt to create a variation of an image. The request and response schemas below describe the legacy contract.
+Image variations retired on May 12, 2026. Requests return HTTP 410. Use [image edits](https://developers.openai.com/api/reference/resources/images/methods/edit) with `gpt-image-2.6-flare`, a source image and a prompt describing the variation. Decode `data[0].b64_json` to save the image. The schemas below describe the historical contract. 
 
 ### Parameters
 

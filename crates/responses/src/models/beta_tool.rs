@@ -23,15 +23,16 @@ pub enum BetaTool {
     BetaWebSearchTool(models::BetaWebSearchTool),
     BetaMcpTool(models::BetaMcpTool),
     BetaCodeInterpreterTool(models::BetaCodeInterpreterTool),
+    BetaClockToolParam(models::BetaClockToolParam),
     BetaProgrammaticToolCallingParam(models::BetaProgrammaticToolCallingParam),
     BetaImageGenTool(models::BetaImageGenTool),
-    BetaLocalShellToolParam(models::BetaLocalShellToolParam),
     BetaFunctionShellToolParam(models::BetaFunctionShellToolParam),
     BetaCustomToolParam(models::BetaCustomToolParam),
     BetaNamespaceToolParam(models::BetaNamespaceToolParam),
     BetaToolSearchToolParam(models::BetaToolSearchToolParam),
     BetaWebSearchPreviewTool(models::BetaWebSearchPreviewTool),
     BetaApplyPatchToolParam(models::BetaApplyPatchToolParam),
+    BetaResponseVideoReadTool(models::BetaResponseVideoReadTool),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -77,6 +78,9 @@ impl BetaTool {
                 dispatch::decode(value, UNION, "BetaCodeInterpreterTool")
                     .map(Self::BetaCodeInterpreterTool)
             }
+            Tag::Value("clock") => {
+                dispatch::decode(value, UNION, "BetaClockToolParam").map(Self::BetaClockToolParam)
+            }
             Tag::Value("programmatic_tool_calling") => {
                 dispatch::decode(value, UNION, "BetaProgrammaticToolCallingParam")
                     .map(Self::BetaProgrammaticToolCallingParam)
@@ -84,8 +88,6 @@ impl BetaTool {
             Tag::Value("image_generation") => {
                 dispatch::decode(value, UNION, "BetaImageGenTool").map(Self::BetaImageGenTool)
             }
-            Tag::Value("local_shell") => dispatch::decode(value, UNION, "BetaLocalShellToolParam")
-                .map(Self::BetaLocalShellToolParam),
             Tag::Value("shell") => dispatch::decode(value, UNION, "BetaFunctionShellToolParam")
                 .map(Self::BetaFunctionShellToolParam),
             Tag::Value("custom") => {
@@ -101,6 +103,8 @@ impl BetaTool {
             }
             Tag::Value("apply_patch") => dispatch::decode(value, UNION, "BetaApplyPatchToolParam")
                 .map(Self::BetaApplyPatchToolParam),
+            Tag::Value("video_read") => dispatch::decode(value, UNION, "BetaResponseVideoReadTool")
+                .map(Self::BetaResponseVideoReadTool),
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -139,15 +143,15 @@ impl std::fmt::Display for BetaTool {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::BetaClockToolParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::BetaProgrammaticToolCallingParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
             Self::BetaImageGenTool(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::BetaLocalShellToolParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -175,6 +179,10 @@ impl std::fmt::Display for BetaTool {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::BetaResponseVideoReadTool(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
@@ -187,6 +195,9 @@ impl crate::models::validation::Validate for BetaTool {
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
         match self {
+            Self::BetaWebSearchTool(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::BetaMcpTool(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }

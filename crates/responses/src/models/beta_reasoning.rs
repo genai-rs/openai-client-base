@@ -24,7 +24,9 @@ pub struct BetaReasoning {
         skip_serializing_if = "Option::is_none"
     )]
     pub effort: Option<Option<models::BetaReasoningEffort>>,
-    /// A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`.  `concise` is supported for `computer-use-preview` models and all reasoning models after `gpt-5`.
+    #[serde(rename = "experimental", skip_serializing_if = "Option::is_none")]
+    pub experimental: Option<models::BetaExperimentalReasoningParam>,
+    /// A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`.  Summary formats vary by model. Use `auto` to select the most detailed supported summary.
     #[serde(
         rename = "summary",
         default,
@@ -56,6 +58,7 @@ impl BetaReasoning {
         BetaReasoning {
             mode: None,
             effort: None,
+            experimental: None,
             summary: None,
             context: None,
             generate_summary: None,
@@ -80,7 +83,7 @@ impl crate::models::validation::Validate for BetaReasoning {
     }
 }
 
-/// A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`.  `concise` is supported for `computer-use-preview` models and all reasoning models after `gpt-5`.
+/// A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`.  Summary formats vary by model. Use `auto` to select the most detailed supported summary.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Summary {
     #[serde(rename = "auto")]
@@ -89,9 +92,6 @@ pub enum Summary {
     Concise,
     #[serde(rename = "detailed")]
     Detailed,
-    /// A value this client does not know. It is not kept: this serializes as `"unknown"`, which the API does not list.
-    #[serde(rename = "unknown", other)]
-    Unknown,
 }
 
 /// Controls which reasoning items are rendered back to the model on later turns. If omitted or set to `auto`, the model determines the context mode. The `gpt-5.6` model family defaults to `all_turns`; earlier models default to `current_turn`.  When returned on a response, this is the effective reasoning context mode used for the response.
@@ -103,9 +103,6 @@ pub enum Context {
     CurrentTurn,
     #[serde(rename = "all_turns")]
     AllTurns,
-    /// A value this client does not know. It is not kept: this serializes as `"unknown"`, which the API does not list.
-    #[serde(rename = "unknown", other)]
-    Unknown,
 }
 
 /// **Deprecated:** use `summary` instead.  A summary of the reasoning performed by the model. This can be useful for debugging and understanding the model's reasoning process. One of `auto`, `concise`, or `detailed`.
@@ -117,9 +114,6 @@ pub enum GenerateSummary {
     Concise,
     #[serde(rename = "detailed")]
     Detailed,
-    /// A value this client does not know. It is not kept: this serializes as `"unknown"`, which the API does not list.
-    #[serde(rename = "unknown", other)]
-    Unknown,
 }
 
 impl ::std::fmt::Display for Summary {
@@ -128,7 +122,6 @@ impl ::std::fmt::Display for Summary {
             Self::Auto => "auto",
             Self::Concise => "concise",
             Self::Detailed => "detailed",
-            Self::Unknown => "unknown",
         })
     }
 }
@@ -180,7 +173,6 @@ impl ::std::fmt::Display for Context {
             Self::Auto => "auto",
             Self::CurrentTurn => "current_turn",
             Self::AllTurns => "all_turns",
-            Self::Unknown => "unknown",
         })
     }
 }
@@ -232,7 +224,6 @@ impl ::std::fmt::Display for GenerateSummary {
             Self::Auto => "auto",
             Self::Concise => "concise",
             Self::Detailed => "detailed",
-            Self::Unknown => "unknown",
         })
     }
 }

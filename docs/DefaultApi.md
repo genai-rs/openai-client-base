@@ -14,6 +14,7 @@ Method | HTTP request | Description
 [**create_container**](DefaultApi.md#create_container) | **POST** /containers | Create container
 [**create_container_file**](DefaultApi.md#create_container_file) | **POST** /containers/{container_id}/files | Create container file
 [**create_container_file_multipart**](DefaultApi.md#create_container_file_multipart) | **POST** /containers/{container_id}/files | Create container file
+[**create_organization_webhook_endpoint**](DefaultApi.md#create_organization_webhook_endpoint) | **POST** /organization/webhook_endpoints | Create Organization Webhook Endpoint
 [**create_platformworkloadidentityfederationrule**](DefaultApi.md#create_platformworkloadidentityfederationrule) | **POST** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules | Create Platform workload identity federation rule
 [**create_platformworkloadidentityprovider**](DefaultApi.md#create_platformworkloadidentityprovider) | **POST** /organization/workload_identity_providers | Create Platform workload identity provider
 [**create_webhook_endpoint**](DefaultApi.md#create_webhook_endpoint) | **POST** /webhook_endpoints | Create Webhook Endpoint
@@ -24,6 +25,7 @@ Method | HTTP request | Description
 [**createcontentprovenancecheck**](DefaultApi.md#createcontentprovenancecheck) | **POST** /content_provenance_checks | Create content provenance check
 [**delete_container**](DefaultApi.md#delete_container) | **DELETE** /containers/{container_id} | Delete a container
 [**delete_container_file**](DefaultApi.md#delete_container_file) | **DELETE** /containers/{container_id}/files/{file_id} | Delete a container file
+[**delete_organization_webhook_endpoint**](DefaultApi.md#delete_organization_webhook_endpoint) | **DELETE** /organization/webhook_endpoints/{webhook_endpoint_id} | Delete Organization Webhook Endpoint
 [**delete_platformworkloadidentityfederationrule**](DefaultApi.md#delete_platformworkloadidentityfederationrule) | **DELETE** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id} | Delete Platform workload identity federation rule
 [**delete_platformworkloadidentityprovider**](DefaultApi.md#delete_platformworkloadidentityprovider) | **DELETE** /organization/workload_identity_providers/{workload_identity_provider_id} | Delete Platform workload identity provider
 [**delete_thread_method**](DefaultApi.md#delete_thread_method) | **DELETE** /chatkit/threads/{thread_id} | Delete a ChatKit thread
@@ -34,15 +36,21 @@ Method | HTTP request | Description
 [**deleteaprojecthealthalertrule**](DefaultApi.md#deleteaprojecthealthalertrule) | **DELETE** /organization/projects/{project_id}/health/alert_rules/{alert_rule_id} | Delete a project health alert rule
 [**deleteorganizationspendlimit**](DefaultApi.md#deleteorganizationspendlimit) | **DELETE** /organization/spend_limit | Delete organization spend limit
 [**deleteprojectspendlimit**](DefaultApi.md#deleteprojectspendlimit) | **DELETE** /organization/projects/{project_id}/spend_limit | Delete project spend limit
+[**get_organization_api_key_expiry_policy**](DefaultApi.md#get_organization_api_key_expiry_policy) | **GET** /organization/api_key_expiry_policy | Retrieve organization API key expiry policy
 [**get_organization_profile**](DefaultApi.md#get_organization_profile) | **GET** /organization | Get organization
+[**get_project_api_key_expiry_policy**](DefaultApi.md#get_project_api_key_expiry_policy) | **GET** /organization/projects/{project_id}/api_key_expiry_policy | Retrieve project API key expiry policy
 [**get_thread_method**](DefaultApi.md#get_thread_method) | **GET** /chatkit/threads/{thread_id} | Retrieve a ChatKit thread
 [**getanexternalstorageconfiguration**](DefaultApi.md#getanexternalstorageconfiguration) | **GET** /organization/external_storage/{external_storage_id} | Get an external storage configuration
 [**getorganizationspendlimit**](DefaultApi.md#getorganizationspendlimit) | **GET** /organization/spend_limit | Get organization spend limit
+[**getorganizationtextwatermarkingsettings**](DefaultApi.md#getorganizationtextwatermarkingsettings) | **GET** /organization/text_watermarking | Get organization text watermarking settings
 [**getprojectsafetyalert**](DefaultApi.md#getprojectsafetyalert) | **GET** /safety/alerts/{id} | Get project safety alert
 [**getprojectspendlimit**](DefaultApi.md#getprojectspendlimit) | **GET** /organization/projects/{project_id}/spend_limit | Get project spend limit
+[**getprojecttextwatermarkingsettings**](DefaultApi.md#getprojecttextwatermarkingsettings) | **GET** /organization/projects/{project_id}/text_watermarking | Get project text watermarking settings
 [**getsafetycase**](DefaultApi.md#getsafetycase) | **GET** /safety/cases/{id} | Get safety case
 [**list_container_files**](DefaultApi.md#list_container_files) | **GET** /containers/{container_id}/files | List container files
 [**list_containers**](DefaultApi.md#list_containers) | **GET** /containers | List containers
+[**list_organization_webhook_endpoints**](DefaultApi.md#list_organization_webhook_endpoints) | **GET** /organization/webhook_endpoints | List Organization Webhook Endpoints
+[**list_organization_webhook_event_types**](DefaultApi.md#list_organization_webhook_event_types) | **GET** /organization/webhook_event_types | List Organization Webhook Event Types
 [**list_platformworkloadidentityfederationrules**](DefaultApi.md#list_platformworkloadidentityfederationrules) | **GET** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules | List Platform workload identity federation rules
 [**list_platformworkloadidentityproviders**](DefaultApi.md#list_platformworkloadidentityproviders) | **GET** /organization/workload_identity_providers | List Platform workload identity providers
 [**list_thread_items_method**](DefaultApi.md#list_thread_items_method) | **GET** /chatkit/threads/{thread_id}/items | List ChatKit thread items
@@ -57,6 +65,7 @@ Method | HTTP request | Description
 [**retrieve_container**](DefaultApi.md#retrieve_container) | **GET** /containers/{container_id} | Retrieve container
 [**retrieve_container_file**](DefaultApi.md#retrieve_container_file) | **GET** /containers/{container_id}/files/{file_id} | Retrieve container file
 [**retrieve_container_file_content**](DefaultApi.md#retrieve_container_file_content) | **GET** /containers/{container_id}/files/{file_id}/content | Retrieve container file content
+[**retrieve_organization_webhook_endpoint**](DefaultApi.md#retrieve_organization_webhook_endpoint) | **GET** /organization/webhook_endpoints/{webhook_endpoint_id} | Retrieve Organization Webhook Endpoint
 [**retrieve_platformworkloadidentityfederationrule**](DefaultApi.md#retrieve_platformworkloadidentityfederationrule) | **GET** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id} | Retrieve Platform workload identity federation rule
 [**retrieve_platformworkloadidentityprovider**](DefaultApi.md#retrieve_platformworkloadidentityprovider) | **GET** /organization/workload_identity_providers/{workload_identity_provider_id} | Retrieve Platform workload identity provider
 [**retrieve_webhook_endpoint**](DefaultApi.md#retrieve_webhook_endpoint) | **GET** /webhook_endpoints/{webhook_endpoint_id} | Retrieve Webhook Endpoint
@@ -68,9 +77,12 @@ Method | HTTP request | Description
 [**retrieveorganization_ap_ikeysettings**](DefaultApi.md#retrieveorganization_ap_ikeysettings) | **GET** /organization/api_key_settings | Retrieve organization API key settings
 [**retrieveorganizationservicetiersettings**](DefaultApi.md#retrieveorganizationservicetiersettings) | **GET** /organization/service_tier_settings | Retrieve organization service tier settings
 [**retrieveprojectservicetiersettings**](DefaultApi.md#retrieveprojectservicetiersettings) | **GET** /organization/projects/{project_id}/service_tier_settings | Retrieve project service tier settings
+[**rotate_organization_webhook_endpoint_signing_secret**](DefaultApi.md#rotate_organization_webhook_endpoint_signing_secret) | **POST** /organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret | Rotate Organization Webhook Endpoint Signing Secret
 [**rotate_webhook_endpoint_signing_secret**](DefaultApi.md#rotate_webhook_endpoint_signing_secret) | **POST** /webhook_endpoints/{webhook_endpoint_id}/rotate_secret | Rotate Webhook Endpoint Signing Secret
+[**test_organization_webhook_endpoint**](DefaultApi.md#test_organization_webhook_endpoint) | **POST** /organization/webhook_endpoints/{webhook_endpoint_id}/test | Test Organization Webhook Endpoint
 [**test_webhook_endpoint**](DefaultApi.md#test_webhook_endpoint) | **POST** /webhook_endpoints/{webhook_endpoint_id}/test | Test Webhook Endpoint
 [**update_organization_profile**](DefaultApi.md#update_organization_profile) | **POST** /organization | Update organization
+[**update_organization_webhook_endpoint**](DefaultApi.md#update_organization_webhook_endpoint) | **POST** /organization/webhook_endpoints/{webhook_endpoint_id} | Update Organization Webhook Endpoint
 [**update_platformworkloadidentityfederationrule**](DefaultApi.md#update_platformworkloadidentityfederationrule) | **POST** /organization/workload_identity_providers/{workload_identity_provider_id}/federation_rules/{workload_identity_federation_rule_id} | Update Platform workload identity federation rule
 [**update_platformworkloadidentityprovider**](DefaultApi.md#update_platformworkloadidentityprovider) | **POST** /organization/workload_identity_providers/{workload_identity_provider_id} | Update Platform workload identity provider
 [**update_webhook_endpoint**](DefaultApi.md#update_webhook_endpoint) | **POST** /webhook_endpoints/{webhook_endpoint_id} | Update Webhook Endpoint
@@ -79,8 +91,10 @@ Method | HTTP request | Description
 [**updateorganization_ap_ikeysettings**](DefaultApi.md#updateorganization_ap_ikeysettings) | **POST** /organization/api_key_settings | Update organization API key settings
 [**updateorganizationservicetiersettings**](DefaultApi.md#updateorganizationservicetiersettings) | **POST** /organization/service_tier_settings | Update organization service tier settings
 [**updateorganizationspendlimit**](DefaultApi.md#updateorganizationspendlimit) | **POST** /organization/spend_limit | Update organization spend limit
+[**updateorganizationtextwatermarkingsettings**](DefaultApi.md#updateorganizationtextwatermarkingsettings) | **POST** /organization/text_watermarking | Update organization text watermarking settings
 [**updateprojectservicetiersettings**](DefaultApi.md#updateprojectservicetiersettings) | **POST** /organization/projects/{project_id}/service_tier_settings | Update project service tier settings
 [**updateprojectspendlimit**](DefaultApi.md#updateprojectspendlimit) | **POST** /organization/projects/{project_id}/spend_limit | Update project spend limit
+[**updateprojecttextwatermarkingsettings**](DefaultApi.md#updateprojecttextwatermarkingsettings) | **POST** /organization/projects/{project_id}/text_watermarking | Update project text watermarking settings
 [**validateanexternalkeyconfigfortheuser_quote_sorganization**](DefaultApi.md#validateanexternalkeyconfigfortheuser_quote_sorganization) | **POST** /organization/external_keys/{external_key_id}/validate | Validate an external key config for the user's organization
 [**validateanexternalstorageconfiguration**](DefaultApi.md#validateanexternalstorageconfiguration) | **POST** /organization/external_storage/{external_storage_id}/validate | Validate an external storage configuration
 
@@ -431,6 +445,40 @@ create_container_file_multipart().configuration(&configuration).container_id(..)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## create_organization_webhook_endpoint
+
+> models::OrganizationWebhookEndpointWithSecretResource create_organization_webhook_endpoint(organization_create_endpoint_body, options)
+Create Organization Webhook Endpoint
+
+Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already exists after a lost response, list the endpoints and rotate the matching endpoint's secret.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**organization_create_endpoint_body** | [**OrganizationCreateEndpointBody**](OrganizationCreateEndpointBody.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+create_organization_webhook_endpoint().configuration(&configuration).organization_create_endpoint_body(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationWebhookEndpointWithSecretResource**](OrganizationWebhookEndpointWithSecretResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## create_platformworkloadidentityfederationrule
 
 > models::PlatformFederationRule create_platformworkloadidentityfederationrule(workload_identity_provider_id, create_platform_workload_identity_federation_rule_body, options)
@@ -767,6 +815,40 @@ delete_container_file().configuration(&configuration).container_id(..).file_id(.
 ### Authorization
 
 [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## delete_organization_webhook_endpoint
+
+> models::OrganizationDeletedWebhookEndpointResource delete_organization_webhook_endpoint(webhook_endpoint_id, options)
+Delete Organization Webhook Endpoint
+
+Deletes a webhook endpoint for the authenticated organization.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_endpoint_id** | **String** | The ID of the webhook endpoint. | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+delete_organization_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationDeletedWebhookEndpointResource**](OrganizationDeletedWebhookEndpointResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
 
 ### HTTP request headers
 
@@ -1119,6 +1201,39 @@ deleteprojectspendlimit().configuration(&configuration).project_id(..).options(&
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_organization_api_key_expiry_policy
+
+> models::OrganizationApiKeyExpiryPolicyResource get_organization_api_key_expiry_policy(options)
+Retrieve organization API key expiry policy
+
+Retrieve the organization's API key expiry policy. A null maximum means the organization does not require expiration. Individual projects can set a stricter limit.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+get_organization_api_key_expiry_policy().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationApiKeyExpiryPolicyResource**](OrganizationApiKeyExpiryPolicyResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## get_organization_profile
 
 > models::TypedOrganizationResource get_organization_profile(options)
@@ -1139,6 +1254,40 @@ get_organization_profile().configuration(&configuration).options(&options).call(
 ### Return type
 
 [**models::TypedOrganizationResource**](TypedOrganizationResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## get_project_api_key_expiry_policy
+
+> models::ProjectApiKeyExpiryPolicyResource get_project_api_key_expiry_policy(project_id, options)
+Retrieve project API key expiry policy
+
+Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only one limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is null, expiration is optional.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** | The ID of the project | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+get_project_api_key_expiry_policy().configuration(&configuration).project_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::ProjectApiKeyExpiryPolicyResource**](ProjectApiKeyExpiryPolicyResource.md)
 
 ### Authorization
 
@@ -1253,6 +1402,39 @@ getorganizationspendlimit().configuration(&configuration).options(&options).call
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## getorganizationtextwatermarkingsettings
+
+> models::OrganizationTextWatermarkingResource getorganizationtextwatermarkingsettings(options)
+Get organization text watermarking settings
+
+Get the organization's default text watermarking model selection. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+getorganizationtextwatermarkingsettings().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationTextWatermarkingResource**](OrganizationTextWatermarkingResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## getprojectsafetyalert
 
 > models::SafetyAlertResource getprojectsafetyalert(id, options)
@@ -1308,6 +1490,40 @@ getprojectspendlimit().configuration(&configuration).project_id(..).options(&opt
 ### Return type
 
 [**models::ProjectSpendLimitResource**](ProjectSpendLimitResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## getprojecttextwatermarkingsettings
+
+> models::ProjectTextWatermarkingResource getprojecttextwatermarkingsettings(project_id, options)
+Get project text watermarking settings
+
+Get a project's effective text watermarking model selection. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+getprojecttextwatermarkingsettings().configuration(&configuration).project_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::ProjectTextWatermarkingResource**](ProjectTextWatermarkingResource.md)
 
 ### Authorization
 
@@ -1420,6 +1636,75 @@ list_containers().configuration(&configuration).options(&options).call().await
 ### Authorization
 
 [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_organization_webhook_endpoints
+
+> models::OrganizationWebhookEndpointListResource list_organization_webhook_endpoints(limit, after, order, options)
+List Organization Webhook Endpoints
+
+Returns webhook endpoints for the authenticated organization in creation order.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**i64**> | Maximum number of webhook endpoints to return. Defaults to 20. |  |
+**after** | Option<**String**> | ID of the last webhook endpoint from the previous page. |  |
+**order** | Option<[**CreationOrder**](CreationOrder.md)> | Creation order, with ID as the tie-breaker. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+list_organization_webhook_endpoints().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationWebhookEndpointListResource**](OrganizationWebhookEndpointListResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_organization_webhook_event_types
+
+> models::OrganizationWebhookEventTypeListResource list_organization_webhook_event_types(options)
+List Organization Webhook Event Types
+
+Returns webhook event types visible to the authenticated organization.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+list_organization_webhook_event_types().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationWebhookEventTypeListResource**](OrganizationWebhookEventTypeListResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
 
 ### HTTP request headers
 
@@ -1944,6 +2229,40 @@ retrieve_container_file_content().configuration(&configuration).container_id(..)
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## retrieve_organization_webhook_endpoint
+
+> models::OrganizationWebhookEndpointBody retrieve_organization_webhook_endpoint(webhook_endpoint_id, options)
+Retrieve Organization Webhook Endpoint
+
+Retrieves a webhook endpoint for the authenticated organization.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_endpoint_id** | **String** | The ID of the webhook endpoint. | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+retrieve_organization_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationWebhookEndpointBody**](OrganizationWebhookEndpointBody.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## retrieve_platformworkloadidentityfederationrule
 
 > models::PlatformFederationRule retrieve_platformworkloadidentityfederationrule(workload_identity_provider_id, workload_identity_federation_rule_id, options)
@@ -2319,6 +2638,41 @@ retrieveprojectservicetiersettings().configuration(&configuration).project_id(..
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## rotate_organization_webhook_endpoint_signing_secret
+
+> models::OrganizationWebhookEndpointWithSecretResource rotate_organization_webhook_endpoint_signing_secret(webhook_endpoint_id, organization_rotate_secret_body, options)
+Rotate Organization Webhook Endpoint Signing Secret
+
+Rotates the signing secret for a webhook endpoint in the authenticated organization.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_endpoint_id** | **String** | The ID of the webhook endpoint. | [required] |
+**organization_rotate_secret_body** | Option<[**OrganizationRotateSecretBody**](OrganizationRotateSecretBody.md)> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+rotate_organization_webhook_endpoint_signing_secret().configuration(&configuration).webhook_endpoint_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationWebhookEndpointWithSecretResource**](OrganizationWebhookEndpointWithSecretResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## rotate_webhook_endpoint_signing_secret
 
 > models::WebhookEndpointWithSecretResource rotate_webhook_endpoint_signing_secret(webhook_endpoint_id, public_rotate_secret_body, options)
@@ -2345,6 +2699,41 @@ rotate_webhook_endpoint_signing_secret().configuration(&configuration).webhook_e
 ### Authorization
 
 [ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## test_organization_webhook_endpoint
+
+> models::OrganizationWebhookEndpointTestResultResource test_organization_webhook_endpoint(webhook_endpoint_id, organization_test_endpoint_body, options)
+Test Organization Webhook Endpoint
+
+Sends a sample event to a webhook endpoint for the authenticated organization.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_endpoint_id** | **String** | The ID of the webhook endpoint. | [required] |
+**organization_test_endpoint_body** | [**OrganizationTestEndpointBody**](OrganizationTestEndpointBody.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+test_organization_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..).organization_test_endpoint_body(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationWebhookEndpointTestResultResource**](OrganizationWebhookEndpointTestResultResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
 
 ### HTTP request headers
 
@@ -2410,6 +2799,41 @@ update_organization_profile().configuration(&configuration).update_organization_
 ### Return type
 
 [**models::TypedOrganizationResource**](TypedOrganizationResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## update_organization_webhook_endpoint
+
+> models::OrganizationWebhookEndpointBody update_organization_webhook_endpoint(webhook_endpoint_id, organization_update_endpoint_body, options)
+Update Organization Webhook Endpoint
+
+Updates a webhook endpoint for the authenticated organization.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_endpoint_id** | **String** | The ID of the webhook endpoint. | [required] |
+**organization_update_endpoint_body** | Option<[**OrganizationUpdateEndpointBody**](OrganizationUpdateEndpointBody.md)> |  |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+update_organization_webhook_endpoint().configuration(&configuration).webhook_endpoint_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationWebhookEndpointBody**](OrganizationWebhookEndpointBody.md)
 
 ### Authorization
 
@@ -2702,6 +3126,40 @@ updateorganizationspendlimit().configuration(&configuration).update_organization
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## updateorganizationtextwatermarkingsettings
+
+> models::OrganizationTextWatermarkingResource updateorganizationtextwatermarkingsettings(update_organization_text_watermarking_body, options)
+Update organization text watermarking settings
+
+Replace the organization's default text watermarking model selection. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{\"enabled_model_ids\": [\"gpt-6.2-sol\", \"gpt-6.2-sol (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**update_organization_text_watermarking_body** | [**UpdateOrganizationTextWatermarkingBody**](UpdateOrganizationTextWatermarkingBody.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+updateorganizationtextwatermarkingsettings().configuration(&configuration).update_organization_text_watermarking_body(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OrganizationTextWatermarkingResource**](OrganizationTextWatermarkingResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## updateprojectservicetiersettings
 
 > models::ProjectServiceTierSettingsResource updateprojectservicetiersettings(project_id, update_project_service_tier_settings_body, options)
@@ -2759,6 +3217,41 @@ updateprojectspendlimit().configuration(&configuration).project_id(..).update_pr
 ### Return type
 
 [**models::ProjectSpendLimitResource**](ProjectSpendLimitResource.md)
+
+### Authorization
+
+[AdminApiKeyAuth](../README.md#AdminApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## updateprojecttextwatermarkingsettings
+
+> models::ProjectTextWatermarkingResource updateprojecttextwatermarkingsettings(project_id, update_project_text_watermarking_body, options)
+Update project text watermarking settings
+
+Replace a project's text watermarking selection or restore the organization default. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{\"enabled_model_ids\": [\"gpt-6.2-sol\", \"gpt-6.2-sol (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. An empty object reads the current settings without changing them. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. A concurrent write can also return HTTP 409 with a null error code. In that case, read the latest settings and retry. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**project_id** | **String** |  | [required] |
+**update_project_text_watermarking_body** | [**UpdateProjectTextWatermarkingBody**](UpdateProjectTextWatermarkingBody.md) |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+updateprojecttextwatermarkingsettings().configuration(&configuration).project_id(..).update_project_text_watermarking_body(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::ProjectTextWatermarkingResource**](ProjectTextWatermarkingResource.md)
 
 ### Authorization
 

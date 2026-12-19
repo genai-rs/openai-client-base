@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = create_completion_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateCompletionRequest {
-    /// ID of the model to use. You can use the [List models](https://developers.openai.com/api/reference/resources/models/methods/list) API to see all of your available models, or see our [Model overview](https://developers.openai.com/api/docs/models) for descriptions of them.
+    /// The named base models for this legacy endpoint have shut down. Use the [Responses API](https://developers.openai.com/api/docs/guides/migrate-to-responses) for new requests.
     #[serde(rename = "model")]
     pub model: String,
     #[serde(rename = "prompt", default)]

@@ -61,7 +61,8 @@ impl From<&timvw_rust_runtime::header::HeaderMap> for CreateCompletionErrorHeade
     }
 }
 
-/// Creates a completion for the provided prompt and parameters.  Returns a completion object, or a sequence of completion objects if the request is streamed.
+/// All listed base models for this legacy endpoint shut down on September 28, 2026. [Migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses). For short text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no direct equivalent.
+#[deprecated]
 #[bon::builder(state_mod = create_completion_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_completion(
     configuration: &configuration::Configuration,
@@ -162,12 +163,13 @@ where
     }
 }
 
-/// Creates a completion for the provided prompt and parameters.  Returns a completion object, or a sequence of completion objects if the request is streamed.
+/// All listed base models for this legacy endpoint shut down on September 28, 2026. [Migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses). For short text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no direct equivalent.
 ///
 /// Sends the same request as [`create_completion`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::CreateCompletionResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = create_completion_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_completion_response(
     configuration: &configuration::Configuration,
@@ -260,9 +262,10 @@ where
     }
 }
 
-/// Creates a completion for the provided prompt and parameters.  Returns a completion object, or a sequence of completion objects if the request is streamed.
+/// All listed base models for this legacy endpoint shut down on September 28, 2026. [Migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses). For short text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no direct equivalent.
 ///
 /// Streams the `text/event-stream` response: the `data:` payload of every event decodes to `models::CreateCompletionResponse`, whatever the event's SSE `event:` name, and `data: [DONE]` or the end of the body ends the stream. The request has to ask for a stream.
+#[deprecated]
 #[bon::builder(state_mod = create_completion_stream_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_completion_stream(
     configuration: &configuration::Configuration,

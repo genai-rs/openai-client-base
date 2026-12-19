@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ResponseConfigurationUpdateItemParam : An update to the conversation's response configuration. Supply reasoning, text, or both. Each setting stays in effect until a later update replaces it.
+/// ResponseConfigurationUpdateItemParam : An update to the conversation's response configuration. Supply one or more of `reasoning`, `text`, and `tools`. Each setting stays in effect until a later update changes it.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = response_configuration_update_item_param_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ResponseConfigurationUpdateItemParam {
@@ -30,16 +30,19 @@ pub struct ResponseConfigurationUpdateItemParam {
     pub reasoning: Option<models::ResponseConfigurationUpdateItemParamReasoning>,
     #[serde(rename = "text", skip_serializing_if = "Option::is_none")]
     pub text: Option<models::ResponseConfigurationUpdateItemParamText>,
+    #[serde(rename = "tools", skip_serializing_if = "Option::is_none")]
+    pub tools: Option<models::ConfigurationToolUpdate>,
 }
 
 impl ResponseConfigurationUpdateItemParam {
-    /// An update to the conversation's response configuration. Supply reasoning, text, or both. Each setting stays in effect until a later update replaces it.
+    /// An update to the conversation's response configuration. Supply one or more of `reasoning`, `text`, and `tools`. Each setting stays in effect until a later update changes it.
     pub fn new(r#type: Type) -> ResponseConfigurationUpdateItemParam {
         ResponseConfigurationUpdateItemParam {
             id: None,
             r#type,
             reasoning: None,
             text: None,
+            tools: None,
         }
     }
 }
@@ -59,9 +62,14 @@ where
 impl crate::models::validation::Validate for ResponseConfigurationUpdateItemParam {
     fn validate_into(
         &self,
-        _path: &crate::models::validation::Path<'_>,
-        _errors: &mut Vec<crate::models::validation::ValidationError>,
+        path: &crate::models::validation::Path<'_>,
+        errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
+        crate::models::validation::Validate::validate_into(
+            &self.tools,
+            &path.field("tools"),
+            errors,
+        );
     }
 }
 

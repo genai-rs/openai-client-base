@@ -50,7 +50,7 @@ pub struct SessionEventAgentSessionTurnReasoningSummaryPartDone {
     pub summary_index: i64,
     #[serde(rename = "part")]
     pub part: models::SummaryTextResource,
-    /// Present as `incomplete` when summary generation was interrupted.
+    /// The status of an interrupted reasoning summary part.
     #[serde(rename = "status", default)]
     pub status: Option<Status>,
     /// Random alphanumeric padding. Present when stream obfuscation is enabled.
@@ -189,7 +189,7 @@ pub enum Type {
     Unknown,
 }
 
-/// Present as `incomplete` when summary generation was interrupted.
+/// The status of an interrupted reasoning summary part.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Status {
     #[serde(rename = "incomplete")]

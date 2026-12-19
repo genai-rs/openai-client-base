@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BetaResponsesClientEventResponseCreate : Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
+/// BetaResponsesClientEventResponseCreate : Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata and content buffer references in user messages. A referenced buffer must belong to this connection and lane. The server consumes it once when accepting the request; no separate commit event is needed. Do not automatically resend a request after an error or connection loss when acceptance is uncertain.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_responses_client_event_response_create_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaResponsesClientEventResponseCreate {
@@ -123,6 +123,8 @@ pub struct BetaResponsesClientEventResponseCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt: Option<Option<models::BetaPrompt>>,
+    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
+    pub background_options: Option<models::BetaBackgroundOptionsParam>,
     #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
     pub access_programs: Option<models::BetaAccessProgramsParam>,
     #[serde(
@@ -161,8 +163,6 @@ pub struct BetaResponsesClientEventResponseCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub reasoning: Option<Option<models::BetaReasoning>>,
-    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
-    pub input: Option<models::BetaInputParam>,
     /// Specify additional output data to include in the model response. Currently supported values are: - `web_search_call.action.sources`: Include the sources of the web search tool call. - `code_interpreter_call.outputs`: Includes the outputs of python code execution in code interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls from the computer call output. - `file_search_call.results`: Include the search results of the file search tool call. - `message.input_image.image_url`: Include image urls from the input message. - `message.output_text.logprobs`: Include logprobs with assistant messages. - `reasoning.encrypted_content`: Includes an encrypted version of reasoning tokens in reasoning item outputs. This enables reasoning items to be used in multi-turn conversations when using the Responses API statelessly (like when the `store` parameter is set to `false`, or when an organization is enrolled in the zero data retention program).
     #[serde(
         rename = "include",
@@ -202,8 +202,6 @@ pub struct BetaResponsesClientEventResponseCreate {
         skip_serializing_if = "Option::is_none"
     )]
     pub moderation: Option<Option<models::BetaModerationParam>>,
-    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
-    pub background_options: Option<models::BetaBackgroundOptionsParam>,
     /// If set to true, the model response data will be streamed to the client as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format). See the [Streaming section below](https://developers.openai.com/api/reference/resources/responses/streaming-events) for more information.
     #[serde(
         rename = "stream",
@@ -264,10 +262,12 @@ pub struct BetaResponsesClientEventResponseCreate {
     /// Validation: `minLength: 1`, `maxLength: 256`, `pattern: ^[A-Za-z0-9_.-]+$`.
     #[serde(rename = "stream_id", skip_serializing_if = "Option::is_none")]
     pub stream_id: Option<String>,
+    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
+    pub input: Option<models::BetaResponsesWebSocketInput>,
 }
 
 impl BetaResponsesClientEventResponseCreate {
-    /// Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
+    /// Client event for creating a response over a persistent WebSocket connection. This payload uses the same top-level fields as `POST /v1/responses`, plus WebSocket-only envelope metadata and content buffer references in user messages. A referenced buffer must belong to this connection and lane. The server consumes it once when accepting the request; no separate commit event is needed. Do not automatically resend a request after an error or connection loss when acceptance is uncertain.  Notes: - `stream` is implicit over WebSocket and should not be sent. - `background` is not supported over WebSocket. - `stream_id` is WebSocket-only and is not part of `POST /v1/responses`.
     pub fn new(r#type: Type) -> BetaResponsesClientEventResponseCreate {
         BetaResponsesClientEventResponseCreate {
             metadata: None,
@@ -286,6 +286,7 @@ impl BetaResponsesClientEventResponseCreate {
             tools: None,
             tool_choice: None,
             prompt: None,
+            background_options: None,
             access_programs: None,
             storage_routing: None,
             image: None,
@@ -293,13 +294,11 @@ impl BetaResponsesClientEventResponseCreate {
             service_tier: None,
             truncation: None,
             reasoning: None,
-            input: None,
             include: None,
             parallel_tool_calls: None,
             store: None,
             instructions: None,
             moderation: None,
-            background_options: None,
             stream: None,
             stream_options: None,
             conversation: None,
@@ -309,6 +308,7 @@ impl BetaResponsesClientEventResponseCreate {
             r#type,
             generate: None,
             stream_id: None,
+            input: None,
         }
     }
 }
@@ -362,11 +362,6 @@ impl crate::models::validation::Validate for BetaResponsesClientEventResponseCre
             &path.field("storage_routing"),
             errors,
         );
-        crate::models::validation::Validate::validate_into(
-            &self.input,
-            &path.field("input"),
-            errors,
-        );
         if let Some(Some(value0)) = &self.context_management {
             crate::models::validation::items(
                 value0.len(),
@@ -410,6 +405,11 @@ impl crate::models::validation::Validate for BetaResponsesClientEventResponseCre
                 errors,
             );
         }
+        crate::models::validation::Validate::validate_into(
+            &self.input,
+            &path.field("input"),
+            errors,
+        );
     }
 }
 

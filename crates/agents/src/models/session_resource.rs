@@ -15,6 +15,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = session_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct SessionResource {
+    /// The outcome configured by input events, if any.
+    #[serde(
+        rename = "outcome",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub outcome: Option<Option<models::SessionOutcomeResource>>,
     #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
     pub access_programs: Option<models::AccessProgramsResource>,
     /// Default prompt cache lifetime for turns in this session, when configured.
@@ -48,6 +56,14 @@ pub struct SessionResource {
     /// The Unix timestamp, in seconds, when the session was last active.
     #[serde(rename = "last_active_at")]
     pub last_active_at: i64,
+    /// Inactivity timeout, or null if the session does not expire.
+    #[serde(
+        rename = "expires_after",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expires_after: Option<Option<models::SessionExpirationResource>>,
     #[serde(rename = "status")]
     pub status: models::SessionStatusResource,
     /// Actions that must be completed before the session can continue.
@@ -92,6 +108,7 @@ impl SessionResource {
         usage: Option<models::TokenUsageResource>,
     ) -> SessionResource {
         SessionResource {
+            outcome: None,
             access_programs: None,
             prompt_cache_options: None,
             review: None,
@@ -101,6 +118,7 @@ impl SessionResource {
             object,
             created_at,
             last_active_at,
+            expires_after: None,
             status,
             required_actions,
             error,
@@ -140,6 +158,11 @@ impl crate::models::validation::Validate for SessionResource {
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
         crate::models::validation::Validate::validate_into(
+            &self.outcome,
+            &path.field("outcome"),
+            errors,
+        );
+        crate::models::validation::Validate::validate_into(
             &self.spend_control,
             &path.field("spend_control"),
             errors,
@@ -163,6 +186,11 @@ impl crate::models::validation::Validate for SessionResource {
         }
         crate::models::validation::sort_by_key(errors, start0, &path.field("metadata"));
         crate::models::validation::length(&self.id, Some(0), None, &path.field("id"), errors);
+        crate::models::validation::Validate::validate_into(
+            &self.expires_after,
+            &path.field("expires_after"),
+            errors,
+        );
         crate::models::validation::items(
             self.required_actions.len(),
             Some(0),

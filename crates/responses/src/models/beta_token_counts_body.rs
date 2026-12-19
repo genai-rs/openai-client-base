@@ -41,7 +41,7 @@ pub struct BetaTokenCountsBody {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub tools: Option<Option<Vec<models::BetaTool>>>,
+    pub tools: Option<Option<Vec<models::BetaResponseContextTool>>>,
     #[serde(
         rename = "text",
         default,

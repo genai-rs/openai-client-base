@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// RealtimeReasoning : Configuration for reasoning-capable Realtime models such as `gpt-realtime-2`.
+/// RealtimeReasoning : Configuration for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = realtime_reasoning_builder, finish_fn(vis = "", name = build_internal))]
 pub struct RealtimeReasoning {
@@ -20,7 +20,7 @@ pub struct RealtimeReasoning {
 }
 
 impl RealtimeReasoning {
-    /// Configuration for reasoning-capable Realtime models such as `gpt-realtime-2`.
+    /// Configuration for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
     pub fn new() -> RealtimeReasoning {
         RealtimeReasoning { effort: None }
     }

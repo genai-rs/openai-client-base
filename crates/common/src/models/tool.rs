@@ -23,15 +23,16 @@ pub enum Tool {
     WebSearchTool(models::WebSearchTool),
     McpTool(models::McpTool),
     CodeInterpreterTool(models::CodeInterpreterTool),
+    ClockToolParam(models::ClockToolParam),
     ProgrammaticToolCallingParam(models::ProgrammaticToolCallingParam),
     ImageGenTool(models::ImageGenTool),
-    LocalShellToolParam(models::LocalShellToolParam),
     FunctionShellToolParam(models::FunctionShellToolParam),
     CustomToolParam(models::CustomToolParam),
     NamespaceToolParam(models::NamespaceToolParam),
     ToolSearchToolParam(models::ToolSearchToolParam),
     WebSearchPreviewTool(models::WebSearchPreviewTool),
     ApplyPatchToolParam(models::ApplyPatchToolParam),
+    ResponseVideoReadTool(models::ResponseVideoReadTool),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -74,15 +75,15 @@ impl Tool {
             Tag::Value("code_interpreter") => {
                 dispatch::decode(value, UNION, "CodeInterpreterTool").map(Self::CodeInterpreterTool)
             }
+            Tag::Value("clock") => {
+                dispatch::decode(value, UNION, "ClockToolParam").map(Self::ClockToolParam)
+            }
             Tag::Value("programmatic_tool_calling") => {
                 dispatch::decode(value, UNION, "ProgrammaticToolCallingParam")
                     .map(Self::ProgrammaticToolCallingParam)
             }
             Tag::Value("image_generation") => {
                 dispatch::decode(value, UNION, "ImageGenTool").map(Self::ImageGenTool)
-            }
-            Tag::Value("local_shell") => {
-                dispatch::decode(value, UNION, "LocalShellToolParam").map(Self::LocalShellToolParam)
             }
             Tag::Value("shell") => dispatch::decode(value, UNION, "FunctionShellToolParam")
                 .map(Self::FunctionShellToolParam),
@@ -102,6 +103,8 @@ impl Tool {
             Tag::Value("apply_patch") => {
                 dispatch::decode(value, UNION, "ApplyPatchToolParam").map(Self::ApplyPatchToolParam)
             }
+            Tag::Value("video_read") => dispatch::decode(value, UNION, "ResponseVideoReadTool")
+                .map(Self::ResponseVideoReadTool),
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -140,15 +143,15 @@ impl std::fmt::Display for Tool {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::ClockToolParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::ProgrammaticToolCallingParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
             Self::ImageGenTool(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::LocalShellToolParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -176,6 +179,10 @@ impl std::fmt::Display for Tool {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::ResponseVideoReadTool(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
@@ -188,6 +195,9 @@ impl crate::models::validation::Validate for Tool {
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
         match self {
+            Self::WebSearchTool(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::McpTool(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }

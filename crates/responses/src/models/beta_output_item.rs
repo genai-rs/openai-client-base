@@ -25,6 +25,10 @@ pub enum BetaOutputItem {
     BetaComputerToolCall(models::BetaComputerToolCall),
     BetaComputerToolCallOutputResource(models::BetaComputerToolCallOutputResource),
     BetaReasoningItem(models::BetaReasoningItem),
+    BetaReasoningDeadline(models::BetaReasoningDeadline),
+    BetaCurrentTimeReminder(models::BetaCurrentTimeReminder),
+    BetaClockCall(models::BetaClockCall),
+    BetaClockCallOutput(models::BetaClockCallOutput),
     BetaProgram(models::BetaProgram),
     BetaProgramOutput(models::BetaProgramOutput),
     BetaToolSearchCall(models::BetaToolSearchCall),
@@ -33,8 +37,6 @@ pub enum BetaOutputItem {
     BetaCompactionBody(models::BetaCompactionBody),
     BetaImageGenToolCall(models::BetaImageGenToolCall),
     BetaCodeInterpreterToolCall(models::BetaCodeInterpreterToolCall),
-    BetaLocalShellToolCall(models::BetaLocalShellToolCall),
-    BetaLocalShellToolCallOutput(models::BetaLocalShellToolCallOutput),
     BetaFunctionShellCall(models::BetaFunctionShellCall),
     BetaFunctionShellCallOutput(models::BetaFunctionShellCallOutput),
     BetaApplyPatchToolCall(models::BetaApplyPatchToolCall),
@@ -45,6 +47,11 @@ pub enum BetaOutputItem {
     BetaMcpApprovalResponseResource(models::BetaMcpApprovalResponseResource),
     BetaCustomToolCall(models::BetaCustomToolCall),
     BetaCustomToolCallOutputResource(models::BetaCustomToolCallOutputResource),
+    BetaVideoMetadataCall(models::BetaVideoMetadataCall),
+    BetaVideoMetadataCallOutput(models::BetaVideoMetadataCallOutput),
+    BetaVideoReadCall(models::BetaVideoReadCall),
+    BetaVideoReadCallOutput(models::BetaVideoReadCallOutput),
+    BetaResponseConfigurationUpdate(models::BetaResponseConfigurationUpdate),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -103,6 +110,20 @@ impl BetaOutputItem {
             Tag::Value("reasoning") => {
                 dispatch::decode(value, UNION, "BetaReasoningItem").map(Self::BetaReasoningItem)
             }
+            Tag::Value("reasoning_deadline") => {
+                dispatch::decode(value, UNION, "BetaReasoningDeadline")
+                    .map(Self::BetaReasoningDeadline)
+            }
+            Tag::Value("current_time_reminder") => {
+                dispatch::decode(value, UNION, "BetaCurrentTimeReminder")
+                    .map(Self::BetaCurrentTimeReminder)
+            }
+            Tag::Value("clock_call") => {
+                dispatch::decode(value, UNION, "BetaClockCall").map(Self::BetaClockCall)
+            }
+            Tag::Value("clock_call_output") => {
+                dispatch::decode(value, UNION, "BetaClockCallOutput").map(Self::BetaClockCallOutput)
+            }
             Tag::Value("program") => {
                 dispatch::decode(value, UNION, "BetaProgram").map(Self::BetaProgram)
             }
@@ -129,14 +150,6 @@ impl BetaOutputItem {
             Tag::Value("code_interpreter_call") => {
                 dispatch::decode(value, UNION, "BetaCodeInterpreterToolCall")
                     .map(Self::BetaCodeInterpreterToolCall)
-            }
-            Tag::Value("local_shell_call") => {
-                dispatch::decode(value, UNION, "BetaLocalShellToolCall")
-                    .map(Self::BetaLocalShellToolCall)
-            }
-            Tag::Value("local_shell_call_output") => {
-                dispatch::decode(value, UNION, "BetaLocalShellToolCallOutput")
-                    .map(Self::BetaLocalShellToolCallOutput)
             }
             Tag::Value("shell_call") => dispatch::decode(value, UNION, "BetaFunctionShellCall")
                 .map(Self::BetaFunctionShellCall),
@@ -172,6 +185,25 @@ impl BetaOutputItem {
             Tag::Value("custom_tool_call_output") => {
                 dispatch::decode(value, UNION, "BetaCustomToolCallOutputResource")
                     .map(Self::BetaCustomToolCallOutputResource)
+            }
+            Tag::Value("video_metadata_call") => {
+                dispatch::decode(value, UNION, "BetaVideoMetadataCall")
+                    .map(Self::BetaVideoMetadataCall)
+            }
+            Tag::Value("video_metadata_call_output") => {
+                dispatch::decode(value, UNION, "BetaVideoMetadataCallOutput")
+                    .map(Self::BetaVideoMetadataCallOutput)
+            }
+            Tag::Value("video_read_call") => {
+                dispatch::decode(value, UNION, "BetaVideoReadCall").map(Self::BetaVideoReadCall)
+            }
+            Tag::Value("video_read_call_output") => {
+                dispatch::decode(value, UNION, "BetaVideoReadCallOutput")
+                    .map(Self::BetaVideoReadCallOutput)
+            }
+            Tag::Value("configuration_update") => {
+                dispatch::decode(value, UNION, "BetaResponseConfigurationUpdate")
+                    .map(Self::BetaResponseConfigurationUpdate)
             }
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
@@ -227,6 +259,22 @@ impl std::fmt::Display for BetaOutputItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::BetaReasoningDeadline(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaCurrentTimeReminder(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaClockCall(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaClockCallOutput(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::BetaProgram(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -256,14 +304,6 @@ impl std::fmt::Display for BetaOutputItem {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::BetaCodeInterpreterToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::BetaLocalShellToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::BetaLocalShellToolCallOutput(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -307,6 +347,26 @@ impl std::fmt::Display for BetaOutputItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::BetaVideoMetadataCall(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaVideoMetadataCallOutput(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaVideoReadCall(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaVideoReadCallOutput(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaResponseConfigurationUpdate(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
@@ -325,6 +385,15 @@ impl crate::models::validation::Validate for BetaOutputItem {
             Self::BetaFunctionToolCallOutputResource(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
+            Self::BetaReasoningDeadline(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaCurrentTimeReminder(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaClockCallOutput(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::BetaToolSearchOutput(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
@@ -332,6 +401,9 @@ impl crate::models::validation::Validate for BetaOutputItem {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::BetaCustomToolCallOutputResource(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaResponseConfigurationUpdate(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

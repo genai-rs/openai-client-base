@@ -12,11 +12,29 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// CreateAgentSessionParams : Parameters for creating a Managed Agents session.
-#[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
+#[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = create_agent_session_params_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateAgentSessionParams {
-    #[serde(rename = "environment")]
-    pub environment: models::EnvironmentParam,
+    #[serde(rename = "environment", skip_serializing_if = "Option::is_none")]
+    pub environment: Option<models::EnvironmentParam>,
+    /// Initial events may contain a set_outcome command, a message, or both in that order. Supply a message in either input or events, never both.
+    ///
+    /// Validation: `minItems: 0`, `maxItems: 16384`.
+    #[serde(
+        rename = "events",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub events: Option<Option<Vec<models::SessionInputParam>>>,
+    /// Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
+    #[serde(
+        rename = "expires_after",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expires_after: Option<Option<models::SessionExpirationParam>>,
     #[serde(rename = "review", skip_serializing_if = "Option::is_none")]
     pub review: Option<models::SessionReviewParam>,
     /// Optional spending limit in USD cents. Omission or null creates an unlimited session.
@@ -38,8 +56,8 @@ pub struct CreateAgentSessionParams {
     )]
     pub metadata: Option<Option<std::collections::HashMap<String, String>>>,
     #[serde(rename = "agent", skip_serializing_if = "Option::is_none")]
-    pub agent: Option<models::SessionAgentConfigParam>,
-    /// The ID of a saved reusable agent. Omit `agent` to use its configuration unchanged.
+    pub agent: Option<models::BetaSessionAgentParam>,
+    /// The ID of an agent saved in your project or published by OpenAI. Omit `agent` to use its settings unchanged.
     ///
     /// Validation: `minLength: 0`, `maxLength: 64`.
     #[serde(rename = "agent_id", skip_serializing_if = "Option::is_none")]
@@ -81,9 +99,11 @@ pub struct CreateAgentSessionParams {
 
 impl CreateAgentSessionParams {
     /// Parameters for creating a Managed Agents session.
-    pub fn new(environment: models::EnvironmentParam) -> CreateAgentSessionParams {
+    pub fn new() -> CreateAgentSessionParams {
         CreateAgentSessionParams {
-            environment,
+            environment: None,
+            events: None,
+            expires_after: None,
             review: None,
             spend_control: None,
             metadata: None,
@@ -99,10 +119,7 @@ impl CreateAgentSessionParams {
     }
 }
 
-impl<S: create_agent_session_params_builder::State> CreateAgentSessionParamsBuilder<S>
-where
-    S::Environment: create_agent_session_params_builder::IsSet,
-{
+impl<S: create_agent_session_params_builder::State> CreateAgentSessionParamsBuilder<S> {
     /// Finish building and return the requested object
     #[inline(always)]
     pub fn build(self) -> CreateAgentSessionParams {
@@ -119,6 +136,25 @@ impl crate::models::validation::Validate for CreateAgentSessionParams {
         crate::models::validation::Validate::validate_into(
             &self.environment,
             &path.field("environment"),
+            errors,
+        );
+        if let Some(Some(value0)) = &self.events {
+            crate::models::validation::items(
+                value0.len(),
+                Some(0),
+                Some(16384),
+                &path.field("events"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                value0,
+                &path.field("events"),
+                errors,
+            );
+        }
+        crate::models::validation::Validate::validate_into(
+            &self.expires_after,
+            &path.field("expires_after"),
             errors,
         );
         crate::models::validation::Validate::validate_into(

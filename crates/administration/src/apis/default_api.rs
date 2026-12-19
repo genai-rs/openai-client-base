@@ -67,6 +67,14 @@ pub enum AdminApiKeysListError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`create_organization_webhook_endpoint`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum CreateOrganizationWebhookEndpointError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`create_platformworkloadidentityfederationrule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -119,6 +127,14 @@ pub enum CreateanexternalstorageconfigurationError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CreateaprojecthealthalertruleError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`delete_organization_webhook_endpoint`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum DeleteOrganizationWebhookEndpointError {
     UnknownValue(serde_json::Value),
 }
 
@@ -195,10 +211,26 @@ pub enum DeleteprojectspendlimitError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`get_organization_api_key_expiry_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetOrganizationApiKeyExpiryPolicyError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`get_organization_profile`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum GetOrganizationProfileError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`get_project_api_key_expiry_policy`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetProjectApiKeyExpiryPolicyError {
     UnknownValue(serde_json::Value),
 }
 
@@ -224,6 +256,14 @@ pub enum GetorganizationspendlimitError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`getorganizationtextwatermarkingsettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetorganizationtextwatermarkingsettingsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`getprojectspendlimit`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -231,6 +271,30 @@ pub enum GetprojectspendlimitError {
     Status400(models::ErrorResponse),
     Status403(models::PermissionErrorResponse),
     Status404(models::ErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`getprojecttextwatermarkingsettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetprojecttextwatermarkingsettingsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`list_organization_webhook_endpoints`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOrganizationWebhookEndpointsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`list_organization_webhook_event_types`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListOrganizationWebhookEventTypesError {
     UnknownValue(serde_json::Value),
 }
 
@@ -332,6 +396,14 @@ impl From<&timvw_rust_runtime::header::HeaderMap> for OrganizationDecisionsusage
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`retrieve_organization_webhook_endpoint`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RetrieveOrganizationWebhookEndpointError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`retrieve_platformworkloadidentityfederationrule`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -412,10 +484,34 @@ pub enum RetrieveprojectservicetiersettingsError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`rotate_organization_webhook_endpoint_signing_secret`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum RotateOrganizationWebhookEndpointSigningSecretError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`test_organization_webhook_endpoint`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum TestOrganizationWebhookEndpointError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`update_organization_profile`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum UpdateOrganizationProfileError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`update_organization_webhook_endpoint`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateOrganizationWebhookEndpointError {
     UnknownValue(serde_json::Value),
 }
 
@@ -478,6 +574,14 @@ pub enum UpdateorganizationspendlimitError {
 }
 
 #[cfg(feature = "administration")]
+/// struct for typed errors of method [`updateorganizationtextwatermarkingsettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateorganizationtextwatermarkingsettingsError {
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
 /// struct for typed errors of method [`updateprojectservicetiersettings`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -493,6 +597,14 @@ pub enum UpdateprojectspendlimitError {
     Status400(models::ErrorResponse),
     Status403(models::PermissionErrorResponse),
     Status404(models::ErrorResponse),
+    UnknownValue(serde_json::Value),
+}
+
+#[cfg(feature = "administration")]
+/// struct for typed errors of method [`updateprojecttextwatermarkingsettings`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum UpdateprojecttextwatermarkingsettingsError {
     UnknownValue(serde_json::Value),
 }
 
@@ -1429,6 +1541,174 @@ where
     pub async fn call(
         self,
     ) -> Result<super::ApiResponse<models::ApiKeyList>, Error<AdminApiKeysListError>> {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already exists after a lost response, list the endpoints and rotate the matching endpoint's secret.
+#[bon::builder(state_mod = create_organization_webhook_endpoint_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_organization_webhook_endpoint(
+    configuration: &configuration::Configuration,
+    organization_create_endpoint_body: &models::OrganizationCreateEndpointBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationWebhookEndpointWithSecretResource,
+    Error<CreateOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_organization_create_endpoint_body = organization_create_endpoint_body;
+
+    let uri_str = format!("{}/organization/webhook_endpoints", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_organization_create_endpoint_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationWebhookEndpointWithSecretResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationWebhookEndpointWithSecretResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(CreateOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: create_organization_webhook_endpoint_builder::State>
+    CreateOrganizationWebhookEndpointBuilder<'_, '_, '_, S>
+where
+    S::Configuration: create_organization_webhook_endpoint_builder::IsSet,
+    S::OrganizationCreateEndpointBody: create_organization_webhook_endpoint_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationWebhookEndpointWithSecretResource,
+        Error<CreateOrganizationWebhookEndpointError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Creates a webhook endpoint and returns its signing secret once. If a retry reports that the URL already exists after a lost response, list the endpoints and rotate the matching endpoint's secret.
+///
+/// Sends the same request as [`create_organization_webhook_endpoint`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationWebhookEndpointWithSecretResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = create_organization_webhook_endpoint_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn create_organization_webhook_endpoint_response(
+    configuration: &configuration::Configuration,
+    organization_create_endpoint_body: &models::OrganizationCreateEndpointBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationWebhookEndpointWithSecretResource>,
+    Error<CreateOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_organization_create_endpoint_body = organization_create_endpoint_body;
+
+    let uri_str = format!("{}/organization/webhook_endpoints", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_organization_create_endpoint_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<CreateOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(CreateOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: create_organization_webhook_endpoint_response_builder::State>
+    CreateOrganizationWebhookEndpointResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: create_organization_webhook_endpoint_response_builder::IsSet,
+    S::OrganizationCreateEndpointBody: create_organization_webhook_endpoint_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationWebhookEndpointWithSecretResource>,
+        Error<CreateOrganizationWebhookEndpointError>,
+    > {
         self.call_internal().await
     }
 }
@@ -2541,6 +2821,180 @@ where
     ) -> Result<
         super::ApiResponse<models::HealthAlertRuleResource>,
         Error<CreateaprojecthealthalertruleError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Deletes a webhook endpoint for the authenticated organization.
+#[bon::builder(state_mod = delete_organization_webhook_endpoint_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn delete_organization_webhook_endpoint(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationDeletedWebhookEndpointResource,
+    Error<DeleteOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationDeletedWebhookEndpointResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationDeletedWebhookEndpointResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(DeleteOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: delete_organization_webhook_endpoint_builder::State>
+    DeleteOrganizationWebhookEndpointBuilder<'_, '_, '_, S>
+where
+    S::Configuration: delete_organization_webhook_endpoint_builder::IsSet,
+    S::WebhookEndpointId: delete_organization_webhook_endpoint_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationDeletedWebhookEndpointResource,
+        Error<DeleteOrganizationWebhookEndpointError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Deletes a webhook endpoint for the authenticated organization.
+///
+/// Sends the same request as [`delete_organization_webhook_endpoint`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationDeletedWebhookEndpointResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = delete_organization_webhook_endpoint_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn delete_organization_webhook_endpoint_response(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationDeletedWebhookEndpointResource>,
+    Error<DeleteOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::DELETE, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<DeleteOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(DeleteOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: delete_organization_webhook_endpoint_response_builder::State>
+    DeleteOrganizationWebhookEndpointResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: delete_organization_webhook_endpoint_response_builder::IsSet,
+    S::WebhookEndpointId: delete_organization_webhook_endpoint_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationDeletedWebhookEndpointResource>,
+        Error<DeleteOrganizationWebhookEndpointError>,
     > {
         self.call_internal().await
     }
@@ -4010,6 +4464,168 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// Retrieve the organization's API key expiry policy. A null maximum means the organization does not require expiration. Individual projects can set a stricter limit.
+#[bon::builder(state_mod = get_organization_api_key_expiry_policy_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_organization_api_key_expiry_policy(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationApiKeyExpiryPolicyResource,
+    Error<GetOrganizationApiKeyExpiryPolicyError>,
+> {
+    let uri_str = format!(
+        "{}/organization/api_key_expiry_policy",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationApiKeyExpiryPolicyResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationApiKeyExpiryPolicyResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetOrganizationApiKeyExpiryPolicyError> = serde_json::from_str(&content)
+            .ok()
+            .map(GetOrganizationApiKeyExpiryPolicyError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: get_organization_api_key_expiry_policy_builder::State>
+    GetOrganizationApiKeyExpiryPolicyBuilder<'_, '_, S>
+where
+    S::Configuration: get_organization_api_key_expiry_policy_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationApiKeyExpiryPolicyResource,
+        Error<GetOrganizationApiKeyExpiryPolicyError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the organization's API key expiry policy. A null maximum means the organization does not require expiration. Individual projects can set a stricter limit.
+///
+/// Sends the same request as [`get_organization_api_key_expiry_policy`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationApiKeyExpiryPolicyResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = get_organization_api_key_expiry_policy_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_organization_api_key_expiry_policy_response(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationApiKeyExpiryPolicyResource>,
+    Error<GetOrganizationApiKeyExpiryPolicyError>,
+> {
+    let uri_str = format!(
+        "{}/organization/api_key_expiry_policy",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetOrganizationApiKeyExpiryPolicyError> = serde_json::from_str(&content)
+            .ok()
+            .map(GetOrganizationApiKeyExpiryPolicyError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: get_organization_api_key_expiry_policy_response_builder::State>
+    GetOrganizationApiKeyExpiryPolicyResponseBuilder<'_, '_, S>
+where
+    S::Configuration: get_organization_api_key_expiry_policy_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationApiKeyExpiryPolicyResource>,
+        Error<GetOrganizationApiKeyExpiryPolicyError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// Retrieve the organization bound to the Admin API key. Requires organization.read.
 #[bon::builder(state_mod = get_organization_profile_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_organization_profile(
@@ -4151,6 +4767,175 @@ where
     ) -> Result<
         super::ApiResponse<models::TypedOrganizationResource>,
         Error<GetOrganizationProfileError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only one limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is null, expiration is optional.
+#[bon::builder(state_mod = get_project_api_key_expiry_policy_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_project_api_key_expiry_policy(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::ProjectApiKeyExpiryPolicyResource, Error<GetProjectApiKeyExpiryPolicyError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/api_key_expiry_policy",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProjectApiKeyExpiryPolicyResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProjectApiKeyExpiryPolicyResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetProjectApiKeyExpiryPolicyError> = serde_json::from_str(&content)
+            .ok()
+            .map(GetProjectApiKeyExpiryPolicyError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: get_project_api_key_expiry_policy_builder::State>
+    GetProjectApiKeyExpiryPolicyBuilder<'_, '_, '_, S>
+where
+    S::Configuration: get_project_api_key_expiry_policy_builder::IsSet,
+    S::ProjectId: get_project_api_key_expiry_policy_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::ProjectApiKeyExpiryPolicyResource, Error<GetProjectApiKeyExpiryPolicyError>>
+    {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieve the project's saved API key expiry limit and the effective limit. The shorter limit applies. If only one limit is set, it applies. When the limits are equal, `effective_max_expiry_seconds.source` is `project`. If `effective_max_expiry_seconds` is null, expiration is optional.
+///
+/// Sends the same request as [`get_project_api_key_expiry_policy`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::ProjectApiKeyExpiryPolicyResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = get_project_api_key_expiry_policy_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_project_api_key_expiry_policy_response(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::ProjectApiKeyExpiryPolicyResource>,
+    Error<GetProjectApiKeyExpiryPolicyError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/api_key_expiry_policy",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetProjectApiKeyExpiryPolicyError> = serde_json::from_str(&content)
+            .ok()
+            .map(GetProjectApiKeyExpiryPolicyError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: get_project_api_key_expiry_policy_response_builder::State>
+    GetProjectApiKeyExpiryPolicyResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: get_project_api_key_expiry_policy_response_builder::IsSet,
+    S::ProjectId: get_project_api_key_expiry_policy_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::ProjectApiKeyExpiryPolicyResource>,
+        Error<GetProjectApiKeyExpiryPolicyError>,
     > {
         self.call_internal().await
     }
@@ -4525,6 +5310,164 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// Get the organization's default text watermarking model selection. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+#[bon::builder(state_mod = getorganizationtextwatermarkingsettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn getorganizationtextwatermarkingsettings(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationTextWatermarkingResource,
+    Error<GetorganizationtextwatermarkingsettingsError>,
+> {
+    let uri_str = format!("{}/organization/text_watermarking", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationTextWatermarkingResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationTextWatermarkingResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetorganizationtextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(GetorganizationtextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: getorganizationtextwatermarkingsettings_builder::State>
+    GetorganizationtextwatermarkingsettingsBuilder<'_, '_, S>
+where
+    S::Configuration: getorganizationtextwatermarkingsettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationTextWatermarkingResource,
+        Error<GetorganizationtextwatermarkingsettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Get the organization's default text watermarking model selection. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+///
+/// Sends the same request as [`getorganizationtextwatermarkingsettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationTextWatermarkingResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = getorganizationtextwatermarkingsettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn getorganizationtextwatermarkingsettings_response(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationTextWatermarkingResource>,
+    Error<GetorganizationtextwatermarkingsettingsError>,
+> {
+    let uri_str = format!("{}/organization/text_watermarking", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetorganizationtextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(GetorganizationtextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: getorganizationtextwatermarkingsettings_response_builder::State>
+    GetorganizationtextwatermarkingsettingsResponseBuilder<'_, '_, S>
+where
+    S::Configuration: getorganizationtextwatermarkingsettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationTextWatermarkingResource>,
+        Error<GetorganizationtextwatermarkingsettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// Get a project's hard spend limit.
 #[bon::builder(state_mod = getprojectspendlimit_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn getprojectspendlimit(
@@ -4712,6 +5655,532 @@ where
     ) -> Result<
         super::ApiResponse<models::ProjectSpendLimitResource>,
         Error<GetprojectspendlimitError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Get a project's effective text watermarking model selection. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+#[bon::builder(state_mod = getprojecttextwatermarkingsettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn getprojecttextwatermarkingsettings(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::ProjectTextWatermarkingResource, Error<GetprojecttextwatermarkingsettingsError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/text_watermarking",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProjectTextWatermarkingResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProjectTextWatermarkingResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetprojecttextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(GetprojecttextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: getprojecttextwatermarkingsettings_builder::State>
+    GetprojecttextwatermarkingsettingsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: getprojecttextwatermarkingsettings_builder::IsSet,
+    S::ProjectId: getprojecttextwatermarkingsettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::ProjectTextWatermarkingResource,
+        Error<GetprojecttextwatermarkingsettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Get a project's effective text watermarking model selection. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+///
+/// Sends the same request as [`getprojecttextwatermarkingsettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::ProjectTextWatermarkingResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = getprojecttextwatermarkingsettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn getprojecttextwatermarkingsettings_response(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::ProjectTextWatermarkingResource>,
+    Error<GetprojecttextwatermarkingsettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/text_watermarking",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetprojecttextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(GetprojecttextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: getprojecttextwatermarkingsettings_response_builder::State>
+    GetprojecttextwatermarkingsettingsResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: getprojecttextwatermarkingsettings_response_builder::IsSet,
+    S::ProjectId: getprojecttextwatermarkingsettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::ProjectTextWatermarkingResource>,
+        Error<GetprojecttextwatermarkingsettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Returns webhook endpoints for the authenticated organization in creation order.
+#[bon::builder(state_mod = list_organization_webhook_endpoints_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_organization_webhook_endpoints(
+    configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    after: Option<&str>,
+    order: Option<models::CreationOrder>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationWebhookEndpointListResource,
+    Error<ListOrganizationWebhookEndpointsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_after = after;
+    let p_query_order = order;
+
+    let uri_str = format!("{}/organization/webhook_endpoints", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_order {
+        req_builder = req_builder.query(&[("order", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationWebhookEndpointListResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationWebhookEndpointListResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListOrganizationWebhookEndpointsError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListOrganizationWebhookEndpointsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: list_organization_webhook_endpoints_builder::State>
+    ListOrganizationWebhookEndpointsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: list_organization_webhook_endpoints_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationWebhookEndpointListResource,
+        Error<ListOrganizationWebhookEndpointsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Returns webhook endpoints for the authenticated organization in creation order.
+///
+/// Sends the same request as [`list_organization_webhook_endpoints`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationWebhookEndpointListResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = list_organization_webhook_endpoints_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_organization_webhook_endpoints_response(
+    configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    after: Option<&str>,
+    order: Option<models::CreationOrder>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationWebhookEndpointListResource>,
+    Error<ListOrganizationWebhookEndpointsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_after = after;
+    let p_query_order = order;
+
+    let uri_str = format!("{}/organization/webhook_endpoints", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_order {
+        req_builder = req_builder.query(&[("order", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListOrganizationWebhookEndpointsError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListOrganizationWebhookEndpointsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: list_organization_webhook_endpoints_response_builder::State>
+    ListOrganizationWebhookEndpointsResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: list_organization_webhook_endpoints_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationWebhookEndpointListResource>,
+        Error<ListOrganizationWebhookEndpointsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Returns webhook event types visible to the authenticated organization.
+#[bon::builder(state_mod = list_organization_webhook_event_types_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_organization_webhook_event_types(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationWebhookEventTypeListResource,
+    Error<ListOrganizationWebhookEventTypesError>,
+> {
+    let uri_str = format!(
+        "{}/organization/webhook_event_types",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationWebhookEventTypeListResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationWebhookEventTypeListResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListOrganizationWebhookEventTypesError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListOrganizationWebhookEventTypesError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: list_organization_webhook_event_types_builder::State>
+    ListOrganizationWebhookEventTypesBuilder<'_, '_, S>
+where
+    S::Configuration: list_organization_webhook_event_types_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationWebhookEventTypeListResource,
+        Error<ListOrganizationWebhookEventTypesError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Returns webhook event types visible to the authenticated organization.
+///
+/// Sends the same request as [`list_organization_webhook_event_types`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationWebhookEventTypeListResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = list_organization_webhook_event_types_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_organization_webhook_event_types_response(
+    configuration: &configuration::Configuration,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationWebhookEventTypeListResource>,
+    Error<ListOrganizationWebhookEventTypesError>,
+> {
+    let uri_str = format!(
+        "{}/organization/webhook_event_types",
+        configuration.base_path
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListOrganizationWebhookEventTypesError> = serde_json::from_str(&content)
+            .ok()
+            .map(ListOrganizationWebhookEventTypesError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: list_organization_webhook_event_types_response_builder::State>
+    ListOrganizationWebhookEventTypesResponseBuilder<'_, '_, S>
+where
+    S::Configuration: list_organization_webhook_event_types_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationWebhookEventTypeListResource>,
+        Error<ListOrganizationWebhookEventTypesError>,
     > {
         self.call_internal().await
     }
@@ -6274,6 +7743,180 @@ where
     ) -> Result<
         super::ApiResponse<models::PublicDecisionsUsageResponseResource>,
         Error<OrganizationDecisionsusageError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieves a webhook endpoint for the authenticated organization.
+#[bon::builder(state_mod = retrieve_organization_webhook_endpoint_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_organization_webhook_endpoint(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::OrganizationWebhookEndpointBody, Error<RetrieveOrganizationWebhookEndpointError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationWebhookEndpointBody`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationWebhookEndpointBody`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveOrganizationWebhookEndpointError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieve_organization_webhook_endpoint_builder::State>
+    RetrieveOrganizationWebhookEndpointBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieve_organization_webhook_endpoint_builder::IsSet,
+    S::WebhookEndpointId: retrieve_organization_webhook_endpoint_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationWebhookEndpointBody,
+        Error<RetrieveOrganizationWebhookEndpointError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Retrieves a webhook endpoint for the authenticated organization.
+///
+/// Sends the same request as [`retrieve_organization_webhook_endpoint`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationWebhookEndpointBody` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = retrieve_organization_webhook_endpoint_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn retrieve_organization_webhook_endpoint_response(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationWebhookEndpointBody>,
+    Error<RetrieveOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RetrieveOrganizationWebhookEndpointError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RetrieveOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: retrieve_organization_webhook_endpoint_response_builder::State>
+    RetrieveOrganizationWebhookEndpointResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: retrieve_organization_webhook_endpoint_response_builder::IsSet,
+    S::WebhookEndpointId: retrieve_organization_webhook_endpoint_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationWebhookEndpointBody>,
+        Error<RetrieveOrganizationWebhookEndpointError>,
     > {
         self.call_internal().await
     }
@@ -7974,6 +9617,371 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// Rotates the signing secret for a webhook endpoint in the authenticated organization.
+#[bon::builder(state_mod = rotate_organization_webhook_endpoint_signing_secret_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn rotate_organization_webhook_endpoint_signing_secret(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    organization_rotate_secret_body: Option<&models::OrganizationRotateSecretBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationWebhookEndpointWithSecretResource,
+    Error<RotateOrganizationWebhookEndpointSigningSecretError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+    let p_body_organization_rotate_secret_body = organization_rotate_secret_body;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_organization_rotate_secret_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationWebhookEndpointWithSecretResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationWebhookEndpointWithSecretResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RotateOrganizationWebhookEndpointSigningSecretError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RotateOrganizationWebhookEndpointSigningSecretError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: rotate_organization_webhook_endpoint_signing_secret_builder::State>
+    RotateOrganizationWebhookEndpointSigningSecretBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: rotate_organization_webhook_endpoint_signing_secret_builder::IsSet,
+    S::WebhookEndpointId: rotate_organization_webhook_endpoint_signing_secret_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationWebhookEndpointWithSecretResource,
+        Error<RotateOrganizationWebhookEndpointSigningSecretError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Rotates the signing secret for a webhook endpoint in the authenticated organization.
+///
+/// Sends the same request as [`rotate_organization_webhook_endpoint_signing_secret`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationWebhookEndpointWithSecretResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = rotate_organization_webhook_endpoint_signing_secret_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn rotate_organization_webhook_endpoint_signing_secret_response(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    organization_rotate_secret_body: Option<&models::OrganizationRotateSecretBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationWebhookEndpointWithSecretResource>,
+    Error<RotateOrganizationWebhookEndpointSigningSecretError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+    let p_body_organization_rotate_secret_body = organization_rotate_secret_body;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}/rotate_secret",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_organization_rotate_secret_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<RotateOrganizationWebhookEndpointSigningSecretError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(RotateOrganizationWebhookEndpointSigningSecretError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: rotate_organization_webhook_endpoint_signing_secret_response_builder::State>
+    RotateOrganizationWebhookEndpointSigningSecretResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: rotate_organization_webhook_endpoint_signing_secret_response_builder::IsSet,
+    S::WebhookEndpointId:
+        rotate_organization_webhook_endpoint_signing_secret_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationWebhookEndpointWithSecretResource>,
+        Error<RotateOrganizationWebhookEndpointSigningSecretError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Sends a sample event to a webhook endpoint for the authenticated organization.
+#[bon::builder(state_mod = test_organization_webhook_endpoint_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn test_organization_webhook_endpoint(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    organization_test_endpoint_body: &models::OrganizationTestEndpointBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationWebhookEndpointTestResultResource,
+    Error<TestOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+    let p_body_organization_test_endpoint_body = organization_test_endpoint_body;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}/test",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_organization_test_endpoint_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationWebhookEndpointTestResultResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationWebhookEndpointTestResultResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<TestOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(TestOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: test_organization_webhook_endpoint_builder::State>
+    TestOrganizationWebhookEndpointBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: test_organization_webhook_endpoint_builder::IsSet,
+    S::WebhookEndpointId: test_organization_webhook_endpoint_builder::IsSet,
+    S::OrganizationTestEndpointBody: test_organization_webhook_endpoint_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationWebhookEndpointTestResultResource,
+        Error<TestOrganizationWebhookEndpointError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Sends a sample event to a webhook endpoint for the authenticated organization.
+///
+/// Sends the same request as [`test_organization_webhook_endpoint`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationWebhookEndpointTestResultResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = test_organization_webhook_endpoint_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn test_organization_webhook_endpoint_response(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    organization_test_endpoint_body: &models::OrganizationTestEndpointBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationWebhookEndpointTestResultResource>,
+    Error<TestOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+    let p_body_organization_test_endpoint_body = organization_test_endpoint_body;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}/test",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_organization_test_endpoint_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<TestOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(TestOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: test_organization_webhook_endpoint_response_builder::State>
+    TestOrganizationWebhookEndpointResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: test_organization_webhook_endpoint_response_builder::IsSet,
+    S::WebhookEndpointId: test_organization_webhook_endpoint_response_builder::IsSet,
+    S::OrganizationTestEndpointBody: test_organization_webhook_endpoint_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationWebhookEndpointTestResultResource>,
+        Error<TestOrganizationWebhookEndpointError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// Update the organization bound to the Admin API key. Requires organization.write.
 #[bon::builder(state_mod = update_organization_profile_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn update_organization_profile(
@@ -8129,6 +10137,184 @@ where
     ) -> Result<
         super::ApiResponse<models::TypedOrganizationResource>,
         Error<UpdateOrganizationProfileError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Updates a webhook endpoint for the authenticated organization.
+#[bon::builder(state_mod = update_organization_webhook_endpoint_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_organization_webhook_endpoint(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    organization_update_endpoint_body: Option<&models::OrganizationUpdateEndpointBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::OrganizationWebhookEndpointBody, Error<UpdateOrganizationWebhookEndpointError>>
+{
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+    let p_body_organization_update_endpoint_body = organization_update_endpoint_body;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_organization_update_endpoint_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationWebhookEndpointBody`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationWebhookEndpointBody`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: update_organization_webhook_endpoint_builder::State>
+    UpdateOrganizationWebhookEndpointBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: update_organization_webhook_endpoint_builder::IsSet,
+    S::WebhookEndpointId: update_organization_webhook_endpoint_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationWebhookEndpointBody,
+        Error<UpdateOrganizationWebhookEndpointError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Updates a webhook endpoint for the authenticated organization.
+///
+/// Sends the same request as [`update_organization_webhook_endpoint`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationWebhookEndpointBody` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = update_organization_webhook_endpoint_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn update_organization_webhook_endpoint_response(
+    configuration: &configuration::Configuration,
+    webhook_endpoint_id: &str,
+    organization_update_endpoint_body: Option<&models::OrganizationUpdateEndpointBody>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationWebhookEndpointBody>,
+    Error<UpdateOrganizationWebhookEndpointError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_webhook_endpoint_id = webhook_endpoint_id;
+    let p_body_organization_update_endpoint_body = organization_update_endpoint_body;
+
+    let uri_str = format!(
+        "{}/organization/webhook_endpoints/{webhook_endpoint_id}",
+        configuration.base_path,
+        webhook_endpoint_id = crate::apis::urlencode(p_path_webhook_endpoint_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_organization_update_endpoint_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateOrganizationWebhookEndpointError> = serde_json::from_str(&content)
+            .ok()
+            .map(UpdateOrganizationWebhookEndpointError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: update_organization_webhook_endpoint_response_builder::State>
+    UpdateOrganizationWebhookEndpointResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: update_organization_webhook_endpoint_response_builder::IsSet,
+    S::WebhookEndpointId: update_organization_webhook_endpoint_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationWebhookEndpointBody>,
+        Error<UpdateOrganizationWebhookEndpointError>,
     > {
         self.call_internal().await
     }
@@ -9393,6 +11579,180 @@ where
 }
 
 #[cfg(feature = "administration")]
+/// Replace the organization's default text watermarking model selection. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{\"enabled_model_ids\": [\"gpt-6.2-sol\", \"gpt-6.2-sol (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+#[bon::builder(state_mod = updateorganizationtextwatermarkingsettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateorganizationtextwatermarkingsettings(
+    configuration: &configuration::Configuration,
+    update_organization_text_watermarking_body: &models::UpdateOrganizationTextWatermarkingBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::OrganizationTextWatermarkingResource,
+    Error<UpdateorganizationtextwatermarkingsettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_text_watermarking_body =
+        update_organization_text_watermarking_body;
+
+    let uri_str = format!("{}/organization/text_watermarking", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_text_watermarking_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OrganizationTextWatermarkingResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OrganizationTextWatermarkingResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateorganizationtextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateorganizationtextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateorganizationtextwatermarkingsettings_builder::State>
+    UpdateorganizationtextwatermarkingsettingsBuilder<'_, '_, '_, S>
+where
+    S::Configuration: updateorganizationtextwatermarkingsettings_builder::IsSet,
+    S::UpdateOrganizationTextWatermarkingBody:
+        updateorganizationtextwatermarkingsettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::OrganizationTextWatermarkingResource,
+        Error<UpdateorganizationtextwatermarkingsettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Replace the organization's default text watermarking model selection. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{\"enabled_model_ids\": [\"gpt-6.2-sol\", \"gpt-6.2-sol (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+///
+/// Sends the same request as [`updateorganizationtextwatermarkingsettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OrganizationTextWatermarkingResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = updateorganizationtextwatermarkingsettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateorganizationtextwatermarkingsettings_response(
+    configuration: &configuration::Configuration,
+    update_organization_text_watermarking_body: &models::UpdateOrganizationTextWatermarkingBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OrganizationTextWatermarkingResource>,
+    Error<UpdateorganizationtextwatermarkingsettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_update_organization_text_watermarking_body =
+        update_organization_text_watermarking_body;
+
+    let uri_str = format!("{}/organization/text_watermarking", configuration.base_path);
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_organization_text_watermarking_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateorganizationtextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateorganizationtextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateorganizationtextwatermarkingsettings_response_builder::State>
+    UpdateorganizationtextwatermarkingsettingsResponseBuilder<'_, '_, '_, S>
+where
+    S::Configuration: updateorganizationtextwatermarkingsettings_response_builder::IsSet,
+    S::UpdateOrganizationTextWatermarkingBody:
+        updateorganizationtextwatermarkingsettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OrganizationTextWatermarkingResource>,
+        Error<UpdateorganizationtextwatermarkingsettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
 /// Update the default or enabled service tiers atomically. Supply at least one field. Omitted fields keep their current values.
 #[bon::builder(state_mod = updateprojectservicetiersettings_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn updateprojectservicetiersettings(
@@ -9773,6 +12133,191 @@ where
     ) -> Result<
         super::ApiResponse<models::ProjectSpendLimitResource>,
         Error<UpdateprojectspendlimitError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Replace a project's text watermarking selection or restore the organization default. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{\"enabled_model_ids\": [\"gpt-6.2-sol\", \"gpt-6.2-sol (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. An empty object reads the current settings without changing them. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. A concurrent write can also return HTTP 409 with a null error code. In that case, read the latest settings and retry. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+#[bon::builder(state_mod = updateprojecttextwatermarkingsettings_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateprojecttextwatermarkingsettings(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    update_project_text_watermarking_body: &models::UpdateProjectTextWatermarkingBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    models::ProjectTextWatermarkingResource,
+    Error<UpdateprojecttextwatermarkingsettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_body_update_project_text_watermarking_body = update_project_text_watermarking_body;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/text_watermarking",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_project_text_watermarking_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::ProjectTextWatermarkingResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::ProjectTextWatermarkingResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateprojecttextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateprojecttextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateprojecttextwatermarkingsettings_builder::State>
+    UpdateprojecttextwatermarkingsettingsBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: updateprojecttextwatermarkingsettings_builder::IsSet,
+    S::ProjectId: updateprojecttextwatermarkingsettings_builder::IsSet,
+    S::UpdateProjectTextWatermarkingBody: updateprojecttextwatermarkingsettings_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        models::ProjectTextWatermarkingResource,
+        Error<UpdateprojecttextwatermarkingsettingsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+#[cfg(feature = "administration")]
+/// Replace a project's text watermarking selection or restore the organization default. The bare model ID covers every `service_tier` except `ultrafast`, including `default`, `flex`, `fast`, and `priority`. For `auto`, the resolved tier determines the selection. To enable both regular and ultrafast requests where supported, send `{\"enabled_model_ids\": [\"gpt-6.2-sol\", \"gpt-6.2-sol (ultrafast)\"]}`. Use the suffix only in watermarking settings. Keep the bare model ID in generation requests. An empty object reads the current settings without changing them. If the project cannot see all selected fine-tuned models, the read fails with HTTP 409 and `error.code` set to `text_watermarking_selection_incomplete`. Restore access to read the full list. The saved selection stays intact. A concurrent write can also return HTTP 409 with a null error code. In that case, read the latest settings and retry. Available only to organizations enabled for text watermarking. Otherwise, returns HTTP 403 with code text_watermarking_unavailable, even with a valid Admin API key.
+///
+/// Sends the same request as [`updateprojecttextwatermarkingsettings`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::ProjectTextWatermarkingResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = updateprojecttextwatermarkingsettings_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn updateprojecttextwatermarkingsettings_response(
+    configuration: &configuration::Configuration,
+    project_id: &str,
+    update_project_text_watermarking_body: &models::UpdateProjectTextWatermarkingBody,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::ProjectTextWatermarkingResource>,
+    Error<UpdateprojecttextwatermarkingsettingsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_project_id = project_id;
+    let p_body_update_project_text_watermarking_body = update_project_text_watermarking_body;
+
+    let uri_str = format!(
+        "{}/organization/projects/{project_id}/text_watermarking",
+        configuration.base_path,
+        project_id = crate::apis::urlencode(p_path_project_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(p_body_update_project_text_watermarking_body);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<UpdateprojecttextwatermarkingsettingsError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(UpdateprojecttextwatermarkingsettingsError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[cfg(feature = "administration")]
+#[allow(deprecated)]
+impl<S: updateprojecttextwatermarkingsettings_response_builder::State>
+    UpdateprojecttextwatermarkingsettingsResponseBuilder<'_, '_, '_, '_, S>
+where
+    S::Configuration: updateprojecttextwatermarkingsettings_response_builder::IsSet,
+    S::ProjectId: updateprojecttextwatermarkingsettings_response_builder::IsSet,
+    S::UpdateProjectTextWatermarkingBody:
+        updateprojecttextwatermarkingsettings_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::ProjectTextWatermarkingResource>,
+        Error<UpdateprojecttextwatermarkingsettingsError>,
     > {
         self.call_internal().await
     }

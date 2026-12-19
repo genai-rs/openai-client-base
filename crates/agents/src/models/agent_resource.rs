@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// AgentResource : A reusable agent scoped to the caller's project.
+/// AgentResource : A reusable agent saved in your project or published by OpenAI.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = agent_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct AgentResource {
@@ -39,6 +39,14 @@ pub struct AgentResource {
     /// Validation: `minProperties: 0`; each value: `minLength: 0`.
     #[serde(rename = "metadata")]
     pub metadata: std::collections::HashMap<String, String>,
+    /// The agent's default environment, or null if no default is saved.
+    #[serde(
+        rename = "default_environment",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_environment: Option<Option<models::AgentEnvironmentResource>>,
     /// The requested model name used for inference.
     ///
     /// Validation: `minLength: 0`.
@@ -69,7 +77,7 @@ pub struct AgentResource {
 }
 
 impl AgentResource {
-    /// A reusable agent scoped to the caller's project.
+    /// A reusable agent saved in your project or published by OpenAI.
     pub fn new(
         id: String,
         object: Object,
@@ -92,6 +100,7 @@ impl AgentResource {
             updated_at,
             name,
             metadata,
+            default_environment: None,
             model,
             reasoning,
             text,
@@ -154,6 +163,11 @@ impl crate::models::validation::Validate for AgentResource {
             );
         }
         crate::models::validation::sort_by_key(errors, start0, &path.field("metadata"));
+        crate::models::validation::Validate::validate_into(
+            &self.default_environment,
+            &path.field("default_environment"),
+            errors,
+        );
         crate::models::validation::length(&self.model, Some(0), None, &path.field("model"), errors);
         crate::models::validation::Validate::validate_into(&self.text, &path.field("text"), errors);
         if let Some(value0) = &self.instructions {

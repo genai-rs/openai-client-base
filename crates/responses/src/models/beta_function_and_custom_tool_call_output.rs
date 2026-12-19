@@ -17,6 +17,7 @@ pub enum BetaFunctionAndCustomToolCallOutput {
     BetaInputTextContent(models::BetaInputTextContent),
     BetaInputImageContent(models::BetaInputImageContent),
     BetaInputFileContent(models::BetaInputFileContent),
+    InputAudio(models::BetaToolAudioContent),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -45,6 +46,9 @@ impl BetaFunctionAndCustomToolCallOutput {
                 .map(Self::BetaInputImageContent),
             Tag::Value("input_file") => dispatch::decode(value, UNION, "BetaInputFileContent")
                 .map(Self::BetaInputFileContent),
+            Tag::Value("input_audio") => {
+                dispatch::decode(value, UNION, "InputAudio").map(Self::InputAudio)
+            }
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -64,6 +68,10 @@ impl std::fmt::Display for BetaFunctionAndCustomToolCallOutput {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::BetaInputFileContent(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::InputAudio(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },

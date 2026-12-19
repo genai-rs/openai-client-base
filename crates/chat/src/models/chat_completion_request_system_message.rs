@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// ChatCompletionRequestSystemMessage : Developer-provided instructions that the model should follow, regardless of messages sent by the user. With o1 models and newer, use `developer` messages for this purpose instead.
+/// ChatCompletionRequestSystemMessage : Developer-provided instructions that the model should follow, regardless of messages sent by the user. Use `developer` messages for instructions on current reasoning models.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = chat_completion_request_system_message_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ChatCompletionRequestSystemMessage {
@@ -26,7 +26,7 @@ pub struct ChatCompletionRequestSystemMessage {
 }
 
 impl ChatCompletionRequestSystemMessage {
-    /// Developer-provided instructions that the model should follow, regardless of messages sent by the user. With o1 models and newer, use `developer` messages for this purpose instead.
+    /// Developer-provided instructions that the model should follow, regardless of messages sent by the user. Use `developer` messages for instructions on current reasoning models.
     pub fn new(
         content: models::ChatCompletionRequestSystemMessageContent,
         role: Role,

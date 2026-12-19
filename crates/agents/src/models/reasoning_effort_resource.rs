@@ -10,8 +10,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// ReasoningEffortResource : The amount of reasoning effort used by an agent.
-/// The amount of reasoning effort used by an agent.
+/// ReasoningEffortResource : The amount of reasoning effort used by an agent. `persistent` indicates persistent reasoning in a V2 session.
+/// The amount of reasoning effort used by an agent. `persistent` indicates persistent reasoning in a V2 session.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ReasoningEffortResource {
     #[serde(rename = "none")]
@@ -28,6 +28,8 @@ pub enum ReasoningEffortResource {
     Xhigh,
     #[serde(rename = "max")]
     Max,
+    #[serde(rename = "persistent")]
+    Persistent,
 
     /// A value this client does not know. It is not kept: this serializes as `"unknown"`, which the API does not list.
     #[serde(rename = "unknown", other)]
@@ -44,6 +46,7 @@ impl std::fmt::Display for ReasoningEffortResource {
             Self::High => write!(f, "high"),
             Self::Xhigh => write!(f, "xhigh"),
             Self::Max => write!(f, "max"),
+            Self::Persistent => write!(f, "persistent"),
             Self::Unknown => write!(f, "unknown"),
         }
     }
@@ -70,6 +73,7 @@ impl ::std::str::FromStr for ReasoningEffortResource {
             "high" => Ok(Self::High),
             "xhigh" => Ok(Self::Xhigh),
             "max" => Ok(Self::Max),
+            "persistent" => Ok(Self::Persistent),
             _ => Err(crate::models::ParseEnumError::new(
                 "ReasoningEffortResource",
                 value,

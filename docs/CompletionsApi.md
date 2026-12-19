@@ -14,7 +14,7 @@ Method | HTTP request | Description
 > models::CreateCompletionResponse create_completion(create_completion_request, options)
 Create completion
 
-Creates a completion for the provided prompt and parameters.  Returns a completion object, or a sequence of completion objects if the request is streamed. 
+All listed base models for this legacy endpoint shut down on September 28, 2026. [Migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses). For short text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no direct equivalent. 
 
 ### Parameters
 
@@ -48,7 +48,7 @@ create_completion().configuration(&configuration).create_completion_request(..).
 > models::CreateCompletionResponse create_completion_stream(create_completion_request, options)
 Create completion
 
-Creates a completion for the provided prompt and parameters.  Returns a completion object, or a sequence of completion objects if the request is streamed. 
+All listed base models for this legacy endpoint shut down on September 28, 2026. [Migrate to Responses](https://developers.openai.com/api/docs/guides/migrate-to-responses). For short text tasks, send `input` instead of `prompt` to `POST /v1/responses` with `gpt-6-luna`. Read `output_text` in the SDK or handle `response.output_text.delta` events when streaming. The legacy `suffix` parameter has no direct equivalent. 
 
 ### Parameters
 

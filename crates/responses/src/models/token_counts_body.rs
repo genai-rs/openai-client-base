@@ -41,7 +41,7 @@ pub struct TokenCountsBody {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub tools: Option<Option<Vec<models::Tool>>>,
+    pub tools: Option<Option<Vec<models::ResponseContextTool>>>,
     #[serde(
         rename = "text",
         default,

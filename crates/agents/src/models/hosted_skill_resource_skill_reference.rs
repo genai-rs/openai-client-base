@@ -10,7 +10,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// HostedSkillResourceSkillReference : A skill installed from the Skills API.
+/// HostedSkillResourceSkillReference : A skill installed by reference.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = hosted_skill_resource_skill_reference_builder, finish_fn(vis = "", name = build_internal))]
 pub struct HostedSkillResourceSkillReference {
@@ -40,7 +40,7 @@ pub struct HostedSkillResourceSkillReference {
 }
 
 impl HostedSkillResourceSkillReference {
-    /// A skill installed from the Skills API.
+    /// A skill installed by reference.
     pub fn new(
         r#type: Type,
         skill_id: String,

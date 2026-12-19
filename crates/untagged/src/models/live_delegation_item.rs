@@ -26,6 +26,9 @@ pub struct LiveDelegationItem {
     /// The ID of the Responses API response associated with a Responses delegation. Omitted for client delegations.
     #[serde(rename = "response_id", skip_serializing_if = "Option::is_none")]
     pub response_id: Option<String>,
+    /// Number of camera frames sent in session.delegation.video.delta events for this client delegation. Omitted when there are no frames.
+    #[serde(rename = "video_frame_count", skip_serializing_if = "Option::is_none")]
+    pub video_frame_count: Option<i64>,
 }
 
 impl LiveDelegationItem {
@@ -40,6 +43,7 @@ impl LiveDelegationItem {
             r#type,
             target,
             response_id: None,
+            video_frame_count: None,
         }
     }
 }

@@ -33,15 +33,15 @@ pub struct BetaResponseWsError {
     #[serde(rename = "sequence_number", skip_serializing_if = "Option::is_none")]
     pub sequence_number: Option<i64>,
     #[serde(rename = "error")]
-    pub error: models::BetaErrorPayload,
-    /// The WebSocket lane that emitted this event. This field is present when the originating `response.create` event supplied a `stream_id`.
+    pub error: models::BetaResponseWsErrorError,
+    /// The WebSocket lane that emitted this event. This field is present when the originating client event supplied a `stream_id`.
     #[serde(rename = "stream_id", skip_serializing_if = "Option::is_none")]
     pub stream_id: Option<String>,
 }
 
 impl BetaResponseWsError {
     /// Emitted when an error occurs while processing a Responses WebSocket request.
-    pub fn new(r#type: Type, error: models::BetaErrorPayload) -> BetaResponseWsError {
+    pub fn new(r#type: Type, error: models::BetaResponseWsErrorError) -> BetaResponseWsError {
         BetaResponseWsError {
             agent: None,
             r#type,

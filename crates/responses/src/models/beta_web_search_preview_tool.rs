@@ -30,6 +30,7 @@ pub struct BetaWebSearchPreviewTool {
         skip_serializing_if = "Option::is_none"
     )]
     pub search_context_size: Option<models::BetaSearchContextSize>,
+    /// Response only. Omit this field when using `web_search_preview` or `web_search_preview_2025_03_11`. To choose which content types to search, use `web_search`.
     #[serde(
         rename = "search_content_types",
         skip_serializing_if = "Option::is_none"

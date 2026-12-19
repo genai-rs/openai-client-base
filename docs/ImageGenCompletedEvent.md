@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**model** | Option<**String**> | The model used to generate the image. The API may return a dated snapshot in place of the requested alias or the endpoint’s default model ID. | [optional]
 **safety_identifier** | Option<**String**> | The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty `safety_identifier` from the request, or the deprecated `user` value when `safety_identifier` is omitted, null, or empty. | [optional]
 **r#type** | **Type** | The type of the event. Always `image_generation.completed`.  (enum: image_generation.completed) | 
 **b64_json** | **String** | Base64-encoded image data, suitable for rendering as an image.  | 

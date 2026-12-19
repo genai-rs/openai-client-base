@@ -309,6 +309,20 @@ pub enum GetAgentAutomationInvocationError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`get_agent_session_outcome_evaluation`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum GetAgentSessionOutcomeEvaluationError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`list_agent_automation_invocations`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -422,6 +436,20 @@ pub enum ListAgentSessionItemsError {
     Status400(models::ErrorResponse2),
     Status401(models::ErrorResponse2),
     Status403(models::ErrorResponse2),
+    Status404(models::ErrorResponse2),
+    Status409(models::ErrorResponse2),
+    Status429(models::ErrorResponse2),
+    Status500(models::ErrorResponse2),
+    Status503(models::ErrorResponse2),
+    UnknownValue(serde_json::Value),
+}
+
+/// struct for typed errors of method [`list_agent_session_outcome_evaluations`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum ListAgentSessionOutcomeEvaluationsError {
+    Status400(models::ErrorResponse2),
+    Status401(models::ErrorResponse2),
     Status404(models::ErrorResponse2),
     Status409(models::ErrorResponse2),
     Status429(models::ErrorResponse2),
@@ -5367,6 +5395,239 @@ where
     }
 }
 
+/// Returns one evaluation and its latest status.
+#[bon::builder(state_mod = get_agent_session_outcome_evaluation_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_agent_session_outcome_evaluation(
+    configuration: &configuration::Configuration,
+    session_id: &str,
+    outcome_id: &str,
+    evaluation_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::OutcomeEvaluationResource, Error<GetAgentSessionOutcomeEvaluationError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_session_id = session_id;
+    let p_path_outcome_id = outcome_id;
+    let p_path_evaluation_id = evaluation_id;
+
+    let uri_str = format!(
+        "{}/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id}",
+        configuration.base_path,
+        session_id = crate::apis::urlencode(p_path_session_id),
+        outcome_id = crate::apis::urlencode(p_path_outcome_id),
+        evaluation_id = crate::apis::urlencode(p_path_evaluation_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OutcomeEvaluationResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OutcomeEvaluationResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetAgentSessionOutcomeEvaluationError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: get_agent_session_outcome_evaluation_builder::State>
+    GetAgentSessionOutcomeEvaluationBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: get_agent_session_outcome_evaluation_builder::IsSet,
+    S::SessionId: get_agent_session_outcome_evaluation_builder::IsSet,
+    S::OutcomeId: get_agent_session_outcome_evaluation_builder::IsSet,
+    S::EvaluationId: get_agent_session_outcome_evaluation_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::OutcomeEvaluationResource, Error<GetAgentSessionOutcomeEvaluationError>>
+    {
+        self.call_internal().await
+    }
+}
+
+/// Returns one evaluation and its latest status.
+///
+/// Sends the same request as [`get_agent_session_outcome_evaluation`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OutcomeEvaluationResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = get_agent_session_outcome_evaluation_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn get_agent_session_outcome_evaluation_response(
+    configuration: &configuration::Configuration,
+    session_id: &str,
+    outcome_id: &str,
+    evaluation_id: &str,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OutcomeEvaluationResource>,
+    Error<GetAgentSessionOutcomeEvaluationError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_session_id = session_id;
+    let p_path_outcome_id = outcome_id;
+    let p_path_evaluation_id = evaluation_id;
+
+    let uri_str = format!(
+        "{}/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id}",
+        configuration.base_path,
+        session_id = crate::apis::urlencode(p_path_session_id),
+        outcome_id = crate::apis::urlencode(p_path_outcome_id),
+        evaluation_id = crate::apis::urlencode(p_path_evaluation_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<GetAgentSessionOutcomeEvaluationError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(GetAgentSessionOutcomeEvaluationError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: get_agent_session_outcome_evaluation_response_builder::State>
+    GetAgentSessionOutcomeEvaluationResponseBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: get_agent_session_outcome_evaluation_response_builder::IsSet,
+    S::SessionId: get_agent_session_outcome_evaluation_response_builder::IsSet,
+    S::OutcomeId: get_agent_session_outcome_evaluation_response_builder::IsSet,
+    S::EvaluationId: get_agent_session_outcome_evaluation_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OutcomeEvaluationResource>,
+        Error<GetAgentSessionOutcomeEvaluationError>,
+    > {
+        self.call_internal().await
+    }
+}
+
 /// Lists delivery records for a project-owned automation.
 #[bon::builder(state_mod = list_agent_automation_invocations_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_agent_automation_invocations(
@@ -7250,6 +7511,261 @@ where
     ) -> Result<
         super::ApiResponse<models::SessionItemListResource>,
         Error<ListAgentSessionItemsError>,
+    > {
+        self.call_internal().await
+    }
+}
+
+/// Lists evaluations in turn order, including pending evaluations.
+#[bon::builder(state_mod = list_agent_session_outcome_evaluations_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_agent_session_outcome_evaluations(
+    configuration: &configuration::Configuration,
+    session_id: &str,
+    outcome_id: &str,
+    limit: Option<i64>,
+    order: Option<models::ListOrderParam>,
+    after: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<models::OutcomeEvaluationListResource, Error<ListAgentSessionOutcomeEvaluationsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_session_id = session_id;
+    let p_path_outcome_id = outcome_id;
+    let p_query_limit = limit;
+    let p_query_order = order;
+    let p_query_after = after;
+
+    let uri_str = format!(
+        "{}/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations",
+        configuration.base_path,
+        session_id = crate::apis::urlencode(p_path_session_id),
+        outcome_id = crate::apis::urlencode(p_path_outcome_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_order {
+        req_builder = req_builder.query(&[("order", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+    let content_type = resp
+        .headers()
+        .get("content-type")
+        .and_then(|v| v.to_str().ok())
+        .unwrap_or("application/octet-stream");
+    let content_type = super::ContentType::from(content_type);
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let content = resp.text().await?;
+        match content_type {
+            ContentType::Json => serde_json::from_str(&content).map_err(Error::from),
+            ContentType::Text => Err(Error::from(serde_json::Error::custom("Received `text/plain` content type response that cannot be converted to `models::OutcomeEvaluationListResource`"))),
+            ContentType::Unsupported(unknown_type) => Err(Error::from(serde_json::Error::custom(format!("Received `{unknown_type}` content type response that cannot be converted to `models::OutcomeEvaluationListResource`")))),
+        }
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListAgentSessionOutcomeEvaluationsError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_agent_session_outcome_evaluations_builder::State>
+    ListAgentSessionOutcomeEvaluationsBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: list_agent_session_outcome_evaluations_builder::IsSet,
+    S::SessionId: list_agent_session_outcome_evaluations_builder::IsSet,
+    S::OutcomeId: list_agent_session_outcome_evaluations_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<models::OutcomeEvaluationListResource, Error<ListAgentSessionOutcomeEvaluationsError>>
+    {
+        self.call_internal().await
+    }
+}
+
+/// Lists evaluations in turn order, including pending evaluations.
+///
+/// Sends the same request as [`list_agent_session_outcome_evaluations`] and fails the same way, error status included, but returns the
+/// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
+/// `models::OutcomeEvaluationListResource` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
+/// as text (`text()`).
+#[bon::builder(state_mod = list_agent_session_outcome_evaluations_response_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn list_agent_session_outcome_evaluations_response(
+    configuration: &configuration::Configuration,
+    session_id: &str,
+    outcome_id: &str,
+    limit: Option<i64>,
+    order: Option<models::ListOrderParam>,
+    after: Option<&str>,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<
+    super::ApiResponse<models::OutcomeEvaluationListResource>,
+    Error<ListAgentSessionOutcomeEvaluationsError>,
+> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_path_session_id = session_id;
+    let p_path_outcome_id = outcome_id;
+    let p_query_limit = limit;
+    let p_query_order = order;
+    let p_query_after = after;
+
+    let uri_str = format!(
+        "{}/agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations",
+        configuration.base_path,
+        session_id = crate::apis::urlencode(p_path_session_id),
+        outcome_id = crate::apis::urlencode(p_path_outcome_id)
+    );
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::GET, &uri_str);
+
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_order {
+        req_builder = req_builder.query(&[("order", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        Ok(super::ApiResponse::new(status, headers, content))
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<ListAgentSessionOutcomeEvaluationsError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status400),
+            401 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status401),
+            404 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status404),
+            409 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status409),
+            429 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status429),
+            500 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status500),
+            503 => serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::Status503),
+            _ => None,
+        }
+        .or_else(|| {
+            serde_json::from_str(&content)
+                .ok()
+                .map(ListAgentSessionOutcomeEvaluationsError::UnknownValue)
+        });
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: list_agent_session_outcome_evaluations_response_builder::State>
+    ListAgentSessionOutcomeEvaluationsResponseBuilder<'_, '_, '_, '_, '_, S>
+where
+    S::Configuration: list_agent_session_outcome_evaluations_response_builder::IsSet,
+    S::SessionId: list_agent_session_outcome_evaluations_response_builder::IsSet,
+    S::OutcomeId: list_agent_session_outcome_evaluations_response_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(
+        self,
+    ) -> Result<
+        super::ApiResponse<models::OutcomeEvaluationListResource>,
+        Error<ListAgentSessionOutcomeEvaluationsError>,
     > {
         self.call_internal().await
     }

@@ -35,7 +35,7 @@ Method | HTTP request | Description
 > models::RunObject cancel_run(thread_id, run_id, options)
 Cancel a run
 
-Cancels a run that is `in_progress`.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Cancels a run that is `in_progress`. 
 
 ### Parameters
 
@@ -70,7 +70,7 @@ cancel_run().configuration(&configuration).thread_id(..).run_id(..).options(&opt
 > models::AssistantObject create_assistant(create_assistant_request, options)
 Create assistant
 
-Create an assistant with a model and instructions.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create an assistant with a model and instructions. 
 
 ### Parameters
 
@@ -104,7 +104,7 @@ create_assistant().configuration(&configuration).create_assistant_request(..).op
 > models::MessageObject create_message(thread_id, create_message_request, options)
 Create message
 
-Create a message.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a message. 
 
 ### Parameters
 
@@ -139,7 +139,7 @@ create_message().configuration(&configuration).thread_id(..).create_message_requ
 > models::RunObject create_run(thread_id, create_run_request, include_left_square_bracket_right_square_bracket, options)
 Create run
 
-Create a run.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a run. 
 
 ### Parameters
 
@@ -175,7 +175,7 @@ create_run().configuration(&configuration).thread_id(..).create_run_request(..).
 > models::ThreadObject create_thread(create_thread_request, options)
 Create thread
 
-Create a thread.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a thread. 
 
 ### Parameters
 
@@ -209,7 +209,7 @@ create_thread().configuration(&configuration).options(&options).call().await
 > models::RunObject create_thread_and_run(create_thread_and_run_request, options)
 Create thread and run
 
-Create a thread and run it in one request.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a thread and run it in one request. 
 
 ### Parameters
 
@@ -243,7 +243,7 @@ create_thread_and_run().configuration(&configuration).create_thread_and_run_requ
 > models::DeleteAssistantResponse delete_assistant(assistant_id, options)
 Delete assistant
 
-Delete an assistant.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Delete an assistant. 
 
 ### Parameters
 
@@ -277,7 +277,7 @@ delete_assistant().configuration(&configuration).assistant_id(..).options(&optio
 > models::DeleteMessageResponse delete_message(thread_id, message_id, options)
 Delete message
 
-Deletes a message.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Deletes a message. 
 
 ### Parameters
 
@@ -312,7 +312,7 @@ delete_message().configuration(&configuration).thread_id(..).message_id(..).opti
 > models::DeleteThreadResponse delete_thread(thread_id, options)
 Delete thread
 
-Delete a thread.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Delete a thread. 
 
 ### Parameters
 
@@ -346,7 +346,7 @@ delete_thread().configuration(&configuration).thread_id(..).options(&options).ca
 > models::AssistantObject get_assistant(assistant_id, options)
 Retrieve assistant
 
-Retrieves an assistant.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves an assistant. 
 
 ### Parameters
 
@@ -380,7 +380,7 @@ get_assistant().configuration(&configuration).assistant_id(..).options(&options)
 > models::MessageObject get_message(thread_id, message_id, options)
 Retrieve message
 
-Retrieve a message.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieve a message. 
 
 ### Parameters
 
@@ -415,7 +415,7 @@ get_message().configuration(&configuration).thread_id(..).message_id(..).options
 > models::RunObject get_run(thread_id, run_id, options)
 Retrieve run
 
-Retrieves a run.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a run. 
 
 ### Parameters
 
@@ -450,7 +450,7 @@ get_run().configuration(&configuration).thread_id(..).run_id(..).options(&option
 > models::RunStepObject get_run_step(thread_id, run_id, step_id, include_left_square_bracket_right_square_bracket, options)
 Retrieve run step
 
-Retrieves a run step.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a run step. 
 
 ### Parameters
 
@@ -487,7 +487,7 @@ get_run_step().configuration(&configuration).thread_id(..).run_id(..).step_id(..
 > models::ThreadObject get_thread(thread_id, options)
 Retrieve thread
 
-Retrieves a thread.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a thread. 
 
 ### Parameters
 
@@ -521,7 +521,7 @@ get_thread().configuration(&configuration).thread_id(..).options(&options).call(
 > models::ListAssistantsResponse list_assistants(limit, order, after, before, options)
 List assistants
 
-Returns a list of assistants.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of assistants. 
 
 ### Parameters
 
@@ -558,7 +558,7 @@ list_assistants().configuration(&configuration).options(&options).call().await
 > models::ListMessagesResponse list_messages(thread_id, limit, order, after, before, run_id, options)
 List messages
 
-Returns a list of messages for a given thread.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of messages for a given thread. 
 
 ### Parameters
 
@@ -597,7 +597,7 @@ list_messages().configuration(&configuration).thread_id(..).options(&options).ca
 > models::ListRunStepsResponse list_run_steps(thread_id, run_id, limit, order, after, before, include_left_square_bracket_right_square_bracket, options)
 List run steps
 
-Returns a list of run steps belonging to a run.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of run steps belonging to a run. 
 
 ### Parameters
 
@@ -637,7 +637,7 @@ list_run_steps().configuration(&configuration).thread_id(..).run_id(..).options(
 > models::ListRunsResponse list_runs(thread_id, limit, order, after, before, options)
 List runs
 
-Returns a list of runs belonging to a thread.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of runs belonging to a thread. 
 
 ### Parameters
 
@@ -675,7 +675,7 @@ list_runs().configuration(&configuration).thread_id(..).options(&options).call()
 > models::AssistantObject modify_assistant(assistant_id, modify_assistant_request, options)
 Modify assistant
 
-Modifies an assistant.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies an assistant. 
 
 ### Parameters
 
@@ -710,7 +710,7 @@ modify_assistant().configuration(&configuration).assistant_id(..).modify_assista
 > models::MessageObject modify_message(thread_id, message_id, modify_message_request, options)
 Modify message
 
-Modifies a message.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a message. 
 
 ### Parameters
 
@@ -746,7 +746,7 @@ modify_message().configuration(&configuration).thread_id(..).message_id(..).modi
 > models::RunObject modify_run(thread_id, run_id, modify_run_request, options)
 Modify run
 
-Modifies a run.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a run. 
 
 ### Parameters
 
@@ -782,7 +782,7 @@ modify_run().configuration(&configuration).thread_id(..).run_id(..).modify_run_r
 > models::ThreadObject modify_thread(thread_id, modify_thread_request, options)
 Modify thread
 
-Modifies a thread.
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a thread. 
 
 ### Parameters
 
@@ -817,7 +817,7 @@ modify_thread().configuration(&configuration).thread_id(..).modify_thread_reques
 > models::RunObject submit_tool_ouputs_to_run(thread_id, run_id, submit_tool_outputs_run_request, options)
 Submit tool outputs to run
 
-When a run has the `status: \"requires_action\"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request. 
+The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — When a run has the `status: \"requires_action\"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request. 
 
 ### Parameters
 

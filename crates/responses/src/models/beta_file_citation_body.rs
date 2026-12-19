@@ -11,6 +11,7 @@
 use serde::{Deserialize, Serialize};
 
 /// BetaFileCitationBody : A citation to a file.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_file_citation_body_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaFileCitationBody {

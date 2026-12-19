@@ -10,7 +10,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// AuditLogProjectUpdatedChangesRequested : The payload used to update the project.
+/// AuditLogProjectUpdatedChangesRequested : The payload used to update the project. For Daybreak access changes made in the dashboard, `daybreak_blue_enabled` and `daybreak_red_enabled` are the new boolean settings. Enabling Daybreak Red also enables Daybreak Blue. Compare each value with the same field in the event's `previous` object to see what changed.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = audit_log_project_updated_changes_requested_builder, finish_fn(vis = "", name = build_internal))]
 pub struct AuditLogProjectUpdatedChangesRequested {
@@ -20,7 +20,7 @@ pub struct AuditLogProjectUpdatedChangesRequested {
 }
 
 impl AuditLogProjectUpdatedChangesRequested {
-    /// The payload used to update the project.
+    /// The payload used to update the project. For Daybreak access changes made in the dashboard, `daybreak_blue_enabled` and `daybreak_red_enabled` are the new boolean settings. Enabling Daybreak Red also enables Daybreak Blue. Compare each value with the same field in the event's `previous` object to see what changed.
     pub fn new() -> AuditLogProjectUpdatedChangesRequested {
         AuditLogProjectUpdatedChangesRequested { title: None }
     }

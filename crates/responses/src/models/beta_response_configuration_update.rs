@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BetaResponseConfigurationUpdate : A configuration update for subsequent responses. Each setting stays in effect until a later update replaces that setting.
+/// BetaResponseConfigurationUpdate : A configuration update for subsequent responses. Each setting stays in effect until a later update changes it.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_response_configuration_update_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaResponseConfigurationUpdate {
@@ -27,10 +27,12 @@ pub struct BetaResponseConfigurationUpdate {
     pub reasoning: Option<models::BetaResponseConfigurationUpdateReasoning>,
     #[serde(rename = "text", skip_serializing_if = "Option::is_none")]
     pub text: Option<models::BetaResponseConfigurationUpdateText>,
+    #[serde(rename = "tools", skip_serializing_if = "Option::is_none")]
+    pub tools: Option<models::BetaConfigurationToolUpdate>,
 }
 
 impl BetaResponseConfigurationUpdate {
-    /// A configuration update for subsequent responses. Each setting stays in effect until a later update replaces that setting.
+    /// A configuration update for subsequent responses. Each setting stays in effect until a later update changes it.
     pub fn new(id: String, r#type: Type) -> BetaResponseConfigurationUpdate {
         BetaResponseConfigurationUpdate {
             agent: None,
@@ -38,6 +40,7 @@ impl BetaResponseConfigurationUpdate {
             r#type,
             reasoning: None,
             text: None,
+            tools: None,
         }
     }
 }
@@ -57,9 +60,14 @@ where
 impl crate::models::validation::Validate for BetaResponseConfigurationUpdate {
     fn validate_into(
         &self,
-        _path: &crate::models::validation::Path<'_>,
-        _errors: &mut Vec<crate::models::validation::ValidationError>,
+        path: &crate::models::validation::Path<'_>,
+        errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
+        crate::models::validation::Validate::validate_into(
+            &self.tools,
+            &path.field("tools"),
+            errors,
+        );
     }
 }
 

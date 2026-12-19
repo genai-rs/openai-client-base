@@ -28,7 +28,7 @@ pub struct RealtimeResponseCreateParams {
     pub tools: Option<Vec<models::RealtimeResponseCreateParamsToolsInner>>,
     #[serde(rename = "tool_choice", skip_serializing_if = "Option::is_none")]
     pub tool_choice: Option<models::RealtimeResponseCreateParamsToolChoice>,
-    /// Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as `gpt-realtime-2`.
+    /// Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as `gpt-realtime-2.1`.
     #[serde(
         rename = "parallel_tool_calls",
         skip_serializing_if = "Option::is_none"

@@ -12,6 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// MessageDeltaContentImageFileObject : References an image [File](https://developers.openai.com/api/reference/resources/files) in the content of a message.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = message_delta_content_image_file_object_builder, finish_fn(vis = "", name = build_internal))]
 pub struct MessageDeltaContentImageFileObject {

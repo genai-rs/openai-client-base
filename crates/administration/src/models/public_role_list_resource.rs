@@ -12,6 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// PublicRoleListResource : Paginated list of roles available on an organization or project.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = public_role_list_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct PublicRoleListResource {

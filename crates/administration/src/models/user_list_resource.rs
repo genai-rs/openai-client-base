@@ -12,6 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// UserListResource : Paginated list of user objects returned when inspecting group membership.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = user_list_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UserListResource {

@@ -405,7 +405,7 @@ where
     }
 }
 
-/// Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
+/// Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
 #[bon::builder(state_mod = create_transcription_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_transcription(
     configuration: &configuration::Configuration,
@@ -624,7 +624,7 @@ where
     }
 }
 
-/// Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
+/// Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
 ///
 /// Sends the same request as [`create_transcription`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -846,7 +846,7 @@ where
     }
 }
 
-/// Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
+/// Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
 ///
 /// Streams the `text/event-stream` response: the `data:` payload of every event decodes to `models::CreateTranscriptionResponseStreamEvent`, whatever the event's SSE `event:` name, and `data: [DONE]` or the end of the body ends the stream. The request has to ask for a stream.
 #[bon::builder(state_mod = create_transcription_stream_builder, finish_fn(vis = "", name = call_internal))]
@@ -1076,7 +1076,7 @@ where
     }
 }
 
-/// Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
+/// Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
 ///
 /// Decodes the `text/plain` form of the response; `create_transcription` decodes `application/json`.
 #[bon::builder(state_mod = create_transcription_text_builder, finish_fn(vis = "", name = call_internal))]
@@ -1296,7 +1296,7 @@ where
     }
 }
 
-/// Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
+/// Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model.
 ///
 /// Decodes the `text/plain` form of the response; `create_transcription` decodes `application/json`.
 ///
@@ -1512,7 +1512,7 @@ where
     }
 }
 
-/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations`, which requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
+/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
 #[deprecated]
 #[bon::builder(state_mod = create_translation_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_translation(
@@ -1640,7 +1640,7 @@ where
     }
 }
 
-/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations`, which requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
+/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
 ///
 /// Sends the same request as [`create_translation`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1769,7 +1769,7 @@ where
     }
 }
 
-/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations`, which requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
+/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
 ///
 /// Decodes the `text/plain` form of the response; `create_translation` decodes `application/json`.
 #[deprecated]
@@ -1897,7 +1897,7 @@ where
     }
 }
 
-/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations`, which requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
+/// Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details.
 ///
 /// Decodes the `text/plain` form of the response; `create_translation` decodes `application/json`.
 ///

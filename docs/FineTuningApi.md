@@ -25,7 +25,7 @@ Method | HTTP request | Description
 > models::FineTuningJob cancel_fine_tuning_job(fine_tuning_job_id, options)
 Cancel fine-tuning
 
-Immediately cancel a fine-tune job. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Immediately cancel a fine-tune job. 
 
 ### Parameters
 
@@ -59,7 +59,7 @@ cancel_fine_tuning_job().configuration(&configuration).fine_tuning_job_id(..).op
 > models::ListFineTuningCheckpointPermissionResponse create_fine_tuning_checkpoint_permission(fine_tuned_model_checkpoint, create_fine_tuning_checkpoint_permission_request, options)
 Create checkpoint permissions
 
-**NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  This enables organization owners to share fine-tuned models with other projects in their organization. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  This enables organization owners to share fine-tuned models with other projects in their organization. 
 
 ### Parameters
 
@@ -94,7 +94,7 @@ create_fine_tuning_checkpoint_permission().configuration(&configuration).fine_tu
 > models::FineTuningJob create_fine_tuning_job(create_fine_tuning_job_request, options)
 Create fine-tuning job
 
-Creates a fine-tuning job which begins the process of creating a new model from a given dataset.  Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization) 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Creates a fine-tuning job which begins the process of creating a new model from a given dataset.  Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization) 
 
 ### Parameters
 
@@ -128,7 +128,7 @@ create_fine_tuning_job().configuration(&configuration).create_fine_tuning_job_re
 > models::DeleteFineTuningCheckpointPermissionResponse delete_fine_tuning_checkpoint_permission(fine_tuned_model_checkpoint, permission_id, options)
 Delete checkpoint permission
 
-**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint. 
 
 ### Parameters
 
@@ -163,7 +163,7 @@ delete_fine_tuning_checkpoint_permission().configuration(&configuration).fine_tu
 > models::ListFineTuningCheckpointPermissionResponse list_fine_tuning_checkpoint_permissions(fine_tuned_model_checkpoint, project_id, after, limit, order, options)
 List checkpoint permissions
 
-**NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint. 
 
 ### Parameters
 
@@ -201,7 +201,7 @@ list_fine_tuning_checkpoint_permissions().configuration(&configuration).fine_tun
 > models::ListFineTuningJobEventsResponse list_fine_tuning_events(fine_tuning_job_id, after, limit, options)
 List fine-tuning events
 
-Get status updates for a fine-tuning job. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Get status updates for a fine-tuning job. 
 
 ### Parameters
 
@@ -237,7 +237,7 @@ list_fine_tuning_events().configuration(&configuration).fine_tuning_job_id(..).o
 > models::ListFineTuningJobCheckpointsResponse list_fine_tuning_job_checkpoints(fine_tuning_job_id, after, limit, options)
 List fine-tuning checkpoints
 
-List checkpoints for a fine-tuning job. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  List checkpoints for a fine-tuning job. 
 
 ### Parameters
 
@@ -273,7 +273,7 @@ list_fine_tuning_job_checkpoints().configuration(&configuration).fine_tuning_job
 > models::ListPaginatedFineTuningJobsResponse list_paginated_fine_tuning_jobs(after, limit, metadata, options)
 List fine-tuning jobs
 
-List your organization's fine-tuning jobs 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  List your organization's fine-tuning jobs 
 
 ### Parameters
 
@@ -309,7 +309,7 @@ list_paginated_fine_tuning_jobs().configuration(&configuration).options(&options
 > models::FineTuningJob pause_fine_tuning_job(fine_tuning_job_id, options)
 Pause fine-tuning
 
-Pause a fine-tune job. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Pause a fine-tune job. 
 
 ### Parameters
 
@@ -343,7 +343,7 @@ pause_fine_tuning_job().configuration(&configuration).fine_tuning_job_id(..).opt
 > models::FineTuningJob resume_fine_tuning_job(fine_tuning_job_id, options)
 Resume fine-tuning
 
-Resume a fine-tune job. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Resume a fine-tune job. 
 
 ### Parameters
 
@@ -377,7 +377,7 @@ resume_fine_tuning_job().configuration(&configuration).fine_tuning_job_id(..).op
 > models::FineTuningJob retrieve_fine_tuning_job(fine_tuning_job_id, options)
 Retrieve fine-tuning job
 
-Get info about a fine-tuning job.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization) 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Get info about a fine-tuning job.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization) 
 
 ### Parameters
 
@@ -411,7 +411,7 @@ retrieve_fine_tuning_job().configuration(&configuration).fine_tuning_job_id(..).
 > models::RunGraderResponse run_grader(run_grader_request, options)
 Run grader
 
-Run a grader. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Run a grader. 
 
 ### Parameters
 
@@ -445,7 +445,7 @@ run_grader().configuration(&configuration).run_grader_request(..).options(&optio
 > models::ValidateGraderResponse validate_grader(validate_grader_request, options)
 Validate grader
 
-Validate a grader. 
+This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Validate a grader. 
 
 ### Parameters
 

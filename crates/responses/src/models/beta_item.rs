@@ -32,11 +32,13 @@ pub enum BetaItem {
     BetaAdditionalToolsItemParam(models::BetaAdditionalToolsItemParam),
     BetaResponseConfigurationUpdateItemParam(models::BetaResponseConfigurationUpdateItemParam),
     BetaReasoningItem(models::BetaReasoningItem),
+    BetaReasoningDeadlineItemParam(models::BetaReasoningDeadlineItemParam),
+    BetaCurrentTimeReminderItemParam(models::BetaCurrentTimeReminderItemParam),
+    BetaClockCallItemParam(models::BetaClockCallItemParam),
+    BetaClockCallOutputItemParam(models::BetaClockCallOutputItemParam),
     BetaCompactionSummaryItemParam(models::BetaCompactionSummaryItemParam),
     BetaImageGenToolCall(models::BetaImageGenToolCall),
     BetaCodeInterpreterToolCall(models::BetaCodeInterpreterToolCall),
-    BetaLocalShellToolCall(models::BetaLocalShellToolCall),
-    BetaLocalShellToolCallOutput(models::BetaLocalShellToolCallOutput),
     BetaFunctionShellCallItemParam(models::BetaFunctionShellCallItemParam),
     BetaFunctionShellCallOutputItemParam(models::BetaFunctionShellCallOutputItemParam),
     BetaApplyPatchToolCallItemParam(models::BetaApplyPatchToolCallItemParam),
@@ -45,7 +47,7 @@ pub enum BetaItem {
     BetaMcpApprovalRequest(models::BetaMcpApprovalRequest),
     BetaMcpApprovalResponse(models::BetaMcpApprovalResponse),
     BetaMcpToolCall(models::BetaMcpToolCall),
-    BetaCustomToolCallOutput(models::BetaCustomToolCallOutput),
+    Value(models::BetaCustomToolCallOutput),
     BetaCustomToolCall(models::BetaCustomToolCall),
 }
 
@@ -131,6 +133,20 @@ impl BetaItem {
             Tag::Value("reasoning") => {
                 dispatch::decode(value, UNION, "BetaReasoningItem").map(Self::BetaReasoningItem)
             }
+            Tag::Value("reasoning_deadline") => {
+                dispatch::decode(value, UNION, "BetaReasoningDeadlineItemParam")
+                    .map(Self::BetaReasoningDeadlineItemParam)
+            }
+            Tag::Value("current_time_reminder") => {
+                dispatch::decode(value, UNION, "BetaCurrentTimeReminderItemParam")
+                    .map(Self::BetaCurrentTimeReminderItemParam)
+            }
+            Tag::Value("clock_call") => dispatch::decode(value, UNION, "BetaClockCallItemParam")
+                .map(Self::BetaClockCallItemParam),
+            Tag::Value("clock_call_output") => {
+                dispatch::decode(value, UNION, "BetaClockCallOutputItemParam")
+                    .map(Self::BetaClockCallOutputItemParam)
+            }
             Tag::Value("compaction") => {
                 dispatch::decode(value, UNION, "BetaCompactionSummaryItemParam")
                     .map(Self::BetaCompactionSummaryItemParam)
@@ -142,14 +158,6 @@ impl BetaItem {
             Tag::Value("code_interpreter_call") => {
                 dispatch::decode(value, UNION, "BetaCodeInterpreterToolCall")
                     .map(Self::BetaCodeInterpreterToolCall)
-            }
-            Tag::Value("local_shell_call") => {
-                dispatch::decode(value, UNION, "BetaLocalShellToolCall")
-                    .map(Self::BetaLocalShellToolCall)
-            }
-            Tag::Value("local_shell_call_output") => {
-                dispatch::decode(value, UNION, "BetaLocalShellToolCallOutput")
-                    .map(Self::BetaLocalShellToolCallOutput)
             }
             Tag::Value("shell_call") => {
                 dispatch::decode(value, UNION, "BetaFunctionShellCallItemParam")
@@ -182,8 +190,7 @@ impl BetaItem {
                 dispatch::decode(value, UNION, "BetaMcpToolCall").map(Self::BetaMcpToolCall)
             }
             Tag::Value("custom_tool_call_output") => {
-                dispatch::decode(value, UNION, "BetaCustomToolCallOutput")
-                    .map(Self::BetaCustomToolCallOutput)
+                dispatch::decode(value, UNION, "Value").map(Self::Value)
             }
             Tag::Value("custom_tool_call") => {
                 dispatch::decode(value, UNION, "BetaCustomToolCall").map(Self::BetaCustomToolCall)
@@ -266,6 +273,22 @@ impl std::fmt::Display for BetaItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::BetaReasoningDeadlineItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaCurrentTimeReminderItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaClockCallItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::BetaClockCallOutputItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::BetaCompactionSummaryItemParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -275,14 +298,6 @@ impl std::fmt::Display for BetaItem {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::BetaCodeInterpreterToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::BetaLocalShellToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::BetaLocalShellToolCallOutput(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -321,7 +336,7 @@ impl std::fmt::Display for BetaItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::BetaCustomToolCallOutput(value) => match serde_json::to_string(value) {
+            Self::Value(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -367,6 +382,18 @@ impl crate::models::validation::Validate for BetaItem {
             Self::BetaAdditionalToolsItemParam(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
+            Self::BetaResponseConfigurationUpdateItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaReasoningDeadlineItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaCurrentTimeReminderItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaClockCallOutputItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::BetaCompactionSummaryItemParam(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
@@ -382,7 +409,7 @@ impl crate::models::validation::Validate for BetaItem {
             Self::BetaApplyPatchToolCallOutputItemParam(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
-            Self::BetaCustomToolCallOutput(value) => {
+            Self::Value(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

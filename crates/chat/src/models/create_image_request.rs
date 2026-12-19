@@ -63,7 +63,7 @@ pub struct CreateImageRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub n: Option<Option<i64>>,
-    /// The quality of the image that will be generated.  - `auto` (default value) will automatically select the best quality for the given   model. - `high`, `medium` and `low` are supported for the GPT image models. - `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08`   snapshots, also support `xhigh` and `max`.  Defaults to `\"auto\"`.
+    /// Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.  Defaults to `\"auto\"`.
     #[serde(
         rename = "quality",
         default,
@@ -128,7 +128,7 @@ pub struct CreateImageRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub moderation: Option<Option<Moderation>>,
-    /// Set the background of the generated image(s). This parameter is only supported for the GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default value). When `auto` is used, the model will automatically determine the best background for the image.  `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\"auto\"`.
+    /// Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.  Defaults to `\"auto\"`.
     #[serde(
         rename = "background",
         default,
@@ -236,7 +236,7 @@ impl crate::models::validation::Validate for CreateImageRequest {
     }
 }
 
-/// The quality of the image that will be generated.  - `auto` (default value) will automatically select the best quality for the given   model. - `high`, `medium` and `low` are supported for the GPT image models. - `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08`   snapshots, also support `xhigh` and `max`.  Defaults to `\"auto\"`.
+/// Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.  Defaults to `\"auto\"`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Quality {
     #[serde(rename = "low")]
@@ -275,7 +275,7 @@ pub enum Moderation {
     Auto,
 }
 
-/// Set the background of the generated image(s). This parameter is only supported for the GPT image models. Must be one of `transparent`, `opaque`, or `auto` (default value). When `auto` is used, the model will automatically determine the best background for the image.  `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\"auto\"`.
+/// Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.  Defaults to `\"auto\"`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Background {
     #[serde(rename = "transparent")]

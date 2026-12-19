@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**expires_after** | Option<[**models::SessionExpirationParam**](SessionExpirationParam.md)> | Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected. | [optional]
 **access_programs** | Option<[**models::AccessProgramsUpdateParam**](AccessProgramsUpdateParam.md)> | Cyber program for subsequent turns. Send null to restore the model default. | [optional]
 **prompt_cache_options** | Option<[**models::PromptCacheOptionsParam2**](PromptCacheOptionsParam2.md)> | Default prompt cache lifetime for future turns. Send null to clear the session default. | [optional]
 **vault_ids** | Option<**Vec<String>**> | Replaces the session's referenced vaults. Omit to retain them; null or [] clears them. | [optional]

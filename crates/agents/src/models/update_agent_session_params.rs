@@ -15,6 +15,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = update_agent_session_params_builder, finish_fn(vis = "", name = build_internal))]
 pub struct UpdateAgentSessionParams {
+    /// Inactivity timeout. Send null to disable expiration. If session expiration is unavailable, omit this field. Even null is rejected.
+    #[serde(
+        rename = "expires_after",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub expires_after: Option<Option<models::SessionExpirationParam>>,
     /// Cyber program for subsequent turns. Send null to restore the model default.
     #[serde(
         rename = "access_programs",
@@ -69,6 +77,7 @@ impl UpdateAgentSessionParams {
     /// Fields to update on an existing session.
     pub fn new() -> UpdateAgentSessionParams {
         UpdateAgentSessionParams {
+            expires_after: None,
             access_programs: None,
             prompt_cache_options: None,
             vault_ids: None,
@@ -94,6 +103,11 @@ impl crate::models::validation::Validate for UpdateAgentSessionParams {
         path: &crate::models::validation::Path<'_>,
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
+        crate::models::validation::Validate::validate_into(
+            &self.expires_after,
+            &path.field("expires_after"),
+            errors,
+        );
         if let Some(Some(value0)) = &self.vault_ids {
             crate::models::validation::items(
                 value0.len(),

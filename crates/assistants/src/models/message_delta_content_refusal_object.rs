@@ -11,6 +11,7 @@
 use serde::{Deserialize, Serialize};
 
 /// MessageDeltaContentRefusalObject : The refusal content that is part of a message.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = message_delta_content_refusal_object_builder, finish_fn(vis = "", name = build_internal))]
 pub struct MessageDeltaContentRefusalObject {

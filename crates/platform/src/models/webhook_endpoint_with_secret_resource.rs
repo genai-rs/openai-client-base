@@ -22,14 +22,6 @@ pub struct WebhookEndpointWithSecretResource {
     /// The Unix timestamp when the endpoint was created.
     #[serde(rename = "created_at", with = "super::unix_time")]
     pub created_at: jiff::Timestamp,
-    /// The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and unchanged updates do not advance it.
-    #[serde(
-        rename = "updated_at",
-        default,
-        skip_serializing_if = "Option::is_none",
-        with = "super::unix_time::option"
-    )]
-    pub updated_at: Option<jiff::Timestamp>,
     /// The human-readable name of the endpoint.
     #[serde(rename = "name")]
     pub name: String,
@@ -42,6 +34,14 @@ pub struct WebhookEndpointWithSecretResource {
     /// A masked hint for the endpoint's signing secret.
     #[serde(rename = "signing_secret_hint", default)]
     pub signing_secret_hint: Option<String>,
+    /// The Unix timestamp of the last endpoint configuration or signing-secret change. Initialized at creation; tests and unchanged updates do not advance it.
+    #[serde(
+        rename = "updated_at",
+        default,
+        skip_serializing_if = "Option::is_none",
+        with = "super::unix_time::option"
+    )]
+    pub updated_at: Option<jiff::Timestamp>,
     /// The endpoint's signing secret. This is returned only when the endpoint is created or the secret is rotated.
     #[serde(rename = "signing_secret")]
     pub signing_secret: String,
@@ -62,11 +62,11 @@ impl WebhookEndpointWithSecretResource {
             id,
             object,
             created_at,
-            updated_at: None,
             name,
             url,
             event_types,
             signing_secret_hint,
+            updated_at: None,
             signing_secret,
         }
     }

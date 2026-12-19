@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
 pub enum BetaContent {
-    BetaInputContent(models::BetaInputContent),
+    BetaReturnedInputContent(models::BetaReturnedInputContent),
     BetaOutputContent(models::BetaOutputContent),
 }
 
@@ -38,9 +38,14 @@ impl BetaContent {
         const UNION: &str = "BetaContent";
         const TAG: &str = "type";
         match dispatch::tag(&value, UNION, TAG)? {
-            Tag::Value("input_text" | "input_image" | "input_file") => {
-                dispatch::decode(value, UNION, "BetaInputContent").map(Self::BetaInputContent)
-            }
+            Tag::Value(
+                "input_text"
+                | "input_image"
+                | "input_file"
+                | "input_audio"
+                | "input_video_reference",
+            ) => dispatch::decode(value, UNION, "BetaReturnedInputContent")
+                .map(Self::BetaReturnedInputContent),
             Tag::Value("output_text" | "refusal" | "reasoning_text") => {
                 dispatch::decode(value, UNION, "BetaOutputContent").map(Self::BetaOutputContent)
             }
@@ -54,7 +59,7 @@ impl BetaContent {
 impl std::fmt::Display for BetaContent {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::BetaInputContent(value) => write!(f, "{}", value),
+            Self::BetaReturnedInputContent(value) => write!(f, "{}", value),
             Self::BetaOutputContent(value) => write!(f, "{}", value),
         }
     }

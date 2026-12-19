@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **tools** | Option<[**Vec<models::LiveResponsesDelegationSettingsInputParamToolsInner>**](LiveResponsesDelegationSettingsInputParamToolsInner.md)> | Tools available to the Responses backend while it handles tasks delegated by the Live model. | [optional]
 **tool_choice** | Option<[**models::LiveResponsesDelegationSettingsInputParamToolChoice**](LiveResponsesDelegationSettingsInputParamToolChoice.md)> |  | [optional]
 **parallel_tool_calls** | Option<**bool**> | Whether the delegated Responses model may request multiple tool calls in a single response. | [optional]
+**include_input_audio** | Option<**bool**> | Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false. | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

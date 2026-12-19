@@ -11,6 +11,8 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// BetaResponseSteerInputItem : `response.steer` currently accepts only user messages. The function output variant is reserved for future use. Send tool results, including audio, with `response.create`.
+
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
 pub enum BetaResponseSteerInputItem {

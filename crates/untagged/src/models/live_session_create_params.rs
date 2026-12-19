@@ -35,6 +35,8 @@ pub struct LiveSessionCreateParams {
         skip_serializing_if = "Option::is_none"
     )]
     pub instructions: Option<Option<String>>,
+    #[serde(rename = "speech_eagerness", skip_serializing_if = "Option::is_none")]
+    pub speech_eagerness: Option<models::LiveSpeechEagerness>,
     /// Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
     ///
     /// Validation: `maxItems: 128`.
@@ -68,6 +70,7 @@ impl LiveSessionCreateParams {
             model,
             safety_identifier: None,
             instructions: None,
+            speech_eagerness: None,
             input: None,
             audio: None,
             delegation: None,

@@ -25,6 +25,7 @@ Method | HTTP request | Description
 [**delete_memory_note**](AgentsApi.md#delete_memory_note) | **DELETE** /agents/memory_stores/{store_id}/notes/{note_id} | Delete a memory note
 [**get_agent_automation**](AgentsApi.md#get_agent_automation) | **GET** /agents/automations/{automation_id} | Get an automation
 [**get_agent_automation_invocation**](AgentsApi.md#get_agent_automation_invocation) | **GET** /agents/automations/{automation_id}/invocations/{invocation_id} | Get an automation invocation
+[**get_agent_session_outcome_evaluation**](AgentsApi.md#get_agent_session_outcome_evaluation) | **GET** /agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations/{evaluation_id} | Get an evaluation
 [**list_agent_automation_invocations**](AgentsApi.md#list_agent_automation_invocations) | **GET** /agents/automations/{automation_id}/invocations | List automation invocations
 [**list_agent_automations**](AgentsApi.md#list_agent_automations) | **GET** /agents/automations | List automations
 [**list_agent_environment_files**](AgentsApi.md#list_agent_environment_files) | **GET** /agents/environments/{environment_id}/files | List agent environment files
@@ -33,6 +34,7 @@ Method | HTTP request | Description
 [**list_agent_session_artifacts**](AgentsApi.md#list_agent_session_artifacts) | **GET** /agents/sessions/{session_id}/artifacts | List agent session artifacts
 [**list_agent_session_events**](AgentsApi.md#list_agent_session_events) | **GET** /agents/sessions/{session_id}/events | Stream agent session events
 [**list_agent_session_items**](AgentsApi.md#list_agent_session_items) | **GET** /agents/sessions/{session_id}/items | List agent session items
+[**list_agent_session_outcome_evaluations**](AgentsApi.md#list_agent_session_outcome_evaluations) | **GET** /agents/sessions/{session_id}/outcomes/{outcome_id}/evaluations | List evaluations
 [**list_agent_session_subagent_items**](AgentsApi.md#list_agent_session_subagent_items) | **GET** /agents/sessions/{session_id}/subagents/{subagent_id}/items | List subagent items
 [**list_agent_session_subagent_turn_items**](AgentsApi.md#list_agent_session_subagent_turn_items) | **GET** /agents/sessions/{session_id}/subagents/{subagent_id}/turns/{turn_id}/items | List subagent turn items
 [**list_agent_session_subagent_turns**](AgentsApi.md#list_agent_session_subagent_turns) | **GET** /agents/sessions/{session_id}/subagents/{subagent_id}/turns | List subagent turns
@@ -793,6 +795,42 @@ get_agent_automation_invocation().configuration(&configuration).automation_id(..
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
 
+## get_agent_session_outcome_evaluation
+
+> models::OutcomeEvaluationResource get_agent_session_outcome_evaluation(session_id, outcome_id, evaluation_id, options)
+Get an evaluation
+
+Returns one evaluation and its latest status.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**session_id** | **String** |  | [required] |
+**outcome_id** | **String** |  | [required] |
+**evaluation_id** | **String** |  | [required] |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+get_agent_session_outcome_evaluation().configuration(&configuration).session_id(..).outcome_id(..).evaluation_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OutcomeEvaluationResource**](OutcomeEvaluationResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
 ## list_agent_automation_invocations
 
 > models::ListAgentAutomationInvocations200Response list_agent_automation_invocations(automation_id, limit, order, after, options)
@@ -1075,6 +1113,44 @@ list_agent_session_items().configuration(&configuration).session_id(..).options(
 ### Return type
 
 [**models::SessionItemListResource**](SessionItemListResource.md)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: Not defined
+- **Accept**: application/json
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## list_agent_session_outcome_evaluations
+
+> models::OutcomeEvaluationListResource list_agent_session_outcome_evaluations(session_id, outcome_id, limit, order, after, options)
+List evaluations
+
+Lists evaluations in turn order, including pending evaluations.
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**session_id** | **String** |  | [required] |
+**outcome_id** | **String** |  | [required] |
+**limit** | Option<**i64**> | The maximum number of resources to return, between 1 and 100. Defaults to 20.  Defaults to `20`. |  |[default to 20]
+**order** | Option<[**ListOrderParam**](ListOrderParam.md)> | The order in which resources are returned. Defaults to `desc`.  Defaults to `\"desc\"`. |  |
+**after** | Option<**String**> | Return resources after this resource ID in the selected order. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+list_agent_session_outcome_evaluations().configuration(&configuration).session_id(..).outcome_id(..).options(&options).call().await
+```
+
+### Return type
+
+[**models::OutcomeEvaluationListResource**](OutcomeEvaluationListResource.md)
 
 ### Authorization
 

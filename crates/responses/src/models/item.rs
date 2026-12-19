@@ -29,11 +29,13 @@ pub enum Item {
     AdditionalToolsItemParam(models::AdditionalToolsItemParam),
     ResponseConfigurationUpdateItemParam(models::ResponseConfigurationUpdateItemParam),
     ReasoningItem(models::ReasoningItem),
+    ReasoningDeadlineItemParam(models::ReasoningDeadlineItemParam),
+    CurrentTimeReminderItemParam(models::CurrentTimeReminderItemParam),
+    ClockCallItemParam(models::ClockCallItemParam),
+    ClockCallOutputItemParam(models::ClockCallOutputItemParam),
     CompactionSummaryItemParam(models::CompactionSummaryItemParam),
     ImageGenToolCall(models::ImageGenToolCall),
     CodeInterpreterToolCall(models::CodeInterpreterToolCall),
-    LocalShellToolCall(models::LocalShellToolCall),
-    LocalShellToolCallOutput(models::LocalShellToolCallOutput),
     FunctionShellCallItemParam(models::FunctionShellCallItemParam),
     FunctionShellCallOutputItemParam(models::FunctionShellCallOutputItemParam),
     ApplyPatchToolCallItemParam(models::ApplyPatchToolCallItemParam),
@@ -42,7 +44,7 @@ pub enum Item {
     McpApprovalRequest(models::McpApprovalRequest),
     McpApprovalResponse(models::McpApprovalResponse),
     McpToolCall(models::McpToolCall),
-    CustomToolCallOutput(models::CustomToolCallOutput),
+    Value(models::CustomToolCallOutput),
     CustomToolCall(models::CustomToolCall),
 }
 
@@ -116,6 +118,21 @@ impl Item {
             Tag::Value("reasoning") => {
                 dispatch::decode(value, UNION, "ReasoningItem").map(Self::ReasoningItem)
             }
+            Tag::Value("reasoning_deadline") => {
+                dispatch::decode(value, UNION, "ReasoningDeadlineItemParam")
+                    .map(Self::ReasoningDeadlineItemParam)
+            }
+            Tag::Value("current_time_reminder") => {
+                dispatch::decode(value, UNION, "CurrentTimeReminderItemParam")
+                    .map(Self::CurrentTimeReminderItemParam)
+            }
+            Tag::Value("clock_call") => {
+                dispatch::decode(value, UNION, "ClockCallItemParam").map(Self::ClockCallItemParam)
+            }
+            Tag::Value("clock_call_output") => {
+                dispatch::decode(value, UNION, "ClockCallOutputItemParam")
+                    .map(Self::ClockCallOutputItemParam)
+            }
             Tag::Value("compaction") => {
                 dispatch::decode(value, UNION, "CompactionSummaryItemParam")
                     .map(Self::CompactionSummaryItemParam)
@@ -126,13 +143,6 @@ impl Item {
             Tag::Value("code_interpreter_call") => {
                 dispatch::decode(value, UNION, "CodeInterpreterToolCall")
                     .map(Self::CodeInterpreterToolCall)
-            }
-            Tag::Value("local_shell_call") => {
-                dispatch::decode(value, UNION, "LocalShellToolCall").map(Self::LocalShellToolCall)
-            }
-            Tag::Value("local_shell_call_output") => {
-                dispatch::decode(value, UNION, "LocalShellToolCallOutput")
-                    .map(Self::LocalShellToolCallOutput)
             }
             Tag::Value("shell_call") => {
                 dispatch::decode(value, UNION, "FunctionShellCallItemParam")
@@ -163,8 +173,7 @@ impl Item {
                 dispatch::decode(value, UNION, "McpToolCall").map(Self::McpToolCall)
             }
             Tag::Value("custom_tool_call_output") => {
-                dispatch::decode(value, UNION, "CustomToolCallOutput")
-                    .map(Self::CustomToolCallOutput)
+                dispatch::decode(value, UNION, "Value").map(Self::Value)
             }
             Tag::Value("custom_tool_call") => {
                 dispatch::decode(value, UNION, "CustomToolCall").map(Self::CustomToolCall)
@@ -232,6 +241,22 @@ impl std::fmt::Display for Item {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::ReasoningDeadlineItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::CurrentTimeReminderItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::ClockCallItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::ClockCallOutputItemParam(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::CompactionSummaryItemParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -241,14 +266,6 @@ impl std::fmt::Display for Item {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::CodeInterpreterToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::LocalShellToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::LocalShellToolCallOutput(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -284,7 +301,7 @@ impl std::fmt::Display for Item {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::CustomToolCallOutput(value) => match serde_json::to_string(value) {
+            Self::Value(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -321,6 +338,18 @@ impl crate::models::validation::Validate for Item {
             Self::AdditionalToolsItemParam(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
+            Self::ResponseConfigurationUpdateItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ReasoningDeadlineItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::CurrentTimeReminderItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ClockCallOutputItemParam(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::CompactionSummaryItemParam(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
@@ -336,7 +365,7 @@ impl crate::models::validation::Validate for Item {
             Self::ApplyPatchToolCallOutputItemParam(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
-            Self::CustomToolCallOutput(value) => {
+            Self::Value(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

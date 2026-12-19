@@ -12,6 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// Embedding : Represents an embedding vector returned by embedding endpoint.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = embedding_builder, finish_fn(vis = "", name = build_internal))]
 pub struct Embedding {

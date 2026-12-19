@@ -106,7 +106,7 @@ pub struct CreateChatCompletionRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub service_tier: Option<Option<models::ServiceTier>>,
-    /// Output types that you would like the model to generate. Most models are capable of generating text, which is the default:  `[\"text\"]`  The `gpt-4o-audio-preview` model can also be used to [generate audio](https://developers.openai.com/api/docs/guides/audio). To request that this model generate both text and audio responses, you can use:  `[\"text\", \"audio\"]`
+    /// Output types that you would like the model to generate. Most models are capable of generating text, which is the default:  `[\"text\"]`  The `gpt-audio-1.5` model can also be used to [generate audio](https://developers.openai.com/api/docs/guides/audio). To request that this model generate both text and audio responses, you can use:  `[\"text\", \"audio\"]`
     #[serde(
         rename = "modalities",
         default,
@@ -167,7 +167,7 @@ pub struct CreateChatCompletionRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub audio: Option<Option<models::CreateChatCompletionRequestAllOfAudio>>,
-    /// Whether or not to store the output of this chat completion request for use in our [model distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model) or [evals](https://developers.openai.com/api/docs/guides/evals) products.  Supports text and image inputs. Note: image inputs over 8MB will be dropped.  Defaults to `false`.
+    /// Whether to store this chat completion for later retrieval, [model distillation](https://developers.openai.com/api/docs/guides/supervised-fine-tuning#distilling-from-a-larger-model), or [evals](https://developers.openai.com/api/docs/guides/evals).  If you omit `store`, the API uses your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions). New organizations start with **Enabled per call**, so omitting `store` has the same effect as setting it to `false`. If logging is enabled by default for your project, omitting `store` has the same effect as setting it to `true`. Set `store` to `false` to opt out for this request.  Supports text and image inputs. Note: image inputs over 8MB will be dropped.
     #[serde(
         rename = "store",
         default,
@@ -433,7 +433,7 @@ pub enum PromptCacheRetention {
     Variant24h,
 }
 
-/// Output types that you would like the model to generate. Most models are capable of generating text, which is the default:  `[\"text\"]`  The `gpt-4o-audio-preview` model can also be used to [generate audio](https://developers.openai.com/api/docs/guides/audio). To request that this model generate both text and audio responses, you can use:  `[\"text\", \"audio\"]`
+/// Output types that you would like the model to generate. Most models are capable of generating text, which is the default:  `[\"text\"]`  The `gpt-audio-1.5` model can also be used to [generate audio](https://developers.openai.com/api/docs/guides/audio). To request that this model generate both text and audio responses, you can use:  `[\"text\", \"audio\"]`
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Modalities {
     #[serde(rename = "text")]

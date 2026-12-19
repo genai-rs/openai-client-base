@@ -11,15 +11,14 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// InputParam : Text, image, or file inputs to the model, used to generate a response.  Learn more: - [Text inputs and outputs](https://developers.openai.com/api/docs/guides/text) - [Image inputs](https://developers.openai.com/api/docs/guides/images-vision) - [File inputs](https://developers.openai.com/api/docs/guides/file-inputs) - [Conversation state](https://developers.openai.com/api/docs/guides/conversation-state) - [Function calling](https://developers.openai.com/api/docs/guides/function-calling)
+/// InputParam : Text, image, file, audio, or video inputs used to generate a response. You can include audio in user messages and in function and custom tool outputs. For each `input_audio` part, supply exactly one of `audio_url` (a base64 data URL) or `file_id` (an uploaded audio file). Remote audio URLs are not supported. For video, set the same `execution` on `video_read` and each new `input_video_reference`. Use `file_id` for server execution or `video_id` for client execution.
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum InputParam {
-    /// A text input to the model, equivalent to a text input with the `user` role.
     TextInput(String),
-    /// A list of one or many input items to the model, containing different content types.
     InputItemList(Vec<models::InputItem>),
+    MediaInputItemList(Vec<models::ResponsesAudioInputItem>),
 }
 
 impl InputParam {
@@ -28,6 +27,9 @@ impl InputParam {
     }
     pub fn new_inputitemlist(items: Vec<models::InputItem>) -> Self {
         Self::InputItemList(items)
+    }
+    pub fn new_mediainputitemlist(items: Vec<models::ResponsesAudioInputItem>) -> Self {
+        Self::MediaInputItemList(items)
     }
 }
 
@@ -51,6 +53,10 @@ impl std::fmt::Display for InputParam {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::MediaInputItemList(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
         }
     }
 }
@@ -61,8 +67,14 @@ impl crate::models::validation::Validate for InputParam {
         path: &crate::models::validation::Path<'_>,
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
-        if let Self::InputItemList(value) = self {
-            crate::models::validation::Validate::validate_into(value, path, errors);
+        match self {
+            Self::InputItemList(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::MediaInputItemList(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            _ => {}
         }
     }
 }

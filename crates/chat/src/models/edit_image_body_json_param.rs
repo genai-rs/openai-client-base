@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// EditImageBodyJsonParam : JSON request body for image edits.  Use `images` (array of `ImageRefParam`) instead of multipart `image` uploads. You can reference images via external URLs, data URLs, or uploaded file IDs. JSON edits support GPT image models.
+/// EditImageBodyJsonParam : JSON request body for image edits.  Send a `prompt` with `images` or use `previous_request_id` to continue a stored edit. JSON edits support GPT image models.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = edit_image_body_json_param_builder, finish_fn(vis = "", name = build_internal))]
 pub struct EditImageBodyJsonParam {
@@ -42,14 +42,33 @@ pub struct EditImageBodyJsonParam {
         skip_serializing_if = "Option::is_none"
     )]
     pub complexity: Option<Option<models::Complexity>>,
-    /// The GPT image model to use for image editing, including `gpt-image-2`, its dated snapshot `gpt-image-2-2026-04-21`, `gpt-image-2.5-sunburst`, `gpt-image-2.5-sunburst-2026-09-08`, `gpt-image-2.5-flare`, `gpt-image-2.5-flare-2026-09-08`, `gpt-image-2.6-sunburst`, and `gpt-image-2.6-flare`. Defaults to `gpt-image-2.6-sunburst`.  `gpt-image-1` was shut down on October 23, 2026. Use `gpt-image-2.5-sunburst` or `gpt-image-2.5-flare` instead.  Defaults to `\"gpt-image-2.6-sunburst\"`.
+    /// Use `gpt-image-2.6-flare` for quick iterations or `gpt-image-2.6-sunburst` for fine detail. The default for a new edit is `gpt-image-2.6-sunburst`. With `previous_request_id`, the default is the model from the stored edit.
     #[serde(rename = "model", skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
-    /// Input image references to edit. For GPT image models, you can provide up to 16 images.
+    /// The images to edit. This field is required unless you continue a stored edit with `previous_request_id`. For a standard edit, you can provide up to 16 images as URLs, base64 data URLs, or file IDs.
     ///
     /// Validation: `minItems: 1`, `maxItems: 16`.
-    #[serde(rename = "images")]
-    pub images: Vec<models::ImageRefParam>,
+    #[serde(rename = "images", skip_serializing_if = "Option::is_none")]
+    pub images: Option<Vec<models::ImageRefParam>>,
+    /// To continue a stored edit in the same project, use the value of its `x-request-id` response header. Send a new `prompt` in a JSON request. Omit `images` to reuse the stored images. Your organization must have access to stored edits. If Zero Data Retention (ZDR) applies to your organization or project, the API ignores `previous_request_id` and requires `images`.
+    ///
+    /// Validation: `minLength: 1`, `maxLength: 128`.
+    #[serde(
+        rename = "previous_request_id",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub previous_request_id: Option<String>,
+    /// Set `store` to `true` to save this JSON edit for use with `previous_request_id`.  When stored edits are enabled, the API saves eligible first edits on `gpt-image-2.6-sunburst` and edits with `previous_request_id` by default. Set `store` to `false` to skip saving this edit. Request IDs in a sequence expire 30 days after the first saved edit.  If Zero Data Retention (ZDR) applies to your organization or project, the API ignores `store` and does not save the edit.
+    #[serde(rename = "store", skip_serializing_if = "Option::is_none")]
+    pub store: Option<bool>,
+    /// To help preserve details, send the latest image and its edit state unchanged. Put that image first.
+    ///
+    /// Validation: `maxLength: 33555456`.
+    #[serde(
+        rename = "encrypted_edit_state",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encrypted_edit_state: Option<String>,
     #[serde(rename = "mask", skip_serializing_if = "Option::is_none")]
     pub mask: Option<models::ImageRefParam>,
     #[serde(rename = "markup", skip_serializing_if = "Option::is_none")]
@@ -69,7 +88,7 @@ pub struct EditImageBodyJsonParam {
         skip_serializing_if = "Option::is_none"
     )]
     pub n: Option<Option<i64>>,
-    /// Output quality for GPT image models. The GPT image models support `low`, `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.  Defaults to `\"auto\"`.
+    /// Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.  Defaults to `\"auto\"`.
     #[serde(
         rename = "quality",
         default,
@@ -77,7 +96,7 @@ pub struct EditImageBodyJsonParam {
         skip_serializing_if = "Option::is_none"
     )]
     pub quality: Option<Option<Quality>>,
-    /// Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+    /// Legacy control for matching the style and features of input images. Omit it for GPT Image 2 and later.
     #[serde(
         rename = "input_fidelity",
         default,
@@ -139,7 +158,7 @@ pub struct EditImageBodyJsonParam {
         skip_serializing_if = "Option::is_none"
     )]
     pub moderation: Option<Option<Moderation>>,
-    /// Set the background of the generated image output. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\"auto\"`.
+    /// Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.  Defaults to `\"auto\"`.
     #[serde(
         rename = "background",
         default,
@@ -168,14 +187,17 @@ pub struct EditImageBodyJsonParam {
 }
 
 impl EditImageBodyJsonParam {
-    /// JSON request body for image edits.  Use `images` (array of `ImageRefParam`) instead of multipart `image` uploads. You can reference images via external URLs, data URLs, or uploaded file IDs. JSON edits support GPT image models.
-    pub fn new(images: Vec<models::ImageRefParam>, prompt: String) -> EditImageBodyJsonParam {
+    /// JSON request body for image edits.  Send a `prompt` with `images` or use `previous_request_id` to continue a stored edit. JSON edits support GPT image models.
+    pub fn new(prompt: String) -> EditImageBodyJsonParam {
         EditImageBodyJsonParam {
             frame_count: None,
             frame_duration_ms: None,
             complexity: None,
             model: None,
-            images,
+            images: None,
+            previous_request_id: None,
+            store: None,
+            encrypted_edit_state: None,
             mask: None,
             markup: None,
             prompt,
@@ -198,7 +220,6 @@ impl EditImageBodyJsonParam {
 
 impl<S: edit_image_body_json_param_builder::State> EditImageBodyJsonParamBuilder<S>
 where
-    S::Images: edit_image_body_json_param_builder::IsSet,
     S::Prompt: edit_image_body_json_param_builder::IsSet,
 {
     /// Finish building and return the requested object
@@ -226,18 +247,38 @@ impl crate::models::validation::Validate for EditImageBodyJsonParam {
                 errors,
             );
         }
-        crate::models::validation::items(
-            self.images.len(),
-            Some(1),
-            Some(16),
-            &path.field("images"),
-            errors,
-        );
-        crate::models::validation::Validate::validate_into(
-            &self.images,
-            &path.field("images"),
-            errors,
-        );
+        if let Some(value0) = &self.images {
+            crate::models::validation::items(
+                value0.len(),
+                Some(1),
+                Some(16),
+                &path.field("images"),
+                errors,
+            );
+            crate::models::validation::Validate::validate_into(
+                value0,
+                &path.field("images"),
+                errors,
+            );
+        }
+        if let Some(value0) = &self.previous_request_id {
+            crate::models::validation::length(
+                value0,
+                Some(1),
+                Some(128),
+                &path.field("previous_request_id"),
+                errors,
+            );
+        }
+        if let Some(value0) = &self.encrypted_edit_state {
+            crate::models::validation::length(
+                value0,
+                None,
+                Some(33555456),
+                &path.field("encrypted_edit_state"),
+                errors,
+            );
+        }
         crate::models::validation::Validate::validate_into(&self.mask, &path.field("mask"), errors);
         crate::models::validation::Validate::validate_into(
             &self.markup,
@@ -286,7 +327,7 @@ impl crate::models::validation::Validate for EditImageBodyJsonParam {
     }
 }
 
-/// Output quality for GPT image models. The GPT image models support `low`, `medium`, and `high`. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, also support `xhigh` and `max`. Defaults to `auto`.  Defaults to `\"auto\"`.
+/// Output quality defaults to `auto`. Choose `low`, `medium`, or `high`. GPT Image 2.6 and 2.5 Sunburst and Flare also support `xhigh` and `max`.  Defaults to `\"auto\"`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Quality {
     #[serde(rename = "low")]
@@ -303,7 +344,7 @@ pub enum Quality {
     Auto,
 }
 
-/// Control how much effort the model will exert to match the style and features, especially facial features, of input images. Supports `high` and `low` on `gpt-image-1.5`; `gpt-image-1-mini` supports only `low`. For `gpt-image-2`, omit this parameter. Defaults to `low` on supported models.
+/// Legacy control for matching the style and features of input images. Omit it for GPT Image 2 and later.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum InputFidelity {
     #[serde(rename = "high")]
@@ -321,7 +362,7 @@ pub enum Moderation {
     Auto,
 }
 
-/// Set the background of the generated image output. `gpt-image-2.5-sunburst` and `gpt-image-2.5-flare`, including their `2026-09-08` snapshots, support `opaque` and `transparent` backgrounds. Transparent backgrounds are available for supported GPT Image models. For `gpt-image-2` and `gpt-image-2-2026-04-21`, this support is in preview. When using `transparent`, set the output format to `png` or `webp`.  Defaults to `\"auto\"`.
+/// Choose `auto` (default), `opaque` or `transparent`. For transparent backgrounds, use a supported model such as GPT Image 2.6 Sunburst or Flare and set `output_format` to `png` or `webp`.  Defaults to `\"auto\"`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Background {
     #[serde(rename = "transparent")]

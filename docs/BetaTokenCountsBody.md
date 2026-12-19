@@ -8,7 +8,7 @@ Name | Type | Description | Notes
 **access_programs** | Option<[**models::BetaTokenCountAccessProgramsParam**](BetaTokenCountAccessProgramsParam.md)> |  | [optional]
 **input** | Option<[**models::BetaTokenCountsBodyInput**](BetaTokenCountsBodyInput.md)> |  | [optional]
 **previous_response_id** | Option<**String**> | The unique ID of the previous response to the model. Use this to create multi-turn conversations. Learn more about [conversation state](https://developers.openai.com/api/docs/guides/conversation-state). Cannot be used in conjunction with `conversation`. | [optional]
-**tools** | Option<[**Vec<models::BetaTool>**](BetaTool.md)> | An array of tools the model may call while generating a response. You can specify which tool to use by setting the `tool_choice` parameter. | [optional]
+**tools** | Option<[**Vec<models::BetaResponseContextTool>**](BetaResponseContextTool.md)> | An array of tools the model may call while generating a response. You can specify which tool to use by setting the `tool_choice` parameter. | [optional]
 **text** | Option<[**models::BetaResponseTextParam**](BetaResponseTextParam.md)> |  | [optional]
 **reasoning** | Option<[**models::BetaReasoning**](BetaReasoning.md)> |  | [optional]
 **truncation** | Option<[**models::BetaTruncationEnum**](BetaTruncationEnum.md)> |  | [optional]

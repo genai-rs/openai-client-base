@@ -10,7 +10,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// StopConfiguration : Not supported with reasoning models `o3` and `o4-mini`.  Up to 4 sequences where the API will stop generating further tokens. The returned text will not contain the stop sequence.
+/// StopConfiguration : Omit `stop` for models that do not support stop sequences, including `gpt-6.3-astra` and `gpt-6-luna`.  Up to 4 sequences where the API will stop generating further tokens. The returned text will not contain the stop sequence.
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]

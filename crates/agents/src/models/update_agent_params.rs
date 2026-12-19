@@ -72,6 +72,14 @@ pub struct UpdateAgentParams {
         skip_serializing_if = "Option::is_none"
     )]
     pub compaction: Option<Option<models::CompactionParam>>,
+    /// Change the default environment for future sessions. Omit to keep it or pass null to remove it. With the same environment type, omitted or null fields keep their saved values. Each supplied value replaces the whole field. Supplying `env` replaces even the variables hidden by GET. Changing the type replaces the whole environment.
+    #[serde(
+        rename = "default_environment",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_environment: Option<Option<models::AgentEnvironmentParam>>,
     /// Replaces all metadata. Omit to leave unchanged, or pass null or {} to clear it. Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters.
     ///
     /// Validation: `minProperties: 0`, `maxProperties: 16`; each value: `minLength: 0`, `maxLength: 512`.
@@ -116,6 +124,7 @@ impl UpdateAgentParams {
             instructions: None,
             multi_agent: None,
             compaction: None,
+            default_environment: None,
             metadata: None,
             name: None,
             tools: None,
@@ -159,6 +168,11 @@ impl crate::models::validation::Validate for UpdateAgentParams {
         crate::models::validation::Validate::validate_into(
             &self.multi_agent,
             &path.field("multi_agent"),
+            errors,
+        );
+        crate::models::validation::Validate::validate_into(
+            &self.default_environment,
+            &path.field("default_environment"),
             errors,
         );
         if let Some(Some(value0)) = &self.metadata {

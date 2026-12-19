@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// RealtimeClientEventTranscriptionSessionUpdate : Send this event to update a transcription session.
+/// RealtimeClientEventTranscriptionSessionUpdate : The flat event below is shown for historical reference. The current Realtime WebSocket API rejects `transcription_session.update`. Send `session.update` with `session.type` set to `transcription`. Place `transcription` and `turn_detection` under `session.audio.input`. For live transcription with `gpt-live-transcribe`, set `turn_detection` to `null`.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = realtime_client_event_transcription_session_update_builder, finish_fn(vis = "", name = build_internal))]
 pub struct RealtimeClientEventTranscriptionSessionUpdate {
@@ -26,7 +26,7 @@ pub struct RealtimeClientEventTranscriptionSessionUpdate {
 }
 
 impl RealtimeClientEventTranscriptionSessionUpdate {
-    /// Send this event to update a transcription session.
+    /// The flat event below is shown for historical reference. The current Realtime WebSocket API rejects `transcription_session.update`. Send `session.update` with `session.type` set to `transcription`. Place `transcription` and `turn_detection` under `session.audio.input`. For live transcription with `gpt-live-transcribe`, set `turn_detection` to `null`.
     pub fn new(
         r#type: Type,
         session: models::RealtimeTranscriptionSessionCreateRequest,

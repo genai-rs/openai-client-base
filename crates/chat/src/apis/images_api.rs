@@ -369,6 +369,7 @@ pub async fn create_image_edit(
     frame_count: Option<i64>,
     frame_duration_ms: Option<i64>,
     complexity: Option<models::Complexity>,
+    encrypted_edit_state: Option<&str>,
     #[builder(into)] mask: Option<timvw_rust_runtime::Upload>,
     #[builder(into)] markup: Option<timvw_rust_runtime::Upload>,
     moderation: Option<models::ImageModeration>,
@@ -394,6 +395,7 @@ pub async fn create_image_edit(
     let p_form_frame_count = frame_count;
     let p_form_frame_duration_ms = frame_duration_ms;
     let p_form_complexity = complexity;
+    let p_form_encrypted_edit_state = encrypted_edit_state;
     let p_form_mask = mask;
     let p_form_markup = markup;
     let p_form_moderation = moderation;
@@ -438,6 +440,9 @@ pub async fn create_image_edit(
     multipart_form =
         multipart_helper::add_file_to_form(multipart_form, &p_form_image, "image").await?;
     multipart_form = multipart_form.text("prompt", p_form_prompt.to_string());
+    if let Some(param_value) = p_form_encrypted_edit_state {
+        multipart_form = multipart_form.text("encrypted_edit_state", param_value.to_string());
+    }
     if let Some(ref param_value) = p_form_mask {
         // Add file to multipart form
         multipart_form =
@@ -560,7 +565,7 @@ pub async fn create_image_edit(
 
 #[allow(deprecated)]
 impl<S: create_image_edit_builder::State>
-    CreateImageEditBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+    CreateImageEditBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
 where
     S::Configuration: create_image_edit_builder::IsSet,
     S::Image: create_image_edit_builder::IsSet,
@@ -589,6 +594,7 @@ pub async fn create_image_edit_response(
     frame_count: Option<i64>,
     frame_duration_ms: Option<i64>,
     complexity: Option<models::Complexity>,
+    encrypted_edit_state: Option<&str>,
     #[builder(into)] mask: Option<timvw_rust_runtime::Upload>,
     #[builder(into)] markup: Option<timvw_rust_runtime::Upload>,
     moderation: Option<models::ImageModeration>,
@@ -614,6 +620,7 @@ pub async fn create_image_edit_response(
     let p_form_frame_count = frame_count;
     let p_form_frame_duration_ms = frame_duration_ms;
     let p_form_complexity = complexity;
+    let p_form_encrypted_edit_state = encrypted_edit_state;
     let p_form_mask = mask;
     let p_form_markup = markup;
     let p_form_moderation = moderation;
@@ -658,6 +665,9 @@ pub async fn create_image_edit_response(
     multipart_form =
         multipart_helper::add_file_to_form(multipart_form, &p_form_image, "image").await?;
     multipart_form = multipart_form.text("prompt", p_form_prompt.to_string());
+    if let Some(param_value) = p_form_encrypted_edit_state {
+        multipart_form = multipart_form.text("encrypted_edit_state", param_value.to_string());
+    }
     if let Some(ref param_value) = p_form_mask {
         // Add file to multipart form
         multipart_form =
@@ -771,7 +781,7 @@ pub async fn create_image_edit_response(
 
 #[allow(deprecated)]
 impl<S: create_image_edit_response_builder::State>
-    CreateImageEditResponseBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+    CreateImageEditResponseBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
 where
     S::Configuration: create_image_edit_response_builder::IsSet,
     S::Image: create_image_edit_response_builder::IsSet,
@@ -1105,6 +1115,7 @@ pub async fn create_image_edit_stream(
     frame_count: Option<i64>,
     frame_duration_ms: Option<i64>,
     complexity: Option<models::Complexity>,
+    encrypted_edit_state: Option<&str>,
     #[builder(into)] mask: Option<timvw_rust_runtime::Upload>,
     #[builder(into)] markup: Option<timvw_rust_runtime::Upload>,
     moderation: Option<models::ImageModeration>,
@@ -1133,6 +1144,7 @@ pub async fn create_image_edit_stream(
     let p_form_frame_count = frame_count;
     let p_form_frame_duration_ms = frame_duration_ms;
     let p_form_complexity = complexity;
+    let p_form_encrypted_edit_state = encrypted_edit_state;
     let p_form_mask = mask;
     let p_form_markup = markup;
     let p_form_moderation = moderation;
@@ -1177,6 +1189,9 @@ pub async fn create_image_edit_stream(
     multipart_form =
         multipart_helper::add_file_to_form(multipart_form, &p_form_image, "image").await?;
     multipart_form = multipart_form.text("prompt", p_form_prompt.to_string());
+    if let Some(param_value) = p_form_encrypted_edit_state {
+        multipart_form = multipart_form.text("encrypted_edit_state", param_value.to_string());
+    }
     if let Some(ref param_value) = p_form_mask {
         // Add file to multipart form
         multipart_form =
@@ -1295,7 +1310,7 @@ pub async fn create_image_edit_stream(
 
 #[allow(deprecated)]
 impl<S: create_image_edit_stream_builder::State>
-    CreateImageEditStreamBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, S>
+    CreateImageEditStreamBuilder<'_, '_, '_, '_, '_, '_, '_, '_, '_, '_, S>
 where
     S::Configuration: create_image_edit_stream_builder::IsSet,
     S::Image: create_image_edit_stream_builder::IsSet,
@@ -1418,7 +1433,7 @@ where
     }
 }
 
-/// This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a prompt to create a variation of an image. The request and response schemas below describe the legacy contract.
+/// Image variations retired on May 12, 2026. Requests return HTTP 410. Use [image edits](https://developers.openai.com/api/reference/resources/images/methods/edit) with `gpt-image-2.6-flare`, a source image and a prompt describing the variation. Decode `data[0].b64_json` to save the image. The schemas below describe the historical contract.
 #[deprecated]
 #[bon::builder(state_mod = create_image_variation_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_image_variation(
@@ -1544,7 +1559,7 @@ where
     }
 }
 
-/// This endpoint is retired and no longer available. Use the image edits endpoint with a GPT Image model and a prompt to create a variation of an image. The request and response schemas below describe the legacy contract.
+/// Image variations retired on May 12, 2026. Requests return HTTP 410. Use [image edits](https://developers.openai.com/api/reference/resources/images/methods/edit) with `gpt-image-2.6-flare`, a source image and a prompt describing the variation. Decode `data[0].b64_json` to save the image. The schemas below describe the historical contract.
 ///
 /// Sends the same request as [`create_image_variation`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as

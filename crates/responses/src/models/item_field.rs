@@ -32,8 +32,6 @@ pub enum ItemField {
     ReasoningItem(models::ReasoningItem),
     CompactionBody(models::CompactionBody),
     CodeInterpreterToolCall(models::CodeInterpreterToolCall),
-    LocalShellToolCall(models::LocalShellToolCall),
-    LocalShellToolCallOutput(models::LocalShellToolCallOutput),
     FunctionShellCall(models::FunctionShellCall),
     FunctionShellCallOutput(models::FunctionShellCallOutput),
     ApplyPatchToolCall(models::ApplyPatchToolCall),
@@ -44,6 +42,7 @@ pub enum ItemField {
     McpToolCall(models::McpToolCall),
     CustomToolCall(models::CustomToolCall),
     CustomToolCallOutput(models::CustomToolCallOutput),
+    ResponseConfigurationUpdate(models::ResponseConfigurationUpdate),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -113,13 +112,6 @@ impl ItemField {
                 dispatch::decode(value, UNION, "CodeInterpreterToolCall")
                     .map(Self::CodeInterpreterToolCall)
             }
-            Tag::Value("local_shell_call") => {
-                dispatch::decode(value, UNION, "LocalShellToolCall").map(Self::LocalShellToolCall)
-            }
-            Tag::Value("local_shell_call_output") => {
-                dispatch::decode(value, UNION, "LocalShellToolCallOutput")
-                    .map(Self::LocalShellToolCallOutput)
-            }
             Tag::Value("shell_call") => {
                 dispatch::decode(value, UNION, "FunctionShellCall").map(Self::FunctionShellCall)
             }
@@ -153,6 +145,10 @@ impl ItemField {
             Tag::Value("custom_tool_call_output") => {
                 dispatch::decode(value, UNION, "CustomToolCallOutput")
                     .map(Self::CustomToolCallOutput)
+            }
+            Tag::Value("configuration_update") => {
+                dispatch::decode(value, UNION, "ResponseConfigurationUpdate")
+                    .map(Self::ResponseConfigurationUpdate)
             }
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
@@ -228,14 +224,6 @@ impl std::fmt::Display for ItemField {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::LocalShellToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::LocalShellToolCallOutput(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
             Self::FunctionShellCall(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -276,6 +264,10 @@ impl std::fmt::Display for ItemField {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::ResponseConfigurationUpdate(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
@@ -301,6 +293,9 @@ impl crate::models::validation::Validate for ItemField {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::CustomToolCallOutput(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ResponseConfigurationUpdate(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

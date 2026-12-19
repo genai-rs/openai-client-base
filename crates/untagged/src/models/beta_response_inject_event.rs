@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BetaResponseInjectEvent : Injects input items into an active response over a WebSocket connection. The items are validated and committed atomically. Currently, the server accepts client-owned tool outputs that resume a waiting agent.
+/// BetaResponseInjectEvent : Injects input items into an active response over a WebSocket connection. The items are validated and committed atomically. Currently, the server accepts client-owned tool outputs that resume a waiting agent. Function and custom tool outputs can include audio.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_response_inject_event_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaResponseInjectEvent {
@@ -25,15 +25,15 @@ pub struct BetaResponseInjectEvent {
     ///
     /// Validation: `maxItems: 16384`.
     #[serde(rename = "input")]
-    pub input: Vec<models::BetaInputItem>,
+    pub input: Vec<models::BetaResponseInjectEventInputInner>,
 }
 
 impl BetaResponseInjectEvent {
-    /// Injects input items into an active response over a WebSocket connection. The items are validated and committed atomically. Currently, the server accepts client-owned tool outputs that resume a waiting agent.
+    /// Injects input items into an active response over a WebSocket connection. The items are validated and committed atomically. Currently, the server accepts client-owned tool outputs that resume a waiting agent. Function and custom tool outputs can include audio.
     pub fn new(
         r#type: Type,
         response_id: String,
-        input: Vec<models::BetaInputItem>,
+        input: Vec<models::BetaResponseInjectEventInputInner>,
     ) -> BetaResponseInjectEvent {
         BetaResponseInjectEvent {
             r#type,

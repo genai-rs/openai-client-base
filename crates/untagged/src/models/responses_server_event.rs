@@ -78,6 +78,9 @@ pub enum ResponsesServerEvent {
     ResponseSteerAcceptedEvent(models::ResponseSteerAcceptedEvent),
     ResponseSteerPendingEvent(models::ResponseSteerPendingEvent),
     ResponseSteerFailedEvent(models::ResponseSteerFailedEvent),
+    ResponseContentPartBufferCreatedEvent(models::ResponseContentPartBufferCreatedEvent),
+    ResponseContentPartBufferAppendedEvent(models::ResponseContentPartBufferAppendedEvent),
+    ResponseContentPartBufferDeletedEvent(models::ResponseContentPartBufferDeletedEvent),
 }
 
 impl<'de> Deserialize<'de> for ResponsesServerEvent {
@@ -337,6 +340,18 @@ impl ResponsesServerEvent {
             Tag::Value("response.steer.failed") => {
                 dispatch::decode(value, UNION, "ResponseSteerFailedEvent")
                     .map(Self::ResponseSteerFailedEvent)
+            }
+            Tag::Value("content_part_buffer.created") => {
+                dispatch::decode(value, UNION, "ResponseContentPartBufferCreatedEvent")
+                    .map(Self::ResponseContentPartBufferCreatedEvent)
+            }
+            Tag::Value("content_part_buffer.appended") => {
+                dispatch::decode(value, UNION, "ResponseContentPartBufferAppendedEvent")
+                    .map(Self::ResponseContentPartBufferAppendedEvent)
+            }
+            Tag::Value("content_part_buffer.deleted") => {
+                dispatch::decode(value, UNION, "ResponseContentPartBufferDeletedEvent")
+                    .map(Self::ResponseContentPartBufferDeletedEvent)
             }
             Tag::Value(other) => Err(dispatch::unknown_tag(UNION, TAG, other)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
@@ -618,6 +633,24 @@ impl std::fmt::Display for ResponsesServerEvent {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::ResponseContentPartBufferCreatedEvent(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
+            Self::ResponseContentPartBufferAppendedEvent(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
+            Self::ResponseContentPartBufferDeletedEvent(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
         }
     }
 }
@@ -660,6 +693,15 @@ impl crate::models::validation::Validate for ResponsesServerEvent {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::ResponseSteerFailedEvent(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ResponseContentPartBufferCreatedEvent(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ResponseContentPartBufferAppendedEvent(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ResponseContentPartBufferDeletedEvent(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

@@ -30,11 +30,15 @@ pub struct AdditionalToolsItemParam {
     pub role: Role,
     /// A list of additional tools made available at this item.
     #[serde(rename = "tools")]
-    pub tools: Vec<models::Tool>,
+    pub tools: Vec<models::ReplayTool>,
 }
 
 impl AdditionalToolsItemParam {
-    pub fn new(r#type: Type, role: Role, tools: Vec<models::Tool>) -> AdditionalToolsItemParam {
+    pub fn new(
+        r#type: Type,
+        role: Role,
+        tools: Vec<models::ReplayTool>,
+    ) -> AdditionalToolsItemParam {
         AdditionalToolsItemParam {
             id: None,
             r#type,

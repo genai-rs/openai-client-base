@@ -11,9 +11,13 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// BetaInputMessageResource : A message input to the model with a role indicating instruction following hierarchy. Instructions given with the `developer` or `system` role take precedence over instructions given with the `user` role.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_input_message_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaInputMessageResource {
+    /// The unique ID of the message input.
+    #[serde(rename = "id")]
+    pub id: String,
     /// The agent that produced this item.
     #[serde(
         rename = "agent",
@@ -23,44 +27,43 @@ pub struct BetaInputMessageResource {
     )]
     pub agent: Option<Option<models::BetaAgentTag>>,
     /// The type of the message input. Always set to `message`.
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<Type>,
+    #[serde(rename = "type")]
+    pub r#type: Type,
     /// The role of the message input. One of `user`, `system`, or `developer`.
     #[serde(rename = "role")]
     pub role: Role,
     /// The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via API.
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<Status>,
-    /// A list of one or many input items to the model, containing different content  types.
     #[serde(rename = "content")]
-    pub content: Vec<models::BetaInputContent>,
-    /// The unique ID of the message input.
-    #[serde(rename = "id")]
-    pub id: String,
+    pub content: Vec<models::BetaReturnedInputContent>,
 }
 
 impl BetaInputMessageResource {
+    /// A message input to the model with a role indicating instruction following hierarchy. Instructions given with the `developer` or `system` role take precedence over instructions given with the `user` role.
     pub fn new(
-        role: Role,
-        content: Vec<models::BetaInputContent>,
         id: String,
+        r#type: Type,
+        role: Role,
+        content: Vec<models::BetaReturnedInputContent>,
     ) -> BetaInputMessageResource {
         BetaInputMessageResource {
+            id,
             agent: None,
-            r#type: None,
+            r#type,
             role,
             status: None,
             content,
-            id,
         }
     }
 }
 
 impl<S: beta_input_message_resource_builder::State> BetaInputMessageResourceBuilder<S>
 where
+    S::Id: beta_input_message_resource_builder::IsSet,
+    S::Type: beta_input_message_resource_builder::IsSet,
     S::Role: beta_input_message_resource_builder::IsSet,
     S::Content: beta_input_message_resource_builder::IsSet,
-    S::Id: beta_input_message_resource_builder::IsSet,
 {
     /// Finish building and return the requested object
     #[inline(always)]

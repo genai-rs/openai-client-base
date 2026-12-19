@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
 pub enum Content {
-    InputContent(models::InputContent),
+    ReturnedInputContent(models::ReturnedInputContent),
     OutputContent(models::OutputContent),
 }
 
@@ -38,9 +38,14 @@ impl Content {
         const UNION: &str = "Content";
         const TAG: &str = "type";
         match dispatch::tag(&value, UNION, TAG)? {
-            Tag::Value("input_text" | "input_image" | "input_file") => {
-                dispatch::decode(value, UNION, "InputContent").map(Self::InputContent)
-            }
+            Tag::Value(
+                "input_text"
+                | "input_image"
+                | "input_file"
+                | "input_audio"
+                | "input_video_reference",
+            ) => dispatch::decode(value, UNION, "ReturnedInputContent")
+                .map(Self::ReturnedInputContent),
             Tag::Value("output_text" | "refusal" | "reasoning_text") => {
                 dispatch::decode(value, UNION, "OutputContent").map(Self::OutputContent)
             }
@@ -54,7 +59,7 @@ impl Content {
 impl std::fmt::Display for Content {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::InputContent(value) => write!(f, "{}", value),
+            Self::ReturnedInputContent(value) => write!(f, "{}", value),
             Self::OutputContent(value) => write!(f, "{}", value),
         }
     }

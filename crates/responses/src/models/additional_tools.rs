@@ -24,7 +24,7 @@ pub struct AdditionalTools {
     pub role: models::MessageRole,
     /// The additional tool definitions made available at this item.
     #[serde(rename = "tools")]
-    pub tools: Vec<models::Tool>,
+    pub tools: Vec<models::ReplayTool>,
 }
 
 impl AdditionalTools {
@@ -32,7 +32,7 @@ impl AdditionalTools {
         r#type: Type,
         id: String,
         role: models::MessageRole,
-        tools: Vec<models::Tool>,
+        tools: Vec<models::ReplayTool>,
     ) -> AdditionalTools {
         AdditionalTools {
             r#type,

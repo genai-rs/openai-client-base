@@ -10,8 +10,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// RealtimeReasoningEffort : Constrains effort on reasoning for reasoning-capable Realtime models such as `gpt-realtime-2`.
-/// Constrains effort on reasoning for reasoning-capable Realtime models such as `gpt-realtime-2`.
+/// RealtimeReasoningEffort : Constrains effort on reasoning for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
+/// Constrains effort on reasoning for reasoning-capable Realtime models such as `gpt-realtime-2.1`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum RealtimeReasoningEffort {
     #[serde(rename = "minimal")]

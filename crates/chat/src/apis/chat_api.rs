@@ -587,7 +587,7 @@ where
     }
 }
 
-/// Delete a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` can be deleted.
+/// Delete a stored chat completion.
 #[bon::builder(state_mod = delete_chat_completion_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_chat_completion(
     configuration: &configuration::Configuration,
@@ -681,7 +681,7 @@ where
     }
 }
 
-/// Delete a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` can be deleted.
+/// Delete a stored chat completion.
 ///
 /// Sends the same request as [`delete_chat_completion`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -773,7 +773,7 @@ where
     }
 }
 
-/// Get a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` will be returned.
+/// Get a chat completion stored with `store: true` or by default through your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
 #[bon::builder(state_mod = get_chat_completion_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_chat_completion(
     configuration: &configuration::Configuration,
@@ -867,7 +867,7 @@ where
     }
 }
 
-/// Get a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` will be returned.
+/// Get a chat completion stored with `store: true` or by default through your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
 ///
 /// Sends the same request as [`get_chat_completion`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -961,7 +961,7 @@ where
     }
 }
 
-/// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` will be returned.
+/// Get the messages in a stored chat completion.
 #[bon::builder(state_mod = get_chat_completion_messages_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_chat_completion_messages(
     configuration: &configuration::Configuration,
@@ -1074,7 +1074,7 @@ where
     }
 }
 
-/// Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` will be returned.
+/// Get the messages in a stored chat completion.
 ///
 /// Sends the same request as [`get_chat_completion_messages`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1189,7 +1189,7 @@ where
     }
 }
 
-/// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to `true` will be returned.
+/// List chat completions stored with `store: true` or by default through your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
 #[bon::builder(state_mod = list_chat_completions_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_chat_completions(
     configuration: &configuration::Configuration,
@@ -1299,7 +1299,7 @@ where
     }
 }
 
-/// List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to `true` will be returned.
+/// List chat completions stored with `store: true` or by default through your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions).
 ///
 /// Sends the same request as [`list_chat_completions`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1409,7 +1409,7 @@ where
     }
 }
 
-/// Modify a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` can be modified. Currently, the only supported modification is to update the `metadata` field.
+/// Update the `metadata` field of a stored chat completion. This is the only field you can modify.
 #[bon::builder(state_mod = update_chat_completion_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn update_chat_completion(
     configuration: &configuration::Configuration,
@@ -1510,7 +1510,7 @@ where
     }
 }
 
-/// Modify a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` can be modified. Currently, the only supported modification is to update the `metadata` field.
+/// Update the `metadata` field of a stored chat completion. This is the only field you can modify.
 ///
 /// Sends the same request as [`update_chat_completion`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as

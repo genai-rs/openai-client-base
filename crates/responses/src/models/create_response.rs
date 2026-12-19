@@ -122,6 +122,8 @@ pub struct CreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub prompt: Option<Option<models::Prompt>>,
+    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
+    pub background_options: Option<models::BackgroundOptionsParam>,
     #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
     pub access_programs: Option<models::AccessProgramsParam>,
     #[serde(
@@ -160,8 +162,6 @@ pub struct CreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub reasoning: Option<Option<models::Reasoning>>,
-    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
-    pub input: Option<models::InputParam>,
     /// Specify additional output data to include in the model response. Currently supported values are: - `web_search_call.action.sources`: Include the sources of the web search tool call. - `code_interpreter_call.outputs`: Includes the outputs of python code execution in code interpreter tool call items. - `computer_call_output.output.image_url`: Include image urls from the computer call output. - `file_search_call.results`: Include the search results of the file search tool call. - `message.input_image.image_url`: Include image urls from the input message. - `message.output_text.logprobs`: Include logprobs with assistant messages. - `reasoning.encrypted_content`: Includes an encrypted version of reasoning tokens in reasoning item outputs. This enables reasoning items to be used in multi-turn conversations when using the Responses API statelessly (like when the `store` parameter is set to `false`, or when an organization is enrolled in the zero data retention program).
     #[serde(
         rename = "include",
@@ -201,8 +201,6 @@ pub struct CreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub moderation: Option<Option<models::ModerationParam>>,
-    #[serde(rename = "background_options", skip_serializing_if = "Option::is_none")]
-    pub background_options: Option<models::BackgroundOptionsParam>,
     /// If set to true, the model response data will be streamed to the client as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format). See the [Streaming section below](https://developers.openai.com/api/reference/resources/responses/streaming-events) for more information.
     #[serde(
         rename = "stream",
@@ -245,6 +243,8 @@ pub struct CreateResponse {
         skip_serializing_if = "Option::is_none"
     )]
     pub max_output_tokens: Option<Option<i64>>,
+    #[serde(rename = "input", skip_serializing_if = "Option::is_none")]
+    pub input: Option<models::InputParam>,
 }
 
 impl CreateResponse {
@@ -266,6 +266,7 @@ impl CreateResponse {
             tools: None,
             tool_choice: None,
             prompt: None,
+            background_options: None,
             access_programs: None,
             storage_routing: None,
             image: None,
@@ -273,18 +274,17 @@ impl CreateResponse {
             service_tier: None,
             truncation: None,
             reasoning: None,
-            input: None,
             include: None,
             parallel_tool_calls: None,
             store: None,
             instructions: None,
             moderation: None,
-            background_options: None,
             stream: None,
             stream_options: None,
             conversation: None,
             context_management: None,
             max_output_tokens: None,
+            input: None,
         }
     }
 }
@@ -334,11 +334,6 @@ impl crate::models::validation::Validate for CreateResponse {
             &path.field("storage_routing"),
             errors,
         );
-        crate::models::validation::Validate::validate_into(
-            &self.input,
-            &path.field("input"),
-            errors,
-        );
         if let Some(Some(value0)) = &self.context_management {
             crate::models::validation::items(
                 value0.len(),
@@ -361,6 +356,11 @@ impl crate::models::validation::Validate for CreateResponse {
                 errors,
             );
         }
+        crate::models::validation::Validate::validate_into(
+            &self.input,
+            &path.field("input"),
+            errors,
+        );
     }
 }
 

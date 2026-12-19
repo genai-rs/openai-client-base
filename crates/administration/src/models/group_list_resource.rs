@@ -12,6 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// GroupListResource : Paginated list of organization groups.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = group_list_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct GroupListResource {

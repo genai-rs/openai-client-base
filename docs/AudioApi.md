@@ -95,7 +95,7 @@ create_speech_stream().configuration(&configuration).create_speech_request(..).o
 > models::CreateTranscription200Response create_transcription(file, model, language, languages, keywords, prompt, response_format, temperature, include, timestamp_granularities, stream, chunking_strategy, known_speaker_names, known_speaker_references, options)
 Create transcription
 
-Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model. 
+Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model. 
 
 ### Parameters
 
@@ -103,13 +103,13 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **file** | **timvw_rust_runtime::Upload** | The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.  | [required] |
 **model** | **String** |  | [required] |
-**language** | Option<**String**> | The language of the input audio. Supplying the input language in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g. `en`) format will improve accuracy and latency.  |  |
+**language** | Option<**String**> | The language of the input audio in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format for models that accept a single language hint. For `gpt-transcribe`, use `languages` instead. Do not send both fields.  |  |
 **languages** | Option<**Vec<String>**> | Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe`.  |  |
 **keywords** | Option<**Vec<String>**> | Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe`.  |  |
 **prompt** | Option<**String**> | An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.  |  |
 **response_format** | Option<[**models::AudioResponseFormat**](AudioResponseFormat.md)> |  |  |
 **temperature** | Option<**f64**> | The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.  Defaults to `0`. |  |
-**include** | Option<[**Vec<models::TranscriptionInclude>**](TranscriptionInclude.md)> | Additional information to include in the transcription response. `logprobs` will return the log probabilities of the tokens in the response to understand the model's confidence in the transcription. `logprobs` only works with response_format set to `json` and only with the models `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and `gpt-4o-mini-transcribe-2025-12-15`. This field is not supported when using `gpt-4o-transcribe-diarize`.  |  |
+**include** | Option<[**Vec<models::TranscriptionInclude>**](TranscriptionInclude.md)> | Include `logprobs` to return token log probabilities with `response_format=json`. Supported by `gpt-transcribe` and the legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models, including `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this option.  |  |
 **timestamp_granularities** | Option<**Vec<String>**> | The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency. This option is not available for `gpt-4o-transcribe-diarize`.  Defaults to `[\\\"segment\\\"]`. |  |
 **stream** | Option<**bool**> | If set to true, the model response data will be streamed to the client as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format). See the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming) for more information.  Note: Streaming is not supported for the `whisper-1` model and will be ignored.  |  |
 **chunking_strategy** | Option<[**models::CreateTranscriptionRequestChunkingStrategy**](CreateTranscriptionRequestChunkingStrategy.md)> |  |  |
@@ -142,7 +142,7 @@ create_transcription().configuration(&configuration).file(..).model(..).options(
 > models::CreateTranscriptionResponseStreamEvent create_transcription_stream(file, model, language, languages, keywords, prompt, response_format, temperature, include, timestamp_granularities, stream, chunking_strategy, known_speaker_names, known_speaker_references, options)
 Create transcription
 
-Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model. 
+Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model. 
 
 ### Parameters
 
@@ -150,13 +150,13 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **file** | **timvw_rust_runtime::Upload** | The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.  | [required] |
 **model** | **String** |  | [required] |
-**language** | Option<**String**> | The language of the input audio. Supplying the input language in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g. `en`) format will improve accuracy and latency.  |  |
+**language** | Option<**String**> | The language of the input audio in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format for models that accept a single language hint. For `gpt-transcribe`, use `languages` instead. Do not send both fields.  |  |
 **languages** | Option<**Vec<String>**> | Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe`.  |  |
 **keywords** | Option<**Vec<String>**> | Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe`.  |  |
 **prompt** | Option<**String**> | An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.  |  |
 **response_format** | Option<[**models::AudioResponseFormat**](AudioResponseFormat.md)> |  |  |
 **temperature** | Option<**f64**> | The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.  Defaults to `0`. |  |
-**include** | Option<[**Vec<models::TranscriptionInclude>**](TranscriptionInclude.md)> | Additional information to include in the transcription response. `logprobs` will return the log probabilities of the tokens in the response to understand the model's confidence in the transcription. `logprobs` only works with response_format set to `json` and only with the models `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and `gpt-4o-mini-transcribe-2025-12-15`. This field is not supported when using `gpt-4o-transcribe-diarize`.  |  |
+**include** | Option<[**Vec<models::TranscriptionInclude>**](TranscriptionInclude.md)> | Include `logprobs` to return token log probabilities with `response_format=json`. Supported by `gpt-transcribe` and the legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models, including `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this option.  |  |
 **timestamp_granularities** | Option<**Vec<String>**> | The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency. This option is not available for `gpt-4o-transcribe-diarize`.  Defaults to `[\\\"segment\\\"]`. |  |
 **stream** | Option<**bool**> | If set to true, the model response data will be streamed to the client as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format). See the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming) for more information.  Note: Streaming is not supported for the `whisper-1` model and will be ignored.  |  |
 **chunking_strategy** | Option<[**models::CreateTranscriptionRequestChunkingStrategy**](CreateTranscriptionRequestChunkingStrategy.md)> |  |  |
@@ -189,7 +189,7 @@ create_transcription_stream().configuration(&configuration).file(..).model(..).o
 > String create_transcription_text(file, model, language, languages, keywords, prompt, response_format, temperature, include, timestamp_granularities, stream, chunking_strategy, known_speaker_names, known_speaker_references, options)
 Create transcription
 
-Transcribes audio into the input language.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model. 
+Transcribes audio into the input language. Use `gpt-transcribe` for files. The legacy models used for diarization and timestamp examples are scheduled to [shut down on February 26, 2027](https://developers.openai.com/api/docs/deprecations). These formats require the indicated legacy models.  Returns a transcription object in `json`, `diarized_json`, or `verbose_json` format, plain text in `text`, `srt`, or `vtt` format, or a stream of transcript events. Supported formats depend on the model. 
 
 ### Parameters
 
@@ -197,13 +197,13 @@ Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
 **file** | **timvw_rust_runtime::Upload** | The audio file object (not file name) to transcribe, in one of these formats: flac, mp3, mp4, mpeg, mpga, m4a, ogg, wav, or webm. The request must include enough format metadata for the file to be identified. We recommend an extension-bearing filename and an appropriate content type.  | [required] |
 **model** | **String** |  | [required] |
-**language** | Option<**String**> | The language of the input audio. Supplying the input language in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) (e.g. `en`) format will improve accuracy and latency.  |  |
+**language** | Option<**String**> | The language of the input audio in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format for models that accept a single language hint. For `gpt-transcribe`, use `languages` instead. Do not send both fields.  |  |
 **languages** | Option<**Vec<String>**> | Possible languages of the input audio, in [ISO-639-1](https://en.wikipedia.org/wiki/List_of_ISO_639-1_codes) format. Supported by `gpt-transcribe`.  |  |
 **keywords** | Option<**Vec<String>**> | Words or phrases to guide transcription of the input audio. Supported by `gpt-transcribe`.  |  |
 **prompt** | Option<**String**> | An optional text to guide the model's style or continue a previous audio segment. The [prompt](https://developers.openai.com/api/docs/guides/speech-to-text#prompting) should match the audio language. This field is not supported when using `gpt-4o-transcribe-diarize`.  |  |
 **response_format** | Option<[**models::AudioResponseFormat**](AudioResponseFormat.md)> |  |  |
 **temperature** | Option<**f64**> | The sampling temperature, between 0 and 1. Higher values like 0.8 will make the output more random, while lower values like 0.2 will make it more focused and deterministic. If set to 0, the model will use [log probability](https://en.wikipedia.org/wiki/Log_probability) to automatically increase the temperature until certain thresholds are hit.  Defaults to `0`. |  |
-**include** | Option<[**Vec<models::TranscriptionInclude>**](TranscriptionInclude.md)> | Additional information to include in the transcription response. `logprobs` will return the log probabilities of the tokens in the response to understand the model's confidence in the transcription. `logprobs` only works with response_format set to `json` and only with the models `gpt-4o-transcribe`, `gpt-4o-mini-transcribe`, and `gpt-4o-mini-transcribe-2025-12-15`. This field is not supported when using `gpt-4o-transcribe-diarize`.  |  |
+**include** | Option<[**Vec<models::TranscriptionInclude>**](TranscriptionInclude.md)> | Include `logprobs` to return token log probabilities with `response_format=json`. Supported by `gpt-transcribe` and the legacy `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` models, including `gpt-4o-mini-transcribe-2025-12-15`. Diarization does not support this option.  |  |
 **timestamp_granularities** | Option<**Vec<String>**> | The timestamp granularities to populate for this transcription. `response_format` must be set `verbose_json` to use timestamp granularities. Either or both of these options are supported: `word`, or `segment`. Note: There is no additional latency for segment timestamps, but generating word timestamps incurs additional latency. This option is not available for `gpt-4o-transcribe-diarize`.  Defaults to `[\\\"segment\\\"]`. |  |
 **stream** | Option<**bool**> | If set to true, the model response data will be streamed to the client as it is generated using [server-sent events](https://developer.mozilla.org/en-US/docs/Web/API/Server-sent_events/Using_server-sent_events#Event_stream_format). See the [Streaming section of the Speech-to-Text guide](https://developers.openai.com/api/docs/guides/speech-to-text?lang=curl#streaming) for more information.  Note: Streaming is not supported for the `whisper-1` model and will be ignored.  |  |
 **chunking_strategy** | Option<[**models::CreateTranscriptionRequestChunkingStrategy**](CreateTranscriptionRequestChunkingStrategy.md)> |  |  |
@@ -236,7 +236,7 @@ create_transcription_text().configuration(&configuration).file(..).model(..).opt
 > models::CreateTranslation200Response create_translation(file, model, prompt, response_format, temperature, options)
 Create translation
 
-Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations`, which requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details. 
+Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details. 
 
 ### Parameters
 
@@ -274,7 +274,7 @@ create_translation().configuration(&configuration).file(..).model(..).options(&o
 > String create_translation_text(file, model, prompt, response_format, temperature, options)
 Create translation
 
-Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations`, which requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details. 
+Translates audio into English.  This endpoint supports only `whisper-1`. The endpoint and model are deprecated and scheduled to shut down on February 26, 2027. Migrate to `/v1/realtime/translations` with `gpt-realtime-translate` for streaming translation. This requires a separate integration. See the [deprecation schedule](https://developers.openai.com/api/docs/deprecations) for details. 
 
 ### Parameters
 

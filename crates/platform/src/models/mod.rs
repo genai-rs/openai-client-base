@@ -11,6 +11,10 @@ pub mod agent_session_action_required_payload_resource;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
 pub use self::agent_session_action_required_payload_resource::AgentSessionActionRequiredPayloadResource;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
+pub mod agent_session_async_action_requested_payload_resource;
+#[cfg(feature = "open-ai-client-base-webhooks-types")]
+pub use self::agent_session_async_action_requested_payload_resource::AgentSessionAsyncActionRequestedPayloadResource;
+#[cfg(feature = "open-ai-client-base-webhooks-types")]
 pub mod agent_session_connect_payload_resource;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
 pub use self::agent_session_connect_payload_resource::AgentSessionConnectPayloadResource;
@@ -22,6 +26,10 @@ pub use self::agent_session_created_payload_resource::AgentSessionCreatedPayload
 pub mod agent_session_environment_payload_resource;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
 pub use self::agent_session_environment_payload_resource::AgentSessionEnvironmentPayloadResource;
+#[cfg(feature = "open-ai-client-base-webhooks-types")]
+pub mod agent_session_requested_action_payload_resource;
+#[cfg(feature = "open-ai-client-base-webhooks-types")]
+pub use self::agent_session_requested_action_payload_resource::AgentSessionRequestedActionPayloadResource;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
 pub mod agent_session_required_action_payload_resource;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
@@ -422,6 +430,10 @@ pub use self::webhook_agent_environment_suspended::WebhookAgentEnvironmentSuspen
 pub mod webhook_agent_session_action_required;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
 pub use self::webhook_agent_session_action_required::WebhookAgentSessionActionRequired;
+#[cfg(feature = "open-ai-client-base-webhooks-types")]
+pub mod webhook_agent_session_async_action_requested;
+#[cfg(feature = "open-ai-client-base-webhooks-types")]
+pub use self::webhook_agent_session_async_action_requested::WebhookAgentSessionAsyncActionRequested;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]
 pub mod webhook_agent_session_created;
 #[cfg(feature = "open-ai-client-base-webhooks-types")]

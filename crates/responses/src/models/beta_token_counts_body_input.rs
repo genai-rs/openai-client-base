@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BetaTokenCountsBodyInput : Text, image, or file inputs to the model, used to generate a response
+/// BetaTokenCountsBodyInput : The input items to count.
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -19,15 +19,15 @@ pub enum BetaTokenCountsBodyInput {
     /// A text input to the model, equivalent to a text input with the `user` role.
     Text(String),
     /// A list of one or many input items to the model, containing different content types.
-    ArrayOfBetaInputItems(Vec<models::BetaInputItem>),
+    ArrayOfItems(Vec<models::BetaTokenCountsBodyInputOneOfInner>),
 }
 
 impl BetaTokenCountsBodyInput {
     pub fn new_text(text: String) -> Self {
         Self::Text(text)
     }
-    pub fn new_arrayofbetainputitems(items: Vec<models::BetaInputItem>) -> Self {
-        Self::ArrayOfBetaInputItems(items)
+    pub fn new_arrayofitems(items: Vec<models::BetaTokenCountsBodyInputOneOfInner>) -> Self {
+        Self::ArrayOfItems(items)
     }
 }
 
@@ -47,7 +47,7 @@ impl std::fmt::Display for BetaTokenCountsBodyInput {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Text(value) => write!(f, "{}", value),
-            Self::ArrayOfBetaInputItems(value) => match serde_json::to_string(value) {
+            Self::ArrayOfItems(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -65,7 +65,7 @@ impl crate::models::validation::Validate for BetaTokenCountsBodyInput {
             Self::Text(value) => {
                 crate::models::validation::length(value, None, Some(10485760), path, errors);
             }
-            Self::ArrayOfBetaInputItems(value) => {
+            Self::ArrayOfItems(value) => {
                 crate::models::validation::items(value.len(), None, Some(131072), path, errors);
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }

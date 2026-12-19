@@ -821,7 +821,7 @@ where
     }
 }
 
-/// Create an ephemeral API token for use in client-side applications with the Realtime API. Can be configured with the same session parameters as the `session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime session object, plus an ephemeral key.
+/// For new integrations, use [Realtime client secrets](https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration) via `POST /v1/realtime/client_secrets`. Set `session.type` to `realtime` and `session.model` to `gpt-realtime-2.1`.  This legacy route uses the older session format. Create an ephemeral API token for use in client-side applications with the Realtime API. Can be configured with the same session parameters as the `session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime session object, plus an ephemeral key.
 #[bon::builder(state_mod = create_realtime_session_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_realtime_session(
     configuration: &configuration::Configuration,
@@ -898,7 +898,7 @@ where
     }
 }
 
-/// Create an ephemeral API token for use in client-side applications with the Realtime API. Can be configured with the same session parameters as the `session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime session object, plus an ephemeral key.
+/// For new integrations, use [Realtime client secrets](https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration) via `POST /v1/realtime/client_secrets`. Set `session.type` to `realtime` and `session.model` to `gpt-realtime-2.1`.  This legacy route uses the older session format. Create an ephemeral API token for use in client-side applications with the Realtime API. Can be configured with the same session parameters as the `session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime session object, plus an ephemeral key.
 ///
 /// Sends the same request as [`create_realtime_session`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -978,7 +978,7 @@ where
     }
 }
 
-/// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for realtime transcriptions.  Can be configured with the same session parameters as the `transcription_session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime transcription session object, plus an ephemeral key.
+/// For new integrations, use [Realtime client secrets](https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration) via `POST /v1/realtime/client_secrets`. Set `session.type` to `transcription` and `session.audio.input.transcription.model` to `gpt-live-transcribe`.  This legacy route uses the older session format. The example uses WebSocket transcription after a committed turn. Create an ephemeral API token for use in client-side applications with the Realtime API specifically for realtime transcriptions.  Can be configured with the same session parameters as the `transcription_session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime transcription session object, plus an ephemeral key.
 #[bon::builder(state_mod = create_realtime_transcription_session_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_realtime_transcription_session(
     configuration: &configuration::Configuration,
@@ -1068,7 +1068,7 @@ where
     }
 }
 
-/// Create an ephemeral API token for use in client-side applications with the Realtime API specifically for realtime transcriptions.  Can be configured with the same session parameters as the `transcription_session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime transcription session object, plus an ephemeral key.
+/// For new integrations, use [Realtime client secrets](https://developers.openai.com/api/docs/guides/realtime#beta-to-ga-migration) via `POST /v1/realtime/client_secrets`. Set `session.type` to `transcription` and `session.audio.input.transcription.model` to `gpt-live-transcribe`.  This legacy route uses the older session format. The example uses WebSocket transcription after a committed turn. Create an ephemeral API token for use in client-side applications with the Realtime API specifically for realtime transcriptions.  Can be configured with the same session parameters as the `transcription_session.update` client event.  It responds with a session object, plus a `client_secret` key which contains a usable ephemeral API token that can be used to authenticate browser clients for the Realtime API.  Returns the created Realtime transcription session object, plus an ephemeral key.
 ///
 /// Sends the same request as [`create_realtime_transcription_session`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as

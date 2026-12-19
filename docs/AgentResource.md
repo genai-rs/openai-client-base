@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **updated_at** | **i64** | The Unix timestamp, in seconds, when the agent was last updated. | 
 **name** | Option<**String**> | A human-readable name for the agent, or null if it is unnamed. | 
 **metadata** | **std::collections::HashMap<String, String>** | Custom string key-value pairs attached to the agent. | 
+**default_environment** | Option<[**models::AgentEnvironmentResource**](AgentEnvironmentResource.md)> | The agent's default environment, or null if no default is saved. | [optional]
 **model** | **String** | The requested model name used for inference. | 
 **reasoning** | [**models::ReasoningResource**](ReasoningResource.md) |  | 
 **text** | [**models::TextResource**](TextResource.md) |  | 

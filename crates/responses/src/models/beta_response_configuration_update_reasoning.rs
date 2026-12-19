@@ -15,6 +15,8 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_response_configuration_update_reasoning_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaResponseConfigurationUpdateReasoning {
+    #[serde(rename = "experimental", skip_serializing_if = "Option::is_none")]
+    pub experimental: Option<models::BetaExperimentalReasoning>,
     #[serde(
         rename = "effort",
         default,
@@ -27,7 +29,10 @@ pub struct BetaResponseConfigurationUpdateReasoning {
 impl BetaResponseConfigurationUpdateReasoning {
     /// The reasoning configuration applied by this update.
     pub fn new() -> BetaResponseConfigurationUpdateReasoning {
-        BetaResponseConfigurationUpdateReasoning { effort: None }
+        BetaResponseConfigurationUpdateReasoning {
+            experimental: None,
+            effort: None,
+        }
     }
 }
 
