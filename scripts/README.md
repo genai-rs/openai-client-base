@@ -37,6 +37,21 @@ a review branch without `publish` to exercise downloading, generation, build,
 lint, tests, and formatting without updating the bot branch.
 Publishing is restricted to `main`, either on schedule or with `publish: true`.
 
+## Renamed schemas
+
+`schemaRenames` renames a component schema before generation when the upstream
+spec has two different schemas that get the same Rust name. The generator does
+not pick one of them; the entry says what one is called instead.
+
+- `model=ImageModel`: since 2026-12-09 the spec has `Model` (the model object of
+  `GET /models`) and `model` (a plain string, the model an image response names
+  in `ImagesResponse`, `ImageGenCompletedEvent` and `ImageEditCompletedEvent`).
+  Both are `Model` in `model.rs`. Renamed, `Model` stays the struct and
+  `ImageModel`, only a string, has no type of its own: the `model` fields of
+  those image types are `Option<String>`.
+
+An entry whose schema is no longer in the spec fails generation: remove it then.
+
 ## Model rewrites
 
 None. Unions, `Default`, `Display` and imports are decided by the generator's
