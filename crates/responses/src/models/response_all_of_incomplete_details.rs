@@ -56,6 +56,8 @@ pub enum Reason {
     ContentFilter,
     #[serde(rename = "steered")]
     Steered,
+    #[serde(rename = "reasoning_deadline_exceeded")]
+    ReasoningDeadlineExceeded,
     /// A value this client does not know. It is not kept: this serializes as `"unknown"`, which the API does not list.
     #[serde(rename = "unknown", other)]
     Unknown,
@@ -68,6 +70,7 @@ impl ::std::fmt::Display for Reason {
             Self::MaxMessages => "max_messages",
             Self::ContentFilter => "content_filter",
             Self::Steered => "steered",
+            Self::ReasoningDeadlineExceeded => "reasoning_deadline_exceeded",
             Self::Unknown => "unknown",
         })
     }
@@ -82,6 +85,7 @@ impl ::std::str::FromStr for Reason {
             "max_messages" => Ok(Self::MaxMessages),
             "content_filter" => Ok(Self::ContentFilter),
             "steered" => Ok(Self::Steered),
+            "reasoning_deadline_exceeded" => Ok(Self::ReasoningDeadlineExceeded),
             _ => Err(crate::models::ParseEnumError::new("Reason", value)),
         }
     }

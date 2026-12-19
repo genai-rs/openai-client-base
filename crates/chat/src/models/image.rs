@@ -17,6 +17,12 @@ pub struct Image {
     /// The base64-encoded JSON of the generated image. Returned by default for GPT image models, or when `response_format` is set to `b64_json` for models that support that parameter.
     #[serde(rename = "b64_json", skip_serializing_if = "Option::is_none")]
     pub b64_json: Option<String>,
+    /// Eligible generations and edits can return encrypted edit state. To continue editing, send the image and its edit state unchanged to `POST /v1/images/edits`.
+    #[serde(
+        rename = "encrypted_edit_state",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub encrypted_edit_state: Option<String>,
     /// The URL of the generated image when `response_format` is set to `url` for models that support that parameter. Unsupported for GPT image models.
     #[serde(rename = "url", skip_serializing_if = "Option::is_none")]
     pub url: Option<String>,
@@ -30,6 +36,7 @@ impl Image {
     pub fn new() -> Image {
         Image {
             b64_json: None,
+            encrypted_edit_state: None,
             url: None,
             revised_prompt: None,
         }

@@ -29,7 +29,7 @@ pub struct BetaToolSearchOutput {
     pub execution: models::BetaToolSearchExecutionType,
     /// The loaded tool definitions returned by tool search.
     #[serde(rename = "tools")]
-    pub tools: Vec<models::BetaTool>,
+    pub tools: Vec<models::BetaReplayTool>,
     #[serde(rename = "status")]
     pub status: models::BetaFunctionCallOutputStatusEnum,
     /// The identifier of the actor that created the item.
@@ -43,7 +43,7 @@ impl BetaToolSearchOutput {
         id: String,
         call_id: Option<String>,
         execution: models::BetaToolSearchExecutionType,
-        tools: Vec<models::BetaTool>,
+        tools: Vec<models::BetaReplayTool>,
         status: models::BetaFunctionCallOutputStatusEnum,
     ) -> BetaToolSearchOutput {
         BetaToolSearchOutput {

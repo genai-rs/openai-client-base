@@ -26,7 +26,7 @@ pub struct BetaAdditionalTools {
     pub role: models::BetaMessageRole,
     /// The additional tool definitions made available at this item.
     #[serde(rename = "tools")]
-    pub tools: Vec<models::BetaTool>,
+    pub tools: Vec<models::BetaReplayTool>,
 }
 
 impl BetaAdditionalTools {
@@ -34,7 +34,7 @@ impl BetaAdditionalTools {
         r#type: Type,
         id: String,
         role: models::BetaMessageRole,
-        tools: Vec<models::BetaTool>,
+        tools: Vec<models::BetaReplayTool>,
     ) -> BetaAdditionalTools {
         BetaAdditionalTools {
             agent: None,

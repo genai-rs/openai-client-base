@@ -11,43 +11,50 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// InputMessageResource : A message input to the model with a role indicating instruction following hierarchy. Instructions given with the `developer` or `system` role take precedence over instructions given with the `user` role.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = input_message_resource_builder, finish_fn(vis = "", name = build_internal))]
 pub struct InputMessageResource {
+    /// The unique ID of the message input.
+    #[serde(rename = "id")]
+    pub id: String,
     /// The type of the message input. Always set to `message`.
-    #[serde(rename = "type", skip_serializing_if = "Option::is_none")]
-    pub r#type: Option<Type>,
+    #[serde(rename = "type")]
+    pub r#type: Type,
     /// The role of the message input. One of `user`, `system`, or `developer`.
     #[serde(rename = "role")]
     pub role: Role,
     /// The status of item. One of `in_progress`, `completed`, or `incomplete`. Populated when items are returned via API.
     #[serde(rename = "status", skip_serializing_if = "Option::is_none")]
     pub status: Option<Status>,
-    /// A list of one or many input items to the model, containing different content  types.
     #[serde(rename = "content")]
-    pub content: Vec<models::InputContent>,
-    /// The unique ID of the message input.
-    #[serde(rename = "id")]
-    pub id: String,
+    pub content: Vec<models::ReturnedInputContent>,
 }
 
 impl InputMessageResource {
-    pub fn new(role: Role, content: Vec<models::InputContent>, id: String) -> InputMessageResource {
+    /// A message input to the model with a role indicating instruction following hierarchy. Instructions given with the `developer` or `system` role take precedence over instructions given with the `user` role.
+    pub fn new(
+        id: String,
+        r#type: Type,
+        role: Role,
+        content: Vec<models::ReturnedInputContent>,
+    ) -> InputMessageResource {
         InputMessageResource {
-            r#type: None,
+            id,
+            r#type,
             role,
             status: None,
             content,
-            id,
         }
     }
 }
 
 impl<S: input_message_resource_builder::State> InputMessageResourceBuilder<S>
 where
+    S::Id: input_message_resource_builder::IsSet,
+    S::Type: input_message_resource_builder::IsSet,
     S::Role: input_message_resource_builder::IsSet,
     S::Content: input_message_resource_builder::IsSet,
-    S::Id: input_message_resource_builder::IsSet,
 {
     /// Finish building and return the requested object
     #[inline(always)]

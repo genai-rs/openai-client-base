@@ -44,6 +44,16 @@ pub struct BetaWebSearchTool {
         skip_serializing_if = "Option::is_none"
     )]
     pub search_context_size: Option<SearchContextSize>,
+    /// The content types to include in web search results.
+    ///
+    /// Validation: `minItems: 1`.
+    #[serde(
+        rename = "search_content_types",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub search_content_types: Option<Vec<models::BetaSearchContentType>>,
+    #[serde(rename = "image_settings", skip_serializing_if = "Option::is_none")]
+    pub image_settings: Option<models::BetaWebSearchImageSettingsParam>,
 }
 
 impl BetaWebSearchTool {
@@ -55,6 +65,8 @@ impl BetaWebSearchTool {
             filters: None,
             user_location: None,
             search_context_size: None,
+            search_content_types: None,
+            image_settings: None,
         }
     }
 }
@@ -73,9 +85,23 @@ where
 impl crate::models::validation::Validate for BetaWebSearchTool {
     fn validate_into(
         &self,
-        _path: &crate::models::validation::Path<'_>,
-        _errors: &mut Vec<crate::models::validation::ValidationError>,
+        path: &crate::models::validation::Path<'_>,
+        errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
+        if let Some(value0) = &self.search_content_types {
+            crate::models::validation::items(
+                value0.len(),
+                Some(1),
+                None,
+                &path.field("search_content_types"),
+                errors,
+            );
+        }
+        crate::models::validation::Validate::validate_into(
+            &self.image_settings,
+            &path.field("image_settings"),
+            errors,
+        );
     }
 }
 

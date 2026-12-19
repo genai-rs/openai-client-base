@@ -7,6 +7,7 @@ Name | Type | Description | Notes
 **model** | [**models::ModelIdsLive**](ModelIdsLive.md) |  | 
 **safety_identifier** | Option<**String**> | A stable identifier for your end user, used for safety monitoring and abuse detection. | [optional]
 **instructions** | Option<**String**> | Frontend instructions for voice, conversation, interruptions, and when to delegate. Start with the [Live prompting guide](https://developers.openai.com/api/docs/guides/live-prompting); put business rules and tool workflows in a separate [backend prompt](https://developers.openai.com/api/docs/guides/live-delegation#start-with-your-existing-backend-prompt). Limited to 16,384 client-supplied tokens. Omitted or blank instructions use server defaults. Immutable after startup. | [optional]
+**speech_eagerness** | Option<[**models::LiveSpeechEagerness**](LiveSpeechEagerness.md)> |  | [optional]
 **audio** | Option<[**models::LiveMediaSessionAudioParam**](LiveMediaSessionAudioParam.md)> |  | [optional]
 **delegation** | Option<[**models::Delegation**](Delegation.md)> |  | [optional]
 **triggers** | Option<[**Vec<models::LiveDecisionTriggerInputParam>**](LiveDecisionTriggerInputParam.md)> | At most one Decisions trigger per transcript event type. Triggers run independently of delegation. On update, omit triggers to keep the current configuration, send a list to replace it, or send an empty list to disable triggers. | [optional]

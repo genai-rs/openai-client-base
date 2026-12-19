@@ -1356,6 +1356,7 @@ pub async fn usage_completions(
     api_key_ids: Option<Vec<String>>,
     models: Option<Vec<String>>,
     batch: Option<bool>,
+    api_source: Option<models::PublicUsageApiSource>,
     group_by: Option<Vec<String>>,
     limit: Option<i64>,
     page: Option<&str>,
@@ -1370,6 +1371,7 @@ pub async fn usage_completions(
     let p_query_api_key_ids = api_key_ids;
     let p_query_models = models;
     let p_query_batch = batch;
+    let p_query_api_source = api_source;
     let p_query_group_by = group_by;
     let p_query_limit = limit;
     let p_query_page = page;
@@ -1412,6 +1414,9 @@ pub async fn usage_completions(
     }
     if let Some(ref param_value) = p_query_batch {
         req_builder = req_builder.query(&[("batch", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_api_source {
+        req_builder = req_builder.query(&[("api_source", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_group_by {
         let items: Vec<String> = param_value.iter().map(|p| p.to_string()).collect();
@@ -1515,6 +1520,7 @@ pub async fn usage_completions_response(
     api_key_ids: Option<Vec<String>>,
     models: Option<Vec<String>>,
     batch: Option<bool>,
+    api_source: Option<models::PublicUsageApiSource>,
     group_by: Option<Vec<String>>,
     limit: Option<i64>,
     page: Option<&str>,
@@ -1529,6 +1535,7 @@ pub async fn usage_completions_response(
     let p_query_api_key_ids = api_key_ids;
     let p_query_models = models;
     let p_query_batch = batch;
+    let p_query_api_source = api_source;
     let p_query_group_by = group_by;
     let p_query_limit = limit;
     let p_query_page = page;
@@ -1571,6 +1578,9 @@ pub async fn usage_completions_response(
     }
     if let Some(ref param_value) = p_query_batch {
         req_builder = req_builder.query(&[("batch", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_api_source {
+        req_builder = req_builder.query(&[("api_source", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_group_by {
         let items: Vec<String> = param_value.iter().map(|p| p.to_string()).collect();
@@ -1662,6 +1672,8 @@ pub async fn usage_costs(
     api_key_ids: Option<Vec<String>>,
     line_items: Option<Vec<String>>,
     group_by: Option<Vec<String>>,
+    model_families: Option<models::UsageCostsModelFamiliesParameter>,
+    api_source: Option<models::PublicUsageApiSource>,
     limit: Option<i64>,
     page: Option<&str>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -1674,6 +1686,8 @@ pub async fn usage_costs(
     let p_query_api_key_ids = api_key_ids;
     let p_query_line_items = line_items;
     let p_query_group_by = group_by;
+    let p_query_model_families = model_families;
+    let p_query_api_source = api_source;
     let p_query_limit = limit;
     let p_query_page = page;
 
@@ -1712,6 +1726,13 @@ pub async fn usage_costs(
         for item in items {
             req_builder = req_builder.query(&[("group_by", item)]);
         }
+    }
+    if let Some(ref param_value) = p_query_model_families {
+        // a union's Display: a scalar variant as its plain text, any other as its JSON
+        req_builder = req_builder.query(&[("model_families", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_api_source {
+        req_builder = req_builder.query(&[("api_source", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_limit {
         req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
@@ -1810,6 +1831,8 @@ pub async fn usage_costs_response(
     api_key_ids: Option<Vec<String>>,
     line_items: Option<Vec<String>>,
     group_by: Option<Vec<String>>,
+    model_families: Option<models::UsageCostsModelFamiliesParameter>,
+    api_source: Option<models::PublicUsageApiSource>,
     limit: Option<i64>,
     page: Option<&str>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
@@ -1822,6 +1845,8 @@ pub async fn usage_costs_response(
     let p_query_api_key_ids = api_key_ids;
     let p_query_line_items = line_items;
     let p_query_group_by = group_by;
+    let p_query_model_families = model_families;
+    let p_query_api_source = api_source;
     let p_query_limit = limit;
     let p_query_page = page;
 
@@ -1860,6 +1885,13 @@ pub async fn usage_costs_response(
         for item in items {
             req_builder = req_builder.query(&[("group_by", item)]);
         }
+    }
+    if let Some(ref param_value) = p_query_model_families {
+        // a union's Display: a scalar variant as its plain text, any other as its JSON
+        req_builder = req_builder.query(&[("model_families", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_api_source {
+        req_builder = req_builder.query(&[("api_source", &param_value.to_string())]);
     }
     if let Some(ref param_value) = p_query_limit {
         req_builder = req_builder.query(&[("limit", &param_value.to_string())]);

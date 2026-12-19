@@ -23,7 +23,7 @@ pub struct BetaCompactResponseMethodPublicBody {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub input: Option<Option<models::BetaCompactResponseMethodPublicBodyInput>>,
+    pub input: Option<Option<models::BetaInputParam>>,
     /// The unique ID of the previous response to the model. Use this to create multi-turn conversations. Learn more about [conversation state](https://developers.openai.com/api/docs/guides/conversation-state). Cannot be used in conjunction with `conversation`.
     #[serde(
         rename = "previous_response_id",
@@ -50,6 +50,21 @@ pub struct BetaCompactResponseMethodPublicBody {
         skip_serializing_if = "Option::is_none"
     )]
     pub safety_identifier: Option<Option<String>>,
+    /// A list of tools that the model may call while generating the response.
+    #[serde(
+        rename = "tools",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub tools: Option<Option<Vec<models::BetaTool>>>,
+    #[serde(
+        rename = "reasoning",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub reasoning: Option<Option<models::BetaReasoning>>,
     #[serde(rename = "image", skip_serializing_if = "Option::is_none")]
     pub image: Option<models::BetaImageOptionsParam>,
     /// A key to use when reading from or writing to the prompt cache.
@@ -93,6 +108,8 @@ impl BetaCompactResponseMethodPublicBody {
             previous_response_id: None,
             instructions: None,
             safety_identifier: None,
+            tools: None,
+            reasoning: None,
             image: None,
             prompt_cache_key: None,
             prompt_cache_retention: None,
@@ -134,6 +151,11 @@ impl crate::models::validation::Validate for BetaCompactResponseMethodPublicBody
                 errors,
             );
         }
+        crate::models::validation::Validate::validate_into(
+            &self.tools,
+            &path.field("tools"),
+            errors,
+        );
         if let Some(Some(value0)) = &self.prompt_cache_key {
             crate::models::validation::length(
                 value0,

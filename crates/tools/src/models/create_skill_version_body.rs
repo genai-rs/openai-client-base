@@ -12,6 +12,7 @@ use crate::models;
 use serde::{Deserialize, Serialize};
 
 /// CreateSkillVersionBody : Uploads a new immutable version of a skill.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = create_skill_version_body_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateSkillVersionBody {

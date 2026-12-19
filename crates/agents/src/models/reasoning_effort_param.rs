@@ -10,8 +10,8 @@
 
 use serde::{Deserialize, Serialize};
 
-/// ReasoningEffortParam : The amount of reasoning effort the model should use.
-/// The amount of reasoning effort the model should use.
+/// ReasoningEffortParam : The amount of reasoning effort the model should use. Use `persistent` on supported models in V2 sessions to keep working without a fixed reasoning budget. This mode does not set a deadline.
+/// The amount of reasoning effort the model should use. Use `persistent` on supported models in V2 sessions to keep working without a fixed reasoning budget. This mode does not set a deadline.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum ReasoningEffortParam {
     #[serde(rename = "none")]
@@ -28,6 +28,8 @@ pub enum ReasoningEffortParam {
     Xhigh,
     #[serde(rename = "max")]
     Max,
+    #[serde(rename = "persistent")]
+    Persistent,
 }
 
 impl std::fmt::Display for ReasoningEffortParam {
@@ -40,6 +42,7 @@ impl std::fmt::Display for ReasoningEffortParam {
             Self::High => write!(f, "high"),
             Self::Xhigh => write!(f, "xhigh"),
             Self::Max => write!(f, "max"),
+            Self::Persistent => write!(f, "persistent"),
         }
     }
 }
@@ -65,6 +68,7 @@ impl ::std::str::FromStr for ReasoningEffortParam {
             "high" => Ok(Self::High),
             "xhigh" => Ok(Self::Xhigh),
             "max" => Ok(Self::Max),
+            "persistent" => Ok(Self::Persistent),
             _ => Err(crate::models::ParseEnumError::new(
                 "ReasoningEffortParam",
                 value,

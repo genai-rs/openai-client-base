@@ -14,15 +14,15 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = create_conversation_items_request_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateConversationItemsRequest {
-    /// The items to add to the conversation. You may add up to 20 items at a time.
+    /// The items to add to the conversation. You may add up to 20 items at a time. Function and custom tool outputs cannot include audio here. To save a tool result with audio, pass the conversation ID to `POST /v1/responses`.
     ///
     /// Validation: `maxItems: 20`.
     #[serde(rename = "items")]
-    pub items: Vec<models::InputItem>,
+    pub items: Vec<models::ConversationInputItem>,
 }
 
 impl CreateConversationItemsRequest {
-    pub fn new(items: Vec<models::InputItem>) -> CreateConversationItemsRequest {
+    pub fn new(items: Vec<models::ConversationInputItem>) -> CreateConversationItemsRequest {
         CreateConversationItemsRequest { items }
     }
 }

@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**outcome** | Option<[**models::SessionOutcomeResource**](SessionOutcomeResource.md)> | The outcome configured by input events, if any. | [optional]
 **access_programs** | Option<[**models::AccessProgramsResource**](AccessProgramsResource.md)> |  | [optional]
 **prompt_cache_options** | Option<[**models::PromptCacheOptionsResource**](PromptCacheOptionsResource.md)> | Default prompt cache lifetime for turns in this session, when configured. | [optional]
 **review** | Option<[**models::SessionReviewResource**](SessionReviewResource.md)> |  | [optional]
@@ -13,6 +14,7 @@ Name | Type | Description | Notes
 **object** | **Object** | The object type. Always `agent.session`.  Defaults to `\"agent.session\"`. (enum: agent.session) | 
 **created_at** | **i64** | The Unix timestamp, in seconds, when the session was created. | 
 **last_active_at** | **i64** | The Unix timestamp, in seconds, when the session was last active. | 
+**expires_after** | Option<[**models::SessionExpirationResource**](SessionExpirationResource.md)> | Inactivity timeout, or null if the session does not expire. | [optional]
 **status** | [**models::SessionStatusResource**](SessionStatusResource.md) |  | 
 **required_actions** | [**Vec<models::SessionRequiredActionResource>**](SessionRequiredActionResource.md) | Actions that must be completed before the session can continue. | 
 **error** | Option<**String**> | The error that caused the session to fail, if any. | 

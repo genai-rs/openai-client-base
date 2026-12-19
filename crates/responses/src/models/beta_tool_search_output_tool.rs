@@ -25,7 +25,6 @@ pub enum BetaToolSearchOutputTool {
     BetaCodeInterpreterTool(models::BetaCodeInterpreterTool),
     BetaProgrammaticToolCallingParam(models::BetaProgrammaticToolCallingParam),
     BetaImageGenTool(models::BetaImageGenTool),
-    BetaLocalShellToolParam(models::BetaLocalShellToolParam),
     BetaFunctionShellToolParam(models::BetaFunctionShellToolParam),
     BetaCustomToolParam(models::BetaCustomToolParam),
     BetaToolSearchOutputNamespaceToolParam(models::BetaToolSearchOutputNamespaceToolParam),
@@ -84,8 +83,6 @@ impl BetaToolSearchOutputTool {
             Tag::Value("image_generation") => {
                 dispatch::decode(value, UNION, "BetaImageGenTool").map(Self::BetaImageGenTool)
             }
-            Tag::Value("local_shell") => dispatch::decode(value, UNION, "BetaLocalShellToolParam")
-                .map(Self::BetaLocalShellToolParam),
             Tag::Value("shell") => dispatch::decode(value, UNION, "BetaFunctionShellToolParam")
                 .map(Self::BetaFunctionShellToolParam),
             Tag::Value("custom") => {
@@ -149,10 +146,6 @@ impl std::fmt::Display for BetaToolSearchOutputTool {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::BetaLocalShellToolParam(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
             Self::BetaFunctionShellToolParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -191,6 +184,9 @@ impl crate::models::validation::Validate for BetaToolSearchOutputTool {
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
         match self {
+            Self::BetaWebSearchTool(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::BetaMcpTool(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }

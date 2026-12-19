@@ -70,6 +70,12 @@ pub struct LiveResponsesDelegationSettingsInputParam {
         skip_serializing_if = "Option::is_none"
     )]
     pub parallel_tool_calls: Option<Option<bool>>,
+    /// Whether to include audio from the most recent user turn alongside the transcript in each delegated request. Requires a Responses model that supports audio input. Set only at session creation. Defaults to false.
+    #[serde(
+        rename = "include_input_audio",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub include_input_audio: Option<bool>,
 }
 
 impl LiveResponsesDelegationSettingsInputParam {
@@ -85,6 +91,7 @@ impl LiveResponsesDelegationSettingsInputParam {
             tools: None,
             tool_choice: None,
             parallel_tool_calls: None,
+            include_input_audio: None,
         }
     }
 }

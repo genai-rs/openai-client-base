@@ -11,6 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
+/// RealtimeSessionCreateRequestGaAudioInput : Leave turn detection at its default for automatic replies. The example uses manual turns for live transcription. Send `input_audio_buffer.commit` after each turn, then `response.create` to trigger a reply.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = realtime_session_create_request_ga_audio_input_builder, finish_fn(vis = "", name = build_internal))]
 pub struct RealtimeSessionCreateRequestGaAudioInput {
@@ -36,6 +37,7 @@ pub struct RealtimeSessionCreateRequestGaAudioInput {
 }
 
 impl RealtimeSessionCreateRequestGaAudioInput {
+    /// Leave turn detection at its default for automatic replies. The example uses manual turns for live transcription. Send `input_audio_buffer.commit` after each turn, then `response.create` to trigger a reply.
     pub fn new() -> RealtimeSessionCreateRequestGaAudioInput {
         RealtimeSessionCreateRequestGaAudioInput {
             format: None,

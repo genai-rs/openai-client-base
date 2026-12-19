@@ -19,6 +19,9 @@ pub enum BetaResponsesClientEvent {
     BetaResponsesClientEventResponseCreate(models::BetaResponsesClientEventResponseCreate),
     BetaResponseSteerEvent(models::BetaResponseSteerEvent),
     BetaResponseInjectEvent(models::BetaResponseInjectEvent),
+    BetaResponseContentPartBufferCreateEvent(models::BetaResponseContentPartBufferCreateEvent),
+    BetaResponseContentPartBufferAppendEvent(models::BetaResponseContentPartBufferAppendEvent),
+    BetaResponseContentPartBufferDeleteEvent(models::BetaResponseContentPartBufferDeleteEvent),
 }
 
 impl<'de> Deserialize<'de> for BetaResponsesClientEvent {
@@ -51,6 +54,18 @@ impl BetaResponsesClientEvent {
                 dispatch::decode(value, UNION, "BetaResponseInjectEvent")
                     .map(Self::BetaResponseInjectEvent)
             }
+            Tag::Value("content_part_buffer.create") => {
+                dispatch::decode(value, UNION, "BetaResponseContentPartBufferCreateEvent")
+                    .map(Self::BetaResponseContentPartBufferCreateEvent)
+            }
+            Tag::Value("content_part_buffer.append") => {
+                dispatch::decode(value, UNION, "BetaResponseContentPartBufferAppendEvent")
+                    .map(Self::BetaResponseContentPartBufferAppendEvent)
+            }
+            Tag::Value("content_part_buffer.delete") => {
+                dispatch::decode(value, UNION, "BetaResponseContentPartBufferDeleteEvent")
+                    .map(Self::BetaResponseContentPartBufferDeleteEvent)
+            }
             Tag::Value(other) => Err(dispatch::unknown_tag(UNION, TAG, other)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -75,6 +90,24 @@ impl std::fmt::Display for BetaResponsesClientEvent {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::BetaResponseContentPartBufferCreateEvent(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
+            Self::BetaResponseContentPartBufferAppendEvent(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
+            Self::BetaResponseContentPartBufferDeleteEvent(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
         }
     }
 }
@@ -93,6 +126,15 @@ impl crate::models::validation::Validate for BetaResponsesClientEvent {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::BetaResponseInjectEvent(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaResponseContentPartBufferCreateEvent(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaResponseContentPartBufferAppendEvent(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaResponseContentPartBufferDeleteEvent(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
         }

@@ -27,8 +27,10 @@
 | AgentEnvironmentFailed | agent.environment.failed |
 | AgentEnvironmentSuspended | agent.environment.suspended |
 | AgentEnvironmentExpired | agent.environment.expired |
+| AgentFleetFinished | agent.fleet.finished |
 | AgentSessionCreated | agent.session.created |
 | AgentSessionActionRequired | agent.session.action_required |
+| AgentSessionAsyncActionRequested | agent.session.async_action_requested |
 | AgentSessionInProgress | agent.session.in_progress |
 | AgentSessionIdle | agent.session.idle |
 | AgentSessionFailed | agent.session.failed |

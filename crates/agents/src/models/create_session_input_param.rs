@@ -17,15 +17,15 @@ use serde::{Deserialize, Serialize};
 #[serde(untagged)]
 pub enum CreateSessionInputParam {
     Text(String),
-    ArrayOfInputMessageParams(Vec<models::InputMessageParam>),
+    ArrayOfCreateSessionItemParams(Vec<models::CreateSessionItemParam>),
 }
 
 impl CreateSessionInputParam {
     pub fn new_text(text: String) -> Self {
         Self::Text(text)
     }
-    pub fn new_arrayofinputmessageparams(items: Vec<models::InputMessageParam>) -> Self {
-        Self::ArrayOfInputMessageParams(items)
+    pub fn new_arrayofcreatesessionitemparams(items: Vec<models::CreateSessionItemParam>) -> Self {
+        Self::ArrayOfCreateSessionItemParams(items)
     }
 }
 
@@ -45,7 +45,7 @@ impl std::fmt::Display for CreateSessionInputParam {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Text(value) => write!(f, "{}", value),
-            Self::ArrayOfInputMessageParams(value) => match serde_json::to_string(value) {
+            Self::ArrayOfCreateSessionItemParams(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -63,7 +63,7 @@ impl crate::models::validation::Validate for CreateSessionInputParam {
             Self::Text(value) => {
                 crate::models::validation::length(value, Some(1), Some(1048576), path, errors);
             }
-            Self::ArrayOfInputMessageParams(value) => {
+            Self::ArrayOfCreateSessionItemParams(value) => {
                 crate::models::validation::items(value.len(), Some(0), Some(16384), path, errors);
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }

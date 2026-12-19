@@ -33,8 +33,6 @@ pub enum ConversationItem {
     ProgramOutput(models::ProgramOutput),
     CompactionBody(models::CompactionBody),
     CodeInterpreterToolCall(models::CodeInterpreterToolCall),
-    LocalShellToolCall(models::LocalShellToolCall),
-    LocalShellToolCallOutput(models::LocalShellToolCallOutput),
     FunctionShellCall(models::FunctionShellCall),
     FunctionShellCallOutput(models::FunctionShellCallOutput),
     ApplyPatchToolCall(models::ApplyPatchToolCall),
@@ -118,13 +116,6 @@ impl ConversationItem {
             Tag::Value("code_interpreter_call") => {
                 dispatch::decode(value, UNION, "CodeInterpreterToolCall")
                     .map(Self::CodeInterpreterToolCall)
-            }
-            Tag::Value("local_shell_call") => {
-                dispatch::decode(value, UNION, "LocalShellToolCall").map(Self::LocalShellToolCall)
-            }
-            Tag::Value("local_shell_call_output") => {
-                dispatch::decode(value, UNION, "LocalShellToolCallOutput")
-                    .map(Self::LocalShellToolCallOutput)
             }
             Tag::Value("shell_call") => {
                 dispatch::decode(value, UNION, "FunctionShellCall").map(Self::FunctionShellCall)
@@ -238,14 +229,6 @@ impl std::fmt::Display for ConversationItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::LocalShellToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::LocalShellToolCallOutput(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
             Self::FunctionShellCall(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -308,6 +291,9 @@ impl crate::models::validation::Validate for ConversationItem {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::AdditionalTools(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ResponseConfigurationUpdate(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::CustomToolCallOutput(value) => {

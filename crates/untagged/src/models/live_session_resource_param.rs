@@ -35,6 +35,8 @@ pub struct LiveSessionResourceParam {
         skip_serializing_if = "Option::is_none"
     )]
     pub instructions: Option<Option<String>>,
+    #[serde(rename = "speech_eagerness")]
+    pub speech_eagerness: models::LiveSpeechEagerness,
     /// Ordered text-only history supplied before startup. Supports developer, user, and assistant messages with one text part each; at most 128 messages and a configured rendered-token limit (8,192 by default).
     ///
     /// Validation: `maxItems: 128`.
@@ -74,6 +76,7 @@ impl LiveSessionResourceParam {
     /// The resolved Live session configuration and server-assigned session metadata.
     pub fn new(
         model: models::ModelIdsLive,
+        speech_eagerness: models::LiveSpeechEagerness,
         id: String,
         expires_at: i64,
         status: Status,
@@ -82,6 +85,7 @@ impl LiveSessionResourceParam {
             model,
             safety_identifier: None,
             instructions: None,
+            speech_eagerness,
             input: None,
             audio: None,
             delegation: None,
@@ -98,6 +102,7 @@ impl LiveSessionResourceParam {
 impl<S: live_session_resource_param_builder::State> LiveSessionResourceParamBuilder<S>
 where
     S::Model: live_session_resource_param_builder::IsSet,
+    S::SpeechEagerness: live_session_resource_param_builder::IsSet,
     S::Id: live_session_resource_param_builder::IsSet,
     S::ExpiresAt: live_session_resource_param_builder::IsSet,
     S::Status: live_session_resource_param_builder::IsSet,

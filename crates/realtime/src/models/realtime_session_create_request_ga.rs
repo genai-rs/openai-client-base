@@ -29,7 +29,7 @@ pub struct RealtimeSessionCreateRequestGa {
     pub instructions: Option<String>,
     #[serde(rename = "audio", skip_serializing_if = "Option::is_none")]
     pub audio: Option<models::RealtimeSessionCreateRequestGaAudio>,
-    /// Additional fields to include in server outputs.  `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
+    /// Additional fields to include in server outputs.  `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription on supported models. Omit this option with `gpt-live-transcribe`.
     #[serde(rename = "include", skip_serializing_if = "Option::is_none")]
     pub include: Option<Vec<Include>>,
     #[serde(
@@ -44,7 +44,7 @@ pub struct RealtimeSessionCreateRequestGa {
     pub tools: Option<Vec<models::RealtimeSessionCreateRequestGaToolsInner>>,
     #[serde(rename = "tool_choice", skip_serializing_if = "Option::is_none")]
     pub tool_choice: Option<models::RealtimeSessionCreateRequestGaToolChoice>,
-    /// Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as `gpt-realtime-2`.
+    /// Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as `gpt-realtime-2.1`.
     #[serde(
         rename = "parallel_tool_calls",
         skip_serializing_if = "Option::is_none"
@@ -138,7 +138,7 @@ pub enum OutputModalities {
     Audio,
 }
 
-/// Additional fields to include in server outputs.  `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
+/// Additional fields to include in server outputs.  `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription on supported models. Omit this option with `gpt-live-transcribe`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Include {
     #[serde(rename = "item.input_audio_transcription.logprobs")]

@@ -9,6 +9,7 @@ Method | HTTP request | Description
 [**agent_environment_ready_post**](OpenAiClientBaseWebhooksApi.md#agent_environment_ready_post) | **POST** /agent_environment_ready | 
 [**agent_environment_suspended_post**](OpenAiClientBaseWebhooksApi.md#agent_environment_suspended_post) | **POST** /agent_environment_suspended | 
 [**agent_session_action_required_post**](OpenAiClientBaseWebhooksApi.md#agent_session_action_required_post) | **POST** /agent_session_action_required | 
+[**agent_session_async_action_requested_post**](OpenAiClientBaseWebhooksApi.md#agent_session_async_action_requested_post) | **POST** /agent_session_async_action_requested | 
 [**agent_session_created_post**](OpenAiClientBaseWebhooksApi.md#agent_session_created_post) | **POST** /agent_session_created | 
 [**agent_session_failed_post**](OpenAiClientBaseWebhooksApi.md#agent_session_failed_post) | **POST** /agent_session_failed | 
 [**agent_session_idle_post**](OpenAiClientBaseWebhooksApi.md#agent_session_idle_post) | **POST** /agent_session_idle | 
@@ -192,6 +193,40 @@ Name | Type | Description  | Required | Notes
 
 ```rust,ignore
 agent_session_action_required_post().configuration(&configuration).options(&options).call().await
+```
+
+### Return type
+
+ (empty response body)
+
+### Authorization
+
+[ApiKeyAuth](../README.md#ApiKeyAuth)
+
+### HTTP request headers
+
+- **Content-Type**: application/json
+- **Accept**: Not defined
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+
+## agent_session_async_action_requested_post
+
+> agent_session_async_action_requested_post(webhook_agent_session_async_action_requested, options)
+
+
+Sent when an agent requests an asynchronous action. The session continues running. For a function call, use the turn and call IDs in `data.requested_action` to retrieve the function name and arguments. 
+
+### Parameters
+
+Name | Type | Description  | Required | Notes
+------------- | ------------- | ------------- | ------------- | -------------
+**webhook_agent_session_async_action_requested** | Option<[**WebhookAgentSessionAsyncActionRequested**](WebhookAgentSessionAsyncActionRequested.md)> | The event payload sent by the API. |  |
+**options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
+
+```rust,ignore
+agent_session_async_action_requested_post().configuration(&configuration).options(&options).call().await
 ```
 
 ### Return type

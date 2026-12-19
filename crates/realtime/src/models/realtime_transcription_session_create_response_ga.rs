@@ -32,7 +32,7 @@ pub struct RealtimeTranscriptionSessionCreateResponseGa {
         with = "super::unix_time::option"
     )]
     pub expires_at: Option<jiff::Timestamp>,
-    /// Additional fields to include in server outputs. - `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
+    /// Additional fields to include in server outputs. - `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription on supported models. Omit this option with `gpt-live-transcribe`.
     #[serde(
         rename = "include",
         default,
@@ -100,7 +100,7 @@ pub enum Type {
     Unknown,
 }
 
-/// Additional fields to include in server outputs. - `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription.
+/// Additional fields to include in server outputs. - `item.input_audio_transcription.logprobs`: Include logprobs for input audio transcription on supported models. Omit this option with `gpt-live-transcribe`.
 #[derive(Clone, Copy, Debug, Eq, PartialEq, Ord, PartialOrd, Hash, Serialize, Deserialize)]
 pub enum Include {
     #[serde(rename = "item.input_audio_transcription.logprobs")]

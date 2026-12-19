@@ -10,7 +10,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// RealtimeTranscriptionSessionCreateResponseTurnDetection : Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect the start and end of speech based on audio volume and respond at the end of user speech.
+/// RealtimeTranscriptionSessionCreateResponseTurnDetection : This field is `null` when voice activity detection (VAD) is disabled. Server VAD detects when speech starts and stops based on audio volume.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = realtime_transcription_session_create_response_turn_detection_builder, finish_fn(vis = "", name = build_internal))]
 pub struct RealtimeTranscriptionSessionCreateResponseTurnDetection {
@@ -32,7 +32,7 @@ pub struct RealtimeTranscriptionSessionCreateResponseTurnDetection {
 }
 
 impl RealtimeTranscriptionSessionCreateResponseTurnDetection {
-    /// Configuration for turn detection. Can be set to `null` to turn off. Server VAD means that the model will detect the start and end of speech based on audio volume and respond at the end of user speech.
+    /// This field is `null` when voice activity detection (VAD) is disabled. Server VAD detects when speech starts and stops based on audio volume.
     pub fn new() -> RealtimeTranscriptionSessionCreateResponseTurnDetection {
         RealtimeTranscriptionSessionCreateResponseTurnDetection {
             r#type: None,

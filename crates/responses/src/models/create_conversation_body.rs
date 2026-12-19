@@ -41,7 +41,7 @@ pub struct CreateConversationBody {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub items: Option<Option<Vec<models::InputItem>>>,
+    pub items: Option<Option<Vec<models::ConversationInputItem>>>,
 }
 
 impl CreateConversationBody {

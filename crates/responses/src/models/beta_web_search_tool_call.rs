@@ -33,6 +33,13 @@ pub struct BetaWebSearchToolCall {
     pub status: models::BetaWebSearchCallStatus,
     #[serde(rename = "action", skip_serializing_if = "Option::is_none")]
     pub action: Option<models::BetaWebSearchToolCallAction>,
+    #[serde(
+        rename = "results",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub results: Option<Option<Vec<models::BetaWebSearchResult>>>,
 }
 
 impl BetaWebSearchToolCall {
@@ -48,6 +55,7 @@ impl BetaWebSearchToolCall {
             r#type,
             status,
             action: None,
+            results: None,
         }
     }
 }
@@ -79,16 +87,12 @@ impl crate::models::validation::Validate for BetaWebSearchToolCall {
 pub enum Type {
     #[serde(rename = "web_search_call")]
     WebSearchCall,
-    /// A value this client does not know. It is not kept: this serializes as `"unknown"`, which the API does not list.
-    #[serde(rename = "unknown", other)]
-    Unknown,
 }
 
 impl ::std::fmt::Display for Type {
     fn fmt(&self, f: &mut ::std::fmt::Formatter<'_>) -> ::std::fmt::Result {
         f.write_str(match self {
             Self::WebSearchCall => "web_search_call",
-            Self::Unknown => "unknown",
         })
     }
 }

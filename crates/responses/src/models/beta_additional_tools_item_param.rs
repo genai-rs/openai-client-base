@@ -37,14 +37,14 @@ pub struct BetaAdditionalToolsItemParam {
     pub role: Role,
     /// A list of additional tools made available at this item.
     #[serde(rename = "tools")]
-    pub tools: Vec<models::BetaTool>,
+    pub tools: Vec<models::BetaReplayTool>,
 }
 
 impl BetaAdditionalToolsItemParam {
     pub fn new(
         r#type: Type,
         role: Role,
-        tools: Vec<models::BetaTool>,
+        tools: Vec<models::BetaReplayTool>,
     ) -> BetaAdditionalToolsItemParam {
         BetaAdditionalToolsItemParam {
             agent: None,

@@ -87,7 +87,7 @@ create_chat_completion_stream().configuration(&configuration).create_chat_comple
 > models::ChatCompletionDeleted delete_chat_completion(completion_id, options)
 Delete chat completion
 
-Delete a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` can be deleted. 
+Delete a stored chat completion. 
 
 ### Parameters
 
@@ -121,7 +121,7 @@ delete_chat_completion().configuration(&configuration).completion_id(..).options
 > models::CreateChatCompletionResponse get_chat_completion(completion_id, options)
 Get chat completion
 
-Get a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` will be returned. 
+Get a chat completion stored with `store: true` or by default through your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions). 
 
 ### Parameters
 
@@ -155,7 +155,7 @@ get_chat_completion().configuration(&configuration).completion_id(..).options(&o
 > models::ChatCompletionMessageList get_chat_completion_messages(completion_id, after, limit, order, options)
 Get chat messages
 
-Get the messages in a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` will be returned. 
+Get the messages in a stored chat completion. 
 
 ### Parameters
 
@@ -192,7 +192,7 @@ get_chat_completion_messages().configuration(&configuration).completion_id(..).o
 > models::ChatCompletionList list_chat_completions(model, metadata, after, limit, order, options)
 List Chat Completions
 
-List stored Chat Completions. Only Chat Completions that have been stored with the `store` parameter set to `true` will be returned. 
+List chat completions stored with `store: true` or by default through your project's [API call logging setting](https://developers.openai.com/api/docs/guides/your-data#v1chatcompletions). 
 
 ### Parameters
 
@@ -230,7 +230,7 @@ list_chat_completions().configuration(&configuration).options(&options).call().a
 > models::CreateChatCompletionResponse update_chat_completion(completion_id, update_chat_completion_request, options)
 Update chat completion
 
-Modify a stored chat completion. Only Chat Completions that have been created with the `store` parameter set to `true` can be modified. Currently, the only supported modification is to update the `metadata` field. 
+Update the `metadata` field of a stored chat completion. This is the only field you can modify. 
 
 ### Parameters
 

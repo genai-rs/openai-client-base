@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TokenCountsBodyInput : Text, image, or file inputs to the model, used to generate a response
+/// TokenCountsBodyInput : The input items to count.
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -19,15 +19,15 @@ pub enum TokenCountsBodyInput {
     /// A text input to the model, equivalent to a text input with the `user` role.
     Text(String),
     /// A list of one or many input items to the model, containing different content types.
-    ArrayOfInputItems(Vec<models::InputItem>),
+    ArrayOfItems(Vec<models::TokenCountsBodyInputOneOfInner>),
 }
 
 impl TokenCountsBodyInput {
     pub fn new_text(text: String) -> Self {
         Self::Text(text)
     }
-    pub fn new_arrayofinputitems(items: Vec<models::InputItem>) -> Self {
-        Self::ArrayOfInputItems(items)
+    pub fn new_arrayofitems(items: Vec<models::TokenCountsBodyInputOneOfInner>) -> Self {
+        Self::ArrayOfItems(items)
     }
 }
 
@@ -47,7 +47,7 @@ impl std::fmt::Display for TokenCountsBodyInput {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::Text(value) => write!(f, "{}", value),
-            Self::ArrayOfInputItems(value) => match serde_json::to_string(value) {
+            Self::ArrayOfItems(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -65,7 +65,7 @@ impl crate::models::validation::Validate for TokenCountsBodyInput {
             Self::Text(value) => {
                 crate::models::validation::length(value, None, Some(10485760), path, errors);
             }
-            Self::ArrayOfInputItems(value) => {
+            Self::ArrayOfItems(value) => {
                 crate::models::validation::items(value.len(), None, Some(131072), path, errors);
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }

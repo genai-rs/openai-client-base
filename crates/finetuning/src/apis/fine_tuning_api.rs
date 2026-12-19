@@ -139,7 +139,8 @@ pub enum ValidateGraderError {
     UnknownValue(serde_json::Value),
 }
 
-/// Immediately cancel a fine-tune job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Immediately cancel a fine-tune job.
+#[deprecated]
 #[bon::builder(state_mod = cancel_fine_tuning_job_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn cancel_fine_tuning_job(
     configuration: &configuration::Configuration,
@@ -231,12 +232,13 @@ where
     }
 }
 
-/// Immediately cancel a fine-tune job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Immediately cancel a fine-tune job.
 ///
 /// Sends the same request as [`cancel_fine_tuning_job`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::FineTuningJob` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = cancel_fine_tuning_job_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn cancel_fine_tuning_job_response(
     configuration: &configuration::Configuration,
@@ -322,7 +324,8 @@ where
     }
 }
 
-/// **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  This enables organization owners to share fine-tuned models with other projects in their organization.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  This enables organization owners to share fine-tuned models with other projects in their organization.
+#[deprecated]
 #[bon::builder(state_mod = create_fine_tuning_checkpoint_permission_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_fine_tuning_checkpoint_permission(
     configuration: &configuration::Configuration,
@@ -429,12 +432,13 @@ where
     }
 }
 
-/// **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  This enables organization owners to share fine-tuned models with other projects in their organization.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** Calling this endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  This enables organization owners to share fine-tuned models with other projects in their organization.
 ///
 /// Sends the same request as [`create_fine_tuning_checkpoint_permission`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListFineTuningCheckpointPermissionResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = create_fine_tuning_checkpoint_permission_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_fine_tuning_checkpoint_permission_response(
     configuration: &configuration::Configuration,
@@ -532,7 +536,8 @@ where
     }
 }
 
-/// Creates a fine-tuning job which begins the process of creating a new model from a given dataset.  Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Creates a fine-tuning job which begins the process of creating a new model from a given dataset.  Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+#[deprecated]
 #[bon::builder(state_mod = create_fine_tuning_job_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_fine_tuning_job(
     configuration: &configuration::Configuration,
@@ -618,12 +623,13 @@ where
     }
 }
 
-/// Creates a fine-tuning job which begins the process of creating a new model from a given dataset.  Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Creates a fine-tuning job which begins the process of creating a new model from a given dataset.  Response includes details of the enqueued job including job status and the name of the fine-tuned models once complete.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
 ///
 /// Sends the same request as [`create_fine_tuning_job`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::FineTuningJob` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = create_fine_tuning_job_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_fine_tuning_job_response(
     configuration: &configuration::Configuration,
@@ -703,7 +709,8 @@ where
     }
 }
 
-/// **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.
+#[deprecated]
 #[bon::builder(state_mod = delete_fine_tuning_checkpoint_permission_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_fine_tuning_checkpoint_permission(
     configuration: &configuration::Configuration,
@@ -808,12 +815,13 @@ where
     }
 }
 
-/// **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to delete a permission for a fine-tuned model checkpoint.
 ///
 /// Sends the same request as [`delete_fine_tuning_checkpoint_permission`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::DeleteFineTuningCheckpointPermissionResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = delete_fine_tuning_checkpoint_permission_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_fine_tuning_checkpoint_permission_response(
     configuration: &configuration::Configuration,
@@ -909,7 +917,8 @@ where
     }
 }
 
-/// **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
+#[deprecated]
 #[bon::builder(state_mod = list_fine_tuning_checkpoint_permissions_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_fine_tuning_checkpoint_permissions(
     configuration: &configuration::Configuration,
@@ -1027,12 +1036,13 @@ where
     }
 }
 
-/// **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  **NOTE:** This endpoint requires an [admin API key](https://developers.openai.com/api/reference/resources/admin/subresources/organization/subresources/admin_api_keys).  Organization owners can use this endpoint to view all permissions for a fine-tuned model checkpoint.
 ///
 /// Sends the same request as [`list_fine_tuning_checkpoint_permissions`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListFineTuningCheckpointPermissionResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = list_fine_tuning_checkpoint_permissions_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_fine_tuning_checkpoint_permissions_response(
     configuration: &configuration::Configuration,
@@ -1141,7 +1151,8 @@ where
     }
 }
 
-/// Get status updates for a fine-tuning job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Get status updates for a fine-tuning job.
+#[deprecated]
 #[bon::builder(state_mod = list_fine_tuning_events_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_fine_tuning_events(
     configuration: &configuration::Configuration,
@@ -1245,12 +1256,13 @@ where
     }
 }
 
-/// Get status updates for a fine-tuning job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Get status updates for a fine-tuning job.
 ///
 /// Sends the same request as [`list_fine_tuning_events`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListFineTuningJobEventsResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = list_fine_tuning_events_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_fine_tuning_events_response(
     configuration: &configuration::Configuration,
@@ -1352,7 +1364,8 @@ where
     }
 }
 
-/// List checkpoints for a fine-tuning job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  List checkpoints for a fine-tuning job.
+#[deprecated]
 #[bon::builder(state_mod = list_fine_tuning_job_checkpoints_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_fine_tuning_job_checkpoints(
     configuration: &configuration::Configuration,
@@ -1461,12 +1474,13 @@ where
     }
 }
 
-/// List checkpoints for a fine-tuning job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  List checkpoints for a fine-tuning job.
 ///
 /// Sends the same request as [`list_fine_tuning_job_checkpoints`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListFineTuningJobCheckpointsResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = list_fine_tuning_job_checkpoints_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_fine_tuning_job_checkpoints_response(
     configuration: &configuration::Configuration,
@@ -1568,7 +1582,8 @@ where
     }
 }
 
-/// List your organization's fine-tuning jobs
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  List your organization's fine-tuning jobs
+#[deprecated]
 #[bon::builder(state_mod = list_paginated_fine_tuning_jobs_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_paginated_fine_tuning_jobs(
     configuration: &configuration::Configuration,
@@ -1672,12 +1687,13 @@ where
     }
 }
 
-/// List your organization's fine-tuning jobs
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  List your organization's fine-tuning jobs
 ///
 /// Sends the same request as [`list_paginated_fine_tuning_jobs`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListPaginatedFineTuningJobsResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = list_paginated_fine_tuning_jobs_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_paginated_fine_tuning_jobs_response(
     configuration: &configuration::Configuration,
@@ -1777,7 +1793,8 @@ where
     }
 }
 
-/// Pause a fine-tune job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Pause a fine-tune job.
+#[deprecated]
 #[bon::builder(state_mod = pause_fine_tuning_job_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn pause_fine_tuning_job(
     configuration: &configuration::Configuration,
@@ -1869,12 +1886,13 @@ where
     }
 }
 
-/// Pause a fine-tune job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Pause a fine-tune job.
 ///
 /// Sends the same request as [`pause_fine_tuning_job`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::FineTuningJob` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = pause_fine_tuning_job_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn pause_fine_tuning_job_response(
     configuration: &configuration::Configuration,
@@ -1960,7 +1978,8 @@ where
     }
 }
 
-/// Resume a fine-tune job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Resume a fine-tune job.
+#[deprecated]
 #[bon::builder(state_mod = resume_fine_tuning_job_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn resume_fine_tuning_job(
     configuration: &configuration::Configuration,
@@ -2052,12 +2071,13 @@ where
     }
 }
 
-/// Resume a fine-tune job.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Resume a fine-tune job.
 ///
 /// Sends the same request as [`resume_fine_tuning_job`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::FineTuningJob` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = resume_fine_tuning_job_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn resume_fine_tuning_job_response(
     configuration: &configuration::Configuration,
@@ -2143,7 +2163,8 @@ where
     }
 }
 
-/// Get info about a fine-tuning job.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Get info about a fine-tuning job.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+#[deprecated]
 #[bon::builder(state_mod = retrieve_fine_tuning_job_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn retrieve_fine_tuning_job(
     configuration: &configuration::Configuration,
@@ -2232,12 +2253,13 @@ where
     }
 }
 
-/// Get info about a fine-tuning job.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Get info about a fine-tuning job.  [Learn more about fine-tuning](https://developers.openai.com/api/docs/guides/model-optimization)
 ///
 /// Sends the same request as [`retrieve_fine_tuning_job`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::FineTuningJob` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = retrieve_fine_tuning_job_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn retrieve_fine_tuning_job_response(
     configuration: &configuration::Configuration,
@@ -2320,7 +2342,8 @@ where
     }
 }
 
-/// Run a grader.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Run a grader.
+#[deprecated]
 #[bon::builder(state_mod = run_grader_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn run_grader(
     configuration: &configuration::Configuration,
@@ -2406,12 +2429,13 @@ where
     }
 }
 
-/// Run a grader.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Run a grader.
 ///
 /// Sends the same request as [`run_grader`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunGraderResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = run_grader_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn run_grader_response(
     configuration: &configuration::Configuration,
@@ -2490,7 +2514,8 @@ where
     }
 }
 
-/// Validate a grader.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Validate a grader.
+#[deprecated]
 #[bon::builder(state_mod = validate_grader_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn validate_grader(
     configuration: &configuration::Configuration,
@@ -2579,12 +2604,13 @@ where
     }
 }
 
-/// Validate a grader.
+/// This operation shut down for self-serve fine-tuning on December 15, 2026. Existing fine-tuned models can serve requests until their base model shuts down. See the [fine-tuning deprecation notice](https://developers.openai.com/api/docs/deprecations#update-to-openais-self-serve-fine-tuning).  Validate a grader.
 ///
 /// Sends the same request as [`validate_grader`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ValidateGraderResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = validate_grader_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn validate_grader_response(
     configuration: &configuration::Configuration,

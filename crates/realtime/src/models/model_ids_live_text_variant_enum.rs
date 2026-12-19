@@ -16,6 +16,8 @@ pub enum ModelIdsLiveTextVariantEnum {
     GptLive1,
     #[serde(rename = "gpt-live-1.1")]
     GptLive11,
+    #[serde(rename = "gpt-live-1.2")]
+    GptLive12,
 }
 
 impl std::fmt::Display for ModelIdsLiveTextVariantEnum {
@@ -23,6 +25,7 @@ impl std::fmt::Display for ModelIdsLiveTextVariantEnum {
         match self {
             Self::GptLive1 => write!(f, "gpt-live-1"),
             Self::GptLive11 => write!(f, "gpt-live-1.1"),
+            Self::GptLive12 => write!(f, "gpt-live-1.2"),
         }
     }
 }
@@ -43,6 +46,7 @@ impl ::std::str::FromStr for ModelIdsLiveTextVariantEnum {
         match value {
             "gpt-live-1" => Ok(Self::GptLive1),
             "gpt-live-1.1" => Ok(Self::GptLive11),
+            "gpt-live-1.2" => Ok(Self::GptLive12),
             _ => Err(crate::models::ParseEnumError::new(
                 "ModelIdsLiveTextVariantEnum",
                 value,

@@ -15,6 +15,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = create_agent_params_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateAgentParams {
+    /// The default environment for new sessions. Omit it to choose an environment at session creation.
+    #[serde(
+        rename = "default_environment",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub default_environment: Option<Option<models::AgentEnvironmentParam>>,
     #[serde(rename = "experimental", skip_serializing_if = "Option::is_none")]
     pub experimental: Option<models::ExperimentalConfigParam>,
     /// Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to an empty map.
@@ -108,6 +116,7 @@ impl CreateAgentParams {
     /// Parameters for creating a reusable agent.
     pub fn new(model: String) -> CreateAgentParams {
         CreateAgentParams {
+            default_environment: None,
             experimental: None,
             metadata: None,
             name: None,
@@ -140,6 +149,11 @@ impl crate::models::validation::Validate for CreateAgentParams {
         path: &crate::models::validation::Path<'_>,
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
+        crate::models::validation::Validate::validate_into(
+            &self.default_environment,
+            &path.field("default_environment"),
+            errors,
+        );
         if let Some(Some(value0)) = &self.metadata {
             crate::models::validation::properties(
                 value0.len(),

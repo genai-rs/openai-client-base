@@ -21,7 +21,7 @@ pub struct CreateTranscriptionResponseJson {
     /// The languages detected in the audio. Returned by `gpt-transcribe`. An empty array indicates that no language could be reliably detected.
     #[serde(rename = "languages", skip_serializing_if = "Option::is_none")]
     pub languages: Option<Vec<models::TranscriptionLanguage>>,
-    /// The log probabilities of the tokens in the transcription. Only returned with the models `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` if `logprobs` is added to the `include` array.
+    /// Token log probabilities for the transcription. Returned when `include` contains `logprobs` with `response_format=json` on `gpt-transcribe` or a supported legacy transcription model.
     #[serde(rename = "logprobs", skip_serializing_if = "Option::is_none")]
     pub logprobs: Option<Vec<models::CreateTranscriptionResponseJsonLogprobsInner>>,
     #[serde(rename = "usage", skip_serializing_if = "Option::is_none")]

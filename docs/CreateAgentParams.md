@@ -4,6 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**default_environment** | Option<[**models::AgentEnvironmentParam**](AgentEnvironmentParam.md)> | The default environment for new sessions. Omit it to choose an environment at session creation. | [optional]
 **experimental** | Option<[**models::ExperimentalConfigParam**](ExperimentalConfigParam.md)> |  | [optional]
 **metadata** | Option<**std::collections::HashMap<String, String>**> | Up to 16 string key-value pairs, with keys up to 64 and values up to 512 characters. Omission or null defaults to an empty map. | [optional]
 **name** | Option<**String**> | A human-readable name for the agent. Omission or null leaves the agent unnamed. | [optional]

@@ -935,7 +935,8 @@ impl From<&timvw_rust_runtime::header::HeaderMap> for SubmitToolOuputsToRunError
     }
 }
 
-/// Cancels a run that is `in_progress`.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Cancels a run that is `in_progress`.
+#[deprecated]
 #[bon::builder(state_mod = cancel_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn cancel_run(
     configuration: &configuration::Configuration,
@@ -1025,12 +1026,13 @@ where
     }
 }
 
-/// Cancels a run that is `in_progress`.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Cancels a run that is `in_progress`.
 ///
 /// Sends the same request as [`cancel_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = cancel_run_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn cancel_run_response(
     configuration: &configuration::Configuration,
@@ -1113,7 +1115,7 @@ where
     }
 }
 
-/// Create an assistant with a model and instructions.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create an assistant with a model and instructions.
 #[deprecated]
 #[bon::builder(state_mod = create_assistant_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_assistant(
@@ -1197,7 +1199,7 @@ where
     }
 }
 
-/// Create an assistant with a model and instructions.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create an assistant with a model and instructions.
 ///
 /// Sends the same request as [`create_assistant`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1279,7 +1281,8 @@ where
     }
 }
 
-/// Create a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a message.
+#[deprecated]
 #[bon::builder(state_mod = create_message_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_message(
     configuration: &configuration::Configuration,
@@ -1369,12 +1372,13 @@ where
     }
 }
 
-/// Create a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a message.
 ///
 /// Sends the same request as [`create_message`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::MessageObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = create_message_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_message_response(
     configuration: &configuration::Configuration,
@@ -1457,7 +1461,8 @@ where
     }
 }
 
-/// Create a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a run.
+#[deprecated]
 #[bon::builder(state_mod = create_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_run(
     configuration: &configuration::Configuration,
@@ -1556,12 +1561,13 @@ where
     }
 }
 
-/// Create a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a run.
 ///
 /// Sends the same request as [`create_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = create_run_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_run_response(
     configuration: &configuration::Configuration,
@@ -1653,7 +1659,8 @@ where
     }
 }
 
-/// Create a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a thread.
+#[deprecated]
 #[bon::builder(state_mod = create_thread_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_thread(
     configuration: &configuration::Configuration,
@@ -1735,12 +1742,13 @@ where
     }
 }
 
-/// Create a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a thread.
 ///
 /// Sends the same request as [`create_thread`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ThreadObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = create_thread_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_thread_response(
     configuration: &configuration::Configuration,
@@ -1815,7 +1823,8 @@ where
     }
 }
 
-/// Create a thread and run it in one request.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a thread and run it in one request.
+#[deprecated]
 #[bon::builder(state_mod = create_thread_and_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_thread_and_run(
     configuration: &configuration::Configuration,
@@ -1898,12 +1907,13 @@ where
     }
 }
 
-/// Create a thread and run it in one request.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Create a thread and run it in one request.
 ///
 /// Sends the same request as [`create_thread_and_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = create_thread_and_run_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_thread_and_run_response(
     configuration: &configuration::Configuration,
@@ -1980,7 +1990,7 @@ where
     }
 }
 
-/// Delete an assistant.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Delete an assistant.
 #[deprecated]
 #[bon::builder(state_mod = delete_assistant_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_assistant(
@@ -2069,7 +2079,7 @@ where
     }
 }
 
-/// Delete an assistant.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Delete an assistant.
 ///
 /// Sends the same request as [`delete_assistant`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -2155,7 +2165,8 @@ where
     }
 }
 
-/// Deletes a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Deletes a message.
+#[deprecated]
 #[bon::builder(state_mod = delete_message_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_message(
     configuration: &configuration::Configuration,
@@ -2245,12 +2256,13 @@ where
     }
 }
 
-/// Deletes a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Deletes a message.
 ///
 /// Sends the same request as [`delete_message`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::DeleteMessageResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = delete_message_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_message_response(
     configuration: &configuration::Configuration,
@@ -2333,7 +2345,8 @@ where
     }
 }
 
-/// Delete a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Delete a thread.
+#[deprecated]
 #[bon::builder(state_mod = delete_thread_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_thread(
     configuration: &configuration::Configuration,
@@ -2419,12 +2432,13 @@ where
     }
 }
 
-/// Delete a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Delete a thread.
 ///
 /// Sends the same request as [`delete_thread`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::DeleteThreadResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = delete_thread_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_thread_response(
     configuration: &configuration::Configuration,
@@ -2503,7 +2517,7 @@ where
     }
 }
 
-/// Retrieves an assistant.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves an assistant.
 #[deprecated]
 #[bon::builder(state_mod = get_assistant_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_assistant(
@@ -2590,7 +2604,7 @@ where
     }
 }
 
-/// Retrieves an assistant.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves an assistant.
 ///
 /// Sends the same request as [`get_assistant`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -2675,7 +2689,8 @@ where
     }
 }
 
-/// Retrieve a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieve a message.
+#[deprecated]
 #[bon::builder(state_mod = get_message_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_message(
     configuration: &configuration::Configuration,
@@ -2765,12 +2780,13 @@ where
     }
 }
 
-/// Retrieve a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieve a message.
 ///
 /// Sends the same request as [`get_message`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::MessageObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = get_message_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_message_response(
     configuration: &configuration::Configuration,
@@ -2853,7 +2869,8 @@ where
     }
 }
 
-/// Retrieves a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a run.
+#[deprecated]
 #[bon::builder(state_mod = get_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_run(
     configuration: &configuration::Configuration,
@@ -2943,12 +2960,13 @@ where
     }
 }
 
-/// Retrieves a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a run.
 ///
 /// Sends the same request as [`get_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = get_run_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_run_response(
     configuration: &configuration::Configuration,
@@ -3029,7 +3047,8 @@ where
     }
 }
 
-/// Retrieves a run step.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a run step.
+#[deprecated]
 #[bon::builder(state_mod = get_run_step_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_run_step(
     configuration: &configuration::Configuration,
@@ -3132,12 +3151,13 @@ where
     }
 }
 
-/// Retrieves a run step.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a run step.
 ///
 /// Sends the same request as [`get_run_step`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunStepObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = get_run_step_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_run_step_response(
     configuration: &configuration::Configuration,
@@ -3233,7 +3253,8 @@ where
     }
 }
 
-/// Retrieves a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a thread.
+#[deprecated]
 #[bon::builder(state_mod = get_thread_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_thread(
     configuration: &configuration::Configuration,
@@ -3319,12 +3340,13 @@ where
     }
 }
 
-/// Retrieves a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Retrieves a thread.
 ///
 /// Sends the same request as [`get_thread`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ThreadObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = get_thread_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_thread_response(
     configuration: &configuration::Configuration,
@@ -3403,7 +3425,7 @@ where
     }
 }
 
-/// Returns a list of assistants.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of assistants.
 #[deprecated]
 #[bon::builder(state_mod = list_assistants_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_assistants(
@@ -3503,7 +3525,7 @@ where
     }
 }
 
-/// Returns a list of assistants.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of assistants.
 ///
 /// Sends the same request as [`list_assistants`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -3603,7 +3625,8 @@ where
     }
 }
 
-/// Returns a list of messages for a given thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of messages for a given thread.
+#[deprecated]
 #[bon::builder(state_mod = list_messages_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_messages(
     configuration: &configuration::Configuration,
@@ -3714,12 +3737,13 @@ where
     }
 }
 
-/// Returns a list of messages for a given thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of messages for a given thread.
 ///
 /// Sends the same request as [`list_messages`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListMessagesResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = list_messages_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_messages_response(
     configuration: &configuration::Configuration,
@@ -3824,7 +3848,8 @@ where
     }
 }
 
-/// Returns a list of run steps belonging to a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of run steps belonging to a run.
+#[deprecated]
 #[bon::builder(state_mod = list_run_steps_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_run_steps(
     configuration: &configuration::Configuration,
@@ -3943,12 +3968,13 @@ where
     }
 }
 
-/// Returns a list of run steps belonging to a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of run steps belonging to a run.
 ///
 /// Sends the same request as [`list_run_steps`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListRunStepsResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = list_run_steps_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_run_steps_response(
     configuration: &configuration::Configuration,
@@ -4061,7 +4087,8 @@ where
     }
 }
 
-/// Returns a list of runs belonging to a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of runs belonging to a thread.
+#[deprecated]
 #[bon::builder(state_mod = list_runs_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_runs(
     configuration: &configuration::Configuration,
@@ -4167,12 +4194,13 @@ where
     }
 }
 
-/// Returns a list of runs belonging to a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Returns a list of runs belonging to a thread.
 ///
 /// Sends the same request as [`list_runs`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ListRunsResponse` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = list_runs_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_runs_response(
     configuration: &configuration::Configuration,
@@ -4271,7 +4299,7 @@ where
     }
 }
 
-/// Modifies an assistant.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies an assistant.
 #[deprecated]
 #[bon::builder(state_mod = modify_assistant_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn modify_assistant(
@@ -4362,7 +4390,7 @@ where
     }
 }
 
-/// Modifies an assistant.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies an assistant.
 ///
 /// Sends the same request as [`modify_assistant`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -4451,7 +4479,8 @@ where
     }
 }
 
-/// Modifies a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a message.
+#[deprecated]
 #[bon::builder(state_mod = modify_message_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn modify_message(
     configuration: &configuration::Configuration,
@@ -4545,12 +4574,13 @@ where
     }
 }
 
-/// Modifies a message.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a message.
 ///
 /// Sends the same request as [`modify_message`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::MessageObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = modify_message_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn modify_message_response(
     configuration: &configuration::Configuration,
@@ -4637,7 +4667,8 @@ where
     }
 }
 
-/// Modifies a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a run.
+#[deprecated]
 #[bon::builder(state_mod = modify_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn modify_run(
     configuration: &configuration::Configuration,
@@ -4731,12 +4762,13 @@ where
     }
 }
 
-/// Modifies a run.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a run.
 ///
 /// Sends the same request as [`modify_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = modify_run_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn modify_run_response(
     configuration: &configuration::Configuration,
@@ -4823,7 +4855,8 @@ where
     }
 }
 
-/// Modifies a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a thread.
+#[deprecated]
 #[bon::builder(state_mod = modify_thread_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn modify_thread(
     configuration: &configuration::Configuration,
@@ -4913,12 +4946,13 @@ where
     }
 }
 
-/// Modifies a thread.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — Modifies a thread.
 ///
 /// Sends the same request as [`modify_thread`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::ThreadObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = modify_thread_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn modify_thread_response(
     configuration: &configuration::Configuration,
@@ -5001,7 +5035,8 @@ where
     }
 }
 
-/// When a run has the `status: \"requires_action\"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — When a run has the `status: \"requires_action\"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request.
+#[deprecated]
 #[bon::builder(state_mod = submit_tool_ouputs_to_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn submit_tool_ouputs_to_run(
     configuration: &configuration::Configuration,
@@ -5096,12 +5131,13 @@ where
     }
 }
 
-/// When a run has the `status: \"requires_action\"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request.
+/// The Assistants API shut down on August 26, 2026. [Migrate to Responses and Conversations](https://developers.openai.com/api/docs/assistants/migration).  Historical operation — When a run has the `status: \"requires_action\"` and `required_action.type` is `submit_tool_outputs`, this endpoint can be used to submit the outputs from the tool calls once they're all completed. All outputs must be submitted in a single request.
 ///
 /// Sends the same request as [`submit_tool_ouputs_to_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
 /// `models::RunObject` (`json()`), as a type of the caller's (`json_as()`, `json_borrowed()`), or hands it out
 /// as text (`text()`).
+#[deprecated]
 #[bon::builder(state_mod = submit_tool_ouputs_to_run_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn submit_tool_ouputs_to_run_response(
     configuration: &configuration::Configuration,

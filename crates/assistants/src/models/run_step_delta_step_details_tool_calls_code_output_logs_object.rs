@@ -11,6 +11,7 @@
 use serde::{Deserialize, Serialize};
 
 /// RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject : Text output from the Code Interpreter tool call as part of a run step.
+#[allow(clippy::should_implement_trait)]
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = run_step_delta_step_details_tool_calls_code_output_logs_object_builder, finish_fn(vis = "", name = build_internal))]
 pub struct RunStepDeltaStepDetailsToolCallsCodeOutputLogsObject {

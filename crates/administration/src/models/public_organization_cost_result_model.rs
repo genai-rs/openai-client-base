@@ -36,6 +36,13 @@ pub struct PublicOrganizationCostResultModel {
     pub amount: models::OrganizationCostAmountModel,
     #[serde(rename = "line_item", default)]
     pub line_item: Option<String>,
+    #[serde(
+        rename = "list_amount",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub list_amount: Option<Option<models::OrganizationCostAmountModel>>,
     /// ID of the model to use
     #[serde(rename = "model", skip_serializing_if = "Option::is_none")]
     pub model: Option<String>,
@@ -47,6 +54,14 @@ pub struct PublicOrganizationCostResultModel {
         skip_serializing_if = "Option::is_none"
     )]
     pub token_type: Option<Option<String>>,
+    /// Billing reporting-family label when grouped by model_family. Null for charges without a mapping, or when not grouped by family, even if filtered. New labels may be added, and some labels describe non-model charges.
+    #[serde(
+        rename = "model_family",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub model_family: Option<Option<String>>,
     #[serde(rename = "project_id", default)]
     pub project_id: Option<String>,
     #[serde(
@@ -92,8 +107,10 @@ impl PublicOrganizationCostResultModel {
             object,
             amount,
             line_item,
+            list_amount: None,
             model: None,
             token_type: None,
+            model_family: None,
             project_id,
             user_id: None,
             api_key_id: None,

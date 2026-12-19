@@ -25,7 +25,6 @@ pub enum ToolSearchOutputTool {
     CodeInterpreterTool(models::CodeInterpreterTool),
     ProgrammaticToolCallingParam(models::ProgrammaticToolCallingParam),
     ImageGenTool(models::ImageGenTool),
-    LocalShellToolParam(models::LocalShellToolParam),
     FunctionShellToolParam(models::FunctionShellToolParam),
     CustomToolParam(models::CustomToolParam),
     ToolSearchOutputNamespaceToolParam(models::ToolSearchOutputNamespaceToolParam),
@@ -80,9 +79,6 @@ impl ToolSearchOutputTool {
             }
             Tag::Value("image_generation") => {
                 dispatch::decode(value, UNION, "ImageGenTool").map(Self::ImageGenTool)
-            }
-            Tag::Value("local_shell") => {
-                dispatch::decode(value, UNION, "LocalShellToolParam").map(Self::LocalShellToolParam)
             }
             Tag::Value("shell") => dispatch::decode(value, UNION, "FunctionShellToolParam")
                 .map(Self::FunctionShellToolParam),
@@ -149,10 +145,6 @@ impl std::fmt::Display for ToolSearchOutputTool {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::LocalShellToolParam(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
             Self::FunctionShellToolParam(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -189,6 +181,9 @@ impl crate::models::validation::Validate for ToolSearchOutputTool {
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
         match self {
+            Self::WebSearchTool(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::McpTool(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }

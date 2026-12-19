@@ -16,7 +16,21 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize)]
 #[serde(untagged)]
 pub enum SessionEvent {
+    AgentSessionOutcomeSet(models::SessionEventAgentSessionOutcomeSet),
+    AgentSessionOutcomeCleared(models::SessionEventAgentSessionOutcomeCleared),
+    AgentSessionOutcomeEvaluationStarted(models::SessionEventAgentSessionOutcomeEvaluationStarted),
+    AgentSessionOutcomeEvaluationHeartbeat(
+        models::SessionEventAgentSessionOutcomeEvaluationHeartbeat,
+    ),
+    AgentSessionOutcomeEvaluationCompleted(
+        models::SessionEventAgentSessionOutcomeEvaluationCompleted,
+    ),
+    AgentSessionOutcomeEvaluationFailed(models::SessionEventAgentSessionOutcomeEvaluationFailed),
+    AgentSessionOutcomeEvaluationInterrupted(
+        models::SessionEventAgentSessionOutcomeEvaluationInterrupted,
+    ),
     Error(models::SessionEventError),
+    AgentSessionBudgetConsumedPercentage(models::SessionEventAgentSessionBudgetConsumedPercentage),
     AgentSessionEnvironmentReady(models::SessionEventAgentSessionEnvironmentReady),
     AgentSessionEnvironmentSuspended(models::SessionEventAgentSessionEnvironmentSuspended),
     AgentSessionEnvironmentExpired(models::SessionEventAgentSessionEnvironmentExpired),
@@ -31,6 +45,7 @@ pub enum SessionEvent {
     AgentSessionTurnFailed(models::SessionEventAgentSessionTurnFailed),
     AgentSessionTurnCancelled(models::SessionEventAgentSessionTurnCancelled),
     AgentSessionTurnItemAdded(models::SessionEventAgentSessionTurnItemAdded),
+    AgentSessionExpired(models::SessionEventAgentSessionExpired),
     AgentSessionIdle(models::SessionEventAgentSessionIdle),
     AgentSessionBudgetReached(models::SessionEventAgentSessionBudgetReached),
     AgentSessionInProgress(models::SessionEventAgentSessionInProgress),
@@ -82,7 +97,39 @@ impl SessionEvent {
         const UNION: &str = "SessionEvent";
         const TAG: &str = "type";
         match dispatch::tag(&value, UNION, TAG)? {
+            Tag::Value("agent.session.outcome.set") => {
+                dispatch::decode(value, UNION, "AgentSessionOutcomeSet")
+                    .map(Self::AgentSessionOutcomeSet)
+            }
+            Tag::Value("agent.session.outcome.cleared") => {
+                dispatch::decode(value, UNION, "AgentSessionOutcomeCleared")
+                    .map(Self::AgentSessionOutcomeCleared)
+            }
+            Tag::Value("agent.session.outcome.evaluation.started") => {
+                dispatch::decode(value, UNION, "AgentSessionOutcomeEvaluationStarted")
+                    .map(Self::AgentSessionOutcomeEvaluationStarted)
+            }
+            Tag::Value("agent.session.outcome.evaluation.heartbeat") => {
+                dispatch::decode(value, UNION, "AgentSessionOutcomeEvaluationHeartbeat")
+                    .map(Self::AgentSessionOutcomeEvaluationHeartbeat)
+            }
+            Tag::Value("agent.session.outcome.evaluation.completed") => {
+                dispatch::decode(value, UNION, "AgentSessionOutcomeEvaluationCompleted")
+                    .map(Self::AgentSessionOutcomeEvaluationCompleted)
+            }
+            Tag::Value("agent.session.outcome.evaluation.failed") => {
+                dispatch::decode(value, UNION, "AgentSessionOutcomeEvaluationFailed")
+                    .map(Self::AgentSessionOutcomeEvaluationFailed)
+            }
+            Tag::Value("agent.session.outcome.evaluation.interrupted") => {
+                dispatch::decode(value, UNION, "AgentSessionOutcomeEvaluationInterrupted")
+                    .map(Self::AgentSessionOutcomeEvaluationInterrupted)
+            }
             Tag::Value("error") => dispatch::decode(value, UNION, "Error").map(Self::Error),
+            Tag::Value("agent.session.budget_consumed_percentage") => {
+                dispatch::decode(value, UNION, "AgentSessionBudgetConsumedPercentage")
+                    .map(Self::AgentSessionBudgetConsumedPercentage)
+            }
             Tag::Value("agent.session.environment.ready") => {
                 dispatch::decode(value, UNION, "AgentSessionEnvironmentReady")
                     .map(Self::AgentSessionEnvironmentReady)
@@ -129,6 +176,9 @@ impl SessionEvent {
             Tag::Value("agent.session.turn.item.added") => {
                 dispatch::decode(value, UNION, "AgentSessionTurnItemAdded")
                     .map(Self::AgentSessionTurnItemAdded)
+            }
+            Tag::Value("agent.session.expired") => {
+                dispatch::decode(value, UNION, "AgentSessionExpired").map(Self::AgentSessionExpired)
             }
             Tag::Value("agent.session.idle") => {
                 dispatch::decode(value, UNION, "AgentSessionIdle").map(Self::AgentSessionIdle)
@@ -222,7 +272,49 @@ impl SessionEvent {
 impl std::fmt::Display for SessionEvent {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
+            Self::AgentSessionOutcomeSet(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::AgentSessionOutcomeCleared(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::AgentSessionOutcomeEvaluationStarted(value) => match serde_json::to_string(value)
+            {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::AgentSessionOutcomeEvaluationHeartbeat(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
+            Self::AgentSessionOutcomeEvaluationCompleted(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
+            Self::AgentSessionOutcomeEvaluationFailed(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
+            Self::AgentSessionOutcomeEvaluationInterrupted(value) => {
+                match serde_json::to_string(value) {
+                    Ok(s) => write!(f, "{}", s),
+                    Err(_) => Err(std::fmt::Error),
+                }
+            }
             Self::Error(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::AgentSessionBudgetConsumedPercentage(value) => match serde_json::to_string(value)
+            {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -273,6 +365,10 @@ impl std::fmt::Display for SessionEvent {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::AgentSessionTurnItemAdded(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::AgentSessionExpired(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -382,7 +478,31 @@ impl crate::models::validation::Validate for SessionEvent {
         errors: &mut Vec<crate::models::validation::ValidationError>,
     ) {
         match self {
+            Self::AgentSessionOutcomeSet(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionOutcomeCleared(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionOutcomeEvaluationStarted(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionOutcomeEvaluationHeartbeat(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionOutcomeEvaluationCompleted(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionOutcomeEvaluationFailed(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionOutcomeEvaluationInterrupted(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::Error(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionBudgetConsumedPercentage(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::AgentSessionEnvironmentReady(value) => {
@@ -419,6 +539,9 @@ impl crate::models::validation::Validate for SessionEvent {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::AgentSessionTurnItemAdded(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::AgentSessionExpired(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::AgentSessionIdle(value) => {

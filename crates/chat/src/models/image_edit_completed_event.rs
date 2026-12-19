@@ -15,6 +15,9 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = image_edit_completed_event_builder, finish_fn(vis = "", name = build_internal))]
 pub struct ImageEditCompletedEvent {
+    /// The model used to generate the image. The API may return a dated snapshot in place of the requested alias or the endpoint’s default model ID.
+    #[serde(rename = "model", skip_serializing_if = "Option::is_none")]
+    pub model: Option<String>,
     /// The effective safety identifier used for safety monitoring and abuse detection. This is the non-empty `safety_identifier` from the request, or the deprecated `user` value when `safety_identifier` is omitted, null, or empty.
     #[serde(
         rename = "safety_identifier",
@@ -60,6 +63,7 @@ impl ImageEditCompletedEvent {
         usage: models::ImagesUsage,
     ) -> ImageEditCompletedEvent {
         ImageEditCompletedEvent {
+            model: None,
             safety_identifier: None,
             r#type,
             b64_json,

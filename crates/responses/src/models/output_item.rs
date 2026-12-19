@@ -22,6 +22,10 @@ pub enum OutputItem {
     ComputerToolCall(models::ComputerToolCall),
     ComputerToolCallOutputResource(models::ComputerToolCallOutputResource),
     ReasoningItem(models::ReasoningItem),
+    ReasoningDeadline(models::ReasoningDeadline),
+    CurrentTimeReminder(models::CurrentTimeReminder),
+    ClockCall(models::ClockCall),
+    ClockCallOutput(models::ClockCallOutput),
     Program(models::Program),
     ProgramOutput(models::ProgramOutput),
     ToolSearchCall(models::ToolSearchCall),
@@ -30,8 +34,6 @@ pub enum OutputItem {
     CompactionBody(models::CompactionBody),
     ImageGenToolCall(models::ImageGenToolCall),
     CodeInterpreterToolCall(models::CodeInterpreterToolCall),
-    LocalShellToolCall(models::LocalShellToolCall),
-    LocalShellToolCallOutput(models::LocalShellToolCallOutput),
     FunctionShellCall(models::FunctionShellCall),
     FunctionShellCallOutput(models::FunctionShellCallOutput),
     ApplyPatchToolCall(models::ApplyPatchToolCall),
@@ -42,6 +44,11 @@ pub enum OutputItem {
     McpApprovalResponseResource(models::McpApprovalResponseResource),
     CustomToolCall(models::CustomToolCall),
     CustomToolCallOutputResource(models::CustomToolCallOutputResource),
+    VideoMetadataCall(models::VideoMetadataCall),
+    VideoMetadataCallOutput(models::VideoMetadataCallOutput),
+    VideoReadCall(models::VideoReadCall),
+    VideoReadCallOutput(models::VideoReadCallOutput),
+    ResponseConfigurationUpdate(models::ResponseConfigurationUpdate),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -90,6 +97,18 @@ impl OutputItem {
             Tag::Value("reasoning") => {
                 dispatch::decode(value, UNION, "ReasoningItem").map(Self::ReasoningItem)
             }
+            Tag::Value("reasoning_deadline") => {
+                dispatch::decode(value, UNION, "ReasoningDeadline").map(Self::ReasoningDeadline)
+            }
+            Tag::Value("current_time_reminder") => {
+                dispatch::decode(value, UNION, "CurrentTimeReminder").map(Self::CurrentTimeReminder)
+            }
+            Tag::Value("clock_call") => {
+                dispatch::decode(value, UNION, "ClockCall").map(Self::ClockCall)
+            }
+            Tag::Value("clock_call_output") => {
+                dispatch::decode(value, UNION, "ClockCallOutput").map(Self::ClockCallOutput)
+            }
             Tag::Value("program") => dispatch::decode(value, UNION, "Program").map(Self::Program),
             Tag::Value("program_output") => {
                 dispatch::decode(value, UNION, "ProgramOutput").map(Self::ProgramOutput)
@@ -112,13 +131,6 @@ impl OutputItem {
             Tag::Value("code_interpreter_call") => {
                 dispatch::decode(value, UNION, "CodeInterpreterToolCall")
                     .map(Self::CodeInterpreterToolCall)
-            }
-            Tag::Value("local_shell_call") => {
-                dispatch::decode(value, UNION, "LocalShellToolCall").map(Self::LocalShellToolCall)
-            }
-            Tag::Value("local_shell_call_output") => {
-                dispatch::decode(value, UNION, "LocalShellToolCallOutput")
-                    .map(Self::LocalShellToolCallOutput)
             }
             Tag::Value("shell_call") => {
                 dispatch::decode(value, UNION, "FunctionShellCall").map(Self::FunctionShellCall)
@@ -153,6 +165,23 @@ impl OutputItem {
             Tag::Value("custom_tool_call_output") => {
                 dispatch::decode(value, UNION, "CustomToolCallOutputResource")
                     .map(Self::CustomToolCallOutputResource)
+            }
+            Tag::Value("video_metadata_call") => {
+                dispatch::decode(value, UNION, "VideoMetadataCall").map(Self::VideoMetadataCall)
+            }
+            Tag::Value("video_metadata_call_output") => {
+                dispatch::decode(value, UNION, "VideoMetadataCallOutput")
+                    .map(Self::VideoMetadataCallOutput)
+            }
+            Tag::Value("video_read_call") => {
+                dispatch::decode(value, UNION, "VideoReadCall").map(Self::VideoReadCall)
+            }
+            Tag::Value("video_read_call_output") => {
+                dispatch::decode(value, UNION, "VideoReadCallOutput").map(Self::VideoReadCallOutput)
+            }
+            Tag::Value("configuration_update") => {
+                dispatch::decode(value, UNION, "ResponseConfigurationUpdate")
+                    .map(Self::ResponseConfigurationUpdate)
             }
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
@@ -196,6 +225,22 @@ impl std::fmt::Display for OutputItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::ReasoningDeadline(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::CurrentTimeReminder(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::ClockCall(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::ClockCallOutput(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Program(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -225,14 +270,6 @@ impl std::fmt::Display for OutputItem {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::CodeInterpreterToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::LocalShellToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::LocalShellToolCallOutput(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
@@ -276,6 +313,26 @@ impl std::fmt::Display for OutputItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::VideoMetadataCall(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::VideoMetadataCallOutput(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::VideoReadCall(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::VideoReadCallOutput(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::ResponseConfigurationUpdate(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
@@ -294,6 +351,15 @@ impl crate::models::validation::Validate for OutputItem {
             Self::FunctionToolCallOutputResource(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
+            Self::ReasoningDeadline(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::CurrentTimeReminder(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ClockCallOutput(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
             Self::ToolSearchOutput(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
@@ -301,6 +367,9 @@ impl crate::models::validation::Validate for OutputItem {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::CustomToolCallOutputResource(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::ResponseConfigurationUpdate(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

@@ -35,6 +35,8 @@ pub struct LiveMediaSessionCreateParams {
         skip_serializing_if = "Option::is_none"
     )]
     pub instructions: Option<Option<String>>,
+    #[serde(rename = "speech_eagerness", skip_serializing_if = "Option::is_none")]
+    pub speech_eagerness: Option<models::LiveSpeechEagerness>,
     #[serde(rename = "audio", skip_serializing_if = "Option::is_none")]
     pub audio: Option<models::LiveMediaSessionAudioParam>,
     #[serde(
@@ -75,6 +77,7 @@ impl LiveMediaSessionCreateParams {
             model,
             safety_identifier: None,
             instructions: None,
+            speech_eagerness: None,
             audio: None,
             delegation: None,
             triggers: None,

@@ -17,6 +17,7 @@ pub enum FunctionAndCustomToolCallOutput {
     InputTextContent(models::InputTextContent),
     InputImageContent(models::InputImageContent),
     InputFileContent(models::InputFileContent),
+    InputAudio(models::ToolAudioContent),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -48,6 +49,9 @@ impl FunctionAndCustomToolCallOutput {
             Tag::Value("input_file") => {
                 dispatch::decode(value, UNION, "InputFileContent").map(Self::InputFileContent)
             }
+            Tag::Value("input_audio") => {
+                dispatch::decode(value, UNION, "InputAudio").map(Self::InputAudio)
+            }
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
@@ -67,6 +71,10 @@ impl std::fmt::Display for FunctionAndCustomToolCallOutput {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::InputFileContent(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::InputAudio(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },

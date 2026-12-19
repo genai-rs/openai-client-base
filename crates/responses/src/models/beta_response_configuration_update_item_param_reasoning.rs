@@ -11,10 +11,12 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// BetaResponseConfigurationUpdateItemParamReasoning : Updates to reasoning configuration. Only effort is supported.
+/// BetaResponseConfigurationUpdateItemParamReasoning : Update the reasoning settings.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = beta_response_configuration_update_item_param_reasoning_builder, finish_fn(vis = "", name = build_internal))]
 pub struct BetaResponseConfigurationUpdateItemParamReasoning {
+    #[serde(rename = "experimental", skip_serializing_if = "Option::is_none")]
+    pub experimental: Option<models::BetaExperimentalReasoningParam>,
     #[serde(
         rename = "effort",
         default,
@@ -25,9 +27,12 @@ pub struct BetaResponseConfigurationUpdateItemParamReasoning {
 }
 
 impl BetaResponseConfigurationUpdateItemParamReasoning {
-    /// Updates to reasoning configuration. Only effort is supported.
+    /// Update the reasoning settings.
     pub fn new() -> BetaResponseConfigurationUpdateItemParamReasoning {
-        BetaResponseConfigurationUpdateItemParamReasoning { effort: None }
+        BetaResponseConfigurationUpdateItemParamReasoning {
+            experimental: None,
+            effort: None,
+        }
     }
 }
 

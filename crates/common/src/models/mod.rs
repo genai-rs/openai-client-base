@@ -31,6 +31,10 @@ pub mod chat_completion_tool;
 #[cfg(any(feature = "chat-completion-types", feature = "evals-types"))]
 pub use self::chat_completion_tool::ChatCompletionTool;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub mod clock_tool_param;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub use self::clock_tool_param::ClockToolParam;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub mod code_interpreter_tool;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub use self::code_interpreter_tool::CodeInterpreterTool;
@@ -194,6 +198,10 @@ pub use self::easy_input_message::EasyInputMessage;
 pub mod easy_input_message_content;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub use self::easy_input_message_content::EasyInputMessageContent;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub mod easy_input_message_not;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub use self::easy_input_message_not::EasyInputMessageNot;
 #[cfg(any(
     feature = "administration-types",
     feature = "assistants-types",
@@ -508,10 +516,6 @@ pub use self::list_order_param::ListOrderParam;
 pub mod local_environment_param;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub use self::local_environment_param::LocalEnvironmentParam;
-#[cfg(any(feature = "evals-types", feature = "responses-types"))]
-pub mod local_shell_tool_param;
-#[cfg(any(feature = "evals-types", feature = "responses-types"))]
-pub use self::local_shell_tool_param::LocalShellToolParam;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub mod local_skill_param;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
@@ -993,6 +997,10 @@ pub mod response_prompt_variables_value;
 #[cfg(any(feature = "realtime-types", feature = "responses-types"))]
 pub use self::response_prompt_variables_value::ResponsePromptVariablesValue;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub mod response_video_read_tool;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub use self::response_video_read_tool::ResponseVideoReadTool;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub mod search_content_type;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub use self::search_content_type::SearchContentType;
@@ -1080,6 +1088,10 @@ pub use self::vector_store_file_attributes_value::VectorStoreFileAttributesValue
 pub mod verbosity;
 #[cfg(any(feature = "chat-completion-types", feature = "responses-types"))]
 pub use self::verbosity::Verbosity;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub mod video_execution;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub use self::video_execution::VideoExecution;
 #[cfg(any(feature = "chat-completion-types", feature = "realtime-types"))]
 pub mod voice_ids_or_custom_voice;
 #[cfg(any(feature = "chat-completion-types", feature = "realtime-types"))]
@@ -1092,6 +1104,10 @@ pub use self::voice_ids_or_custom_voice_object1::VoiceIdsOrCustomVoiceObject1;
 pub mod web_search_approximate_location;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub use self::web_search_approximate_location::WebSearchApproximateLocation;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub mod web_search_image_settings_param;
+#[cfg(any(feature = "evals-types", feature = "responses-types"))]
+pub use self::web_search_image_settings_param::WebSearchImageSettingsParam;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]
 pub mod web_search_preview_tool;
 #[cfg(any(feature = "evals-types", feature = "responses-types"))]

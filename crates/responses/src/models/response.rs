@@ -190,7 +190,7 @@ pub struct Response {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub reasoning: Option<Option<models::Reasoning>>,
+    pub reasoning: Option<Option<models::ResolvedReasoning>>,
     #[serde(rename = "instructions", default)]
     pub instructions: Option<models::ResponseAllOfInstructions>,
     /// SDK-only convenience property that contains the aggregated text output from all `output_text` items in the `output` array, if any are present. Supported in the Python and JavaScript SDKs.

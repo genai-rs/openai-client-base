@@ -32,6 +32,7 @@ pub enum LiveServerEvent2 {
     LiveInputTranscriptDelta(models::LiveInputTranscriptDelta),
     LiveOutputTranscriptDelta(models::LiveOutputTranscriptDelta),
     LiveDelegationCreated(models::LiveDelegationCreated),
+    LiveDelegationVideoDelta(models::LiveDelegationVideoDelta),
     LiveDecisionEvent(models::LiveDecisionEvent),
     LiveDecisionItemCreated(models::LiveDecisionItemCreated),
     LiveDecisionItemDeleted(models::LiveDecisionItemDeleted),
@@ -123,6 +124,10 @@ impl LiveServerEvent2 {
             Tag::Value("session.delegation.created") => {
                 dispatch::decode(value, UNION, "LiveDelegationCreated")
                     .map(Self::LiveDelegationCreated)
+            }
+            Tag::Value("session.delegation.video.delta") => {
+                dispatch::decode(value, UNION, "LiveDelegationVideoDelta")
+                    .map(Self::LiveDelegationVideoDelta)
             }
             Tag::Value("decision.event") => {
                 dispatch::decode(value, UNION, "LiveDecisionEvent").map(Self::LiveDecisionEvent)
@@ -241,6 +246,10 @@ impl std::fmt::Display for LiveServerEvent2 {
                 Err(_) => Err(std::fmt::Error),
             },
             Self::LiveDelegationCreated(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
+            Self::LiveDelegationVideoDelta(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },

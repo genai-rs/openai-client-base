@@ -514,7 +514,7 @@ impl From<&timvw_rust_runtime::header::HeaderMap> for UpdateEvalErrorHeaders {
     }
 }
 
-/// Cancel an ongoing evaluation run.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Cancel an ongoing evaluation run.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = cancel_eval_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn cancel_eval_run(
@@ -605,7 +605,7 @@ where
     }
 }
 
-/// Cancel an ongoing evaluation run.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Cancel an ongoing evaluation run.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`cancel_eval_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -694,7 +694,7 @@ where
     }
 }
 
-/// Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources. For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources. For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = create_eval_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_eval(
@@ -781,7 +781,7 @@ where
     }
 }
 
-/// Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources. For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Create the structure of an evaluation that can be used to test a model's performance. An evaluation is a set of testing criteria and the config for a data source, which dictates the schema of the data used in the evaluation. After creating an evaluation, you can run it on different models and model parameters. We support several types of graders and datasources. For more information, see the [Evals guide](https://developers.openai.com/api/docs/guides/evals).  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`create_eval`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -864,7 +864,7 @@ where
     }
 }
 
-/// Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = create_eval_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn create_eval_run(
@@ -964,7 +964,7 @@ where
     }
 }
 
-/// Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Kicks off a new run for a given evaluation, specifying the data source, and what model configuration to use to test. The datasource will be validated against the schema specified in the config of the evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`create_eval_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1062,7 +1062,7 @@ where
     }
 }
 
-/// Delete an evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Delete an evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = delete_eval_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_eval(
@@ -1155,7 +1155,7 @@ where
     }
 }
 
-/// Delete an evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Delete an evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`delete_eval`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1246,7 +1246,7 @@ where
     }
 }
 
-/// Delete an eval run.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Delete an eval run.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = delete_eval_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn delete_eval_run(
@@ -1343,7 +1343,7 @@ where
     }
 }
 
-/// Delete an eval run.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Delete an eval run.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`delete_eval_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1439,7 +1439,7 @@ where
     }
 }
 
-/// Get an evaluation by ID.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get an evaluation by ID.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = get_eval_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_eval(
@@ -1529,7 +1529,7 @@ where
     }
 }
 
-/// Get an evaluation by ID.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get an evaluation by ID.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`get_eval`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1615,7 +1615,7 @@ where
     }
 }
 
-/// Get an evaluation run by ID.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get an evaluation run by ID.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = get_eval_run_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_eval_run(
@@ -1712,7 +1712,7 @@ where
     }
 }
 
-/// Get an evaluation run by ID.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get an evaluation run by ID.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`get_eval_run`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -1805,7 +1805,7 @@ where
     }
 }
 
-/// Get an evaluation run output item by ID.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get an evaluation run output item by ID.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = get_eval_run_output_item_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_eval_run_output_item(
@@ -1906,7 +1906,7 @@ where
     }
 }
 
-/// Get an evaluation run output item by ID.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get an evaluation run output item by ID.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`get_eval_run_output_item`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -2007,7 +2007,7 @@ where
     }
 }
 
-/// Get a list of output items for an evaluation run.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get a list of output items for an evaluation run.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = get_eval_run_output_items_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_eval_run_output_items(
@@ -2127,7 +2127,7 @@ where
     }
 }
 
-/// Get a list of output items for an evaluation run.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get a list of output items for an evaluation run.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`get_eval_run_output_items`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -2244,7 +2244,7 @@ where
     }
 }
 
-/// Get a list of runs for an evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get a list of runs for an evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = get_eval_runs_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn get_eval_runs(
@@ -2357,7 +2357,7 @@ where
     }
 }
 
-/// Get a list of runs for an evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Get a list of runs for an evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`get_eval_runs`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -2468,7 +2468,7 @@ where
     }
 }
 
-/// List evaluations for a project.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// List evaluations for a project.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = list_evals_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_evals(
@@ -2568,7 +2568,7 @@ where
     }
 }
 
-/// List evaluations for a project.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// List evaluations for a project.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`list_evals`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -2664,7 +2664,7 @@ where
     }
 }
 
-/// Update certain properties of an evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Update certain properties of an evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 #[deprecated]
 #[bon::builder(state_mod = update_eval_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn update_eval(
@@ -2761,7 +2761,7 @@ where
     }
 }
 
-/// Update certain properties of an evaluation.  Deprecated. OpenAI scheduled the shutdown of the Evals API for November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
+/// Update certain properties of an evaluation.  The Evals API shut down on November 30, 2026. [Migrate to Promptfoo](https://developers.openai.com/cookbook/examples/evaluation/moving-from-openai-evals-to-promptfoo).
 ///
 /// Sends the same request as [`update_eval`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as

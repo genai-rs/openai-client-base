@@ -10,14 +10,14 @@
 
 use serde::{Deserialize, Serialize};
 
-/// HostedSkillParamSkillReference : References a skill uploaded through the Skills API.
+/// HostedSkillParamSkillReference : References a skill by ID.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = hosted_skill_param_skill_reference_builder, finish_fn(vis = "", name = build_internal))]
 pub struct HostedSkillParamSkillReference {
     /// The type of the object. Always `skill_reference`.  Defaults to `\"skill_reference\"`.
     #[serde(rename = "type")]
     pub r#type: Type,
-    /// The ID of the skill created through `/v1/skills`.
+    /// A project skill ID from `/v1/skills`. Beta agent environments also accept OpenAI skills by ID, such as `openai/diagnose-ci-jobs`.
     ///
     /// Validation: `minLength: 1`, `maxLength: 64`.
     #[serde(rename = "skill_id")]
@@ -35,7 +35,7 @@ pub struct HostedSkillParamSkillReference {
 }
 
 impl HostedSkillParamSkillReference {
-    /// References a skill uploaded through the Skills API.
+    /// References a skill by ID.
     pub fn new(r#type: Type, skill_id: String) -> HostedSkillParamSkillReference {
         HostedSkillParamSkillReference {
             r#type,

@@ -23,7 +23,7 @@ pub struct BetaResponseInjectFailedEvent {
     pub response_id: String,
     /// The raw input items that were not committed.
     #[serde(rename = "input")]
-    pub input: Vec<models::BetaInputItem>,
+    pub input: Vec<models::BetaResponseInjectFailedEventInputInner>,
     #[serde(rename = "error")]
     pub error: models::BetaResponseInjectFailedEventError,
     /// The sequence number for this event.
@@ -39,7 +39,7 @@ impl BetaResponseInjectFailedEvent {
     pub fn new(
         r#type: Type,
         response_id: String,
-        input: Vec<models::BetaInputItem>,
+        input: Vec<models::BetaResponseInjectFailedEventInputInner>,
         error: models::BetaResponseInjectFailedEventError,
         sequence_number: i64,
     ) -> BetaResponseInjectFailedEvent {

@@ -50,6 +50,13 @@ pub enum AgentSessionActionRequiredPostError {
     UnknownValue(serde_json::Value),
 }
 
+/// struct for typed errors of method [`agent_session_async_action_requested_post`]
+#[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(untagged)]
+pub enum AgentSessionAsyncActionRequestedPostError {
+    UnknownValue(serde_json::Value),
+}
+
 /// struct for typed errors of method [`agent_session_created_post`]
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
@@ -566,6 +573,75 @@ where
     /// Finishes building and performs the requested action.
     #[inline(always)]
     pub async fn call(self) -> Result<(), Error<AgentSessionActionRequiredPostError>> {
+        self.call_internal().await
+    }
+}
+
+/// Sent when an agent requests an asynchronous action. The session continues running. For a function call, use the turn and call IDs in `data.requested_action` to retrieve the function name and arguments.
+#[bon::builder(state_mod = agent_session_async_action_requested_post_builder, finish_fn(vis = "", name = call_internal))]
+pub async fn agent_session_async_action_requested_post(
+    configuration: &configuration::Configuration,
+    webhook_agent_session_async_action_requested: Option<
+        &models::WebhookAgentSessionAsyncActionRequested,
+    >,
+    options: Option<&timvw_rust_runtime::RequestOptions>,
+) -> Result<(), Error<AgentSessionAsyncActionRequestedPostError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_body_webhook_agent_session_async_action_requested =
+        webhook_agent_session_async_action_requested;
+
+    // a webhook goes to the receiver's endpoint, base_path itself
+    let uri_str = configuration.base_path.clone();
+    let mut req_builder = configuration
+        .client
+        .request(timvw_rust_runtime::Method::POST, &uri_str);
+
+    if let Some(ref user_agent) = configuration.user_agent {
+        req_builder =
+            req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
+    }
+    if let Some(ref token) = configuration.bearer_access_token {
+        req_builder =
+            req_builder.bearer_auth(timvw_rust_runtime::ExposeSecret::expose_secret(token));
+    };
+    req_builder = req_builder.json(&p_body_webhook_agent_session_async_action_requested);
+
+    // last, so its headers replace the generated ones; its base URL replaces configuration.base_path
+    if let Some(options) = options {
+        req_builder = req_builder.base(&configuration.base_path).options(options);
+    }
+    let req = req_builder.build()?;
+    let resp = configuration.client.execute(req).await?;
+
+    let status = resp.status();
+
+    if !status.is_client_error() && !status.is_server_error() {
+        Ok(())
+    } else {
+        let headers = resp.headers().clone();
+        let content = resp.text().await?;
+        let entity: Option<AgentSessionAsyncActionRequestedPostError> =
+            serde_json::from_str(&content)
+                .ok()
+                .map(AgentSessionAsyncActionRequestedPostError::UnknownValue);
+        Err(Error::ResponseError(Box::new(ResponseContent {
+            status,
+            content,
+            entity,
+            headers,
+        })))
+    }
+}
+
+#[allow(deprecated)]
+impl<S: agent_session_async_action_requested_post_builder::State>
+    AgentSessionAsyncActionRequestedPostBuilder<'_, '_, '_, S>
+where
+    S::Configuration: agent_session_async_action_requested_post_builder::IsSet,
+{
+    /// Finishes building and performs the requested action.
+    #[inline(always)]
+    pub async fn call(self) -> Result<(), Error<AgentSessionAsyncActionRequestedPostError>> {
         self.call_internal().await
     }
 }

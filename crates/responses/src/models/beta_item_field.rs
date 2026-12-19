@@ -35,8 +35,6 @@ pub enum BetaItemField {
     BetaReasoningItem(models::BetaReasoningItem),
     BetaCompactionBody(models::BetaCompactionBody),
     BetaCodeInterpreterToolCall(models::BetaCodeInterpreterToolCall),
-    BetaLocalShellToolCall(models::BetaLocalShellToolCall),
-    BetaLocalShellToolCallOutput(models::BetaLocalShellToolCallOutput),
     BetaFunctionShellCall(models::BetaFunctionShellCall),
     BetaFunctionShellCallOutput(models::BetaFunctionShellCallOutput),
     BetaApplyPatchToolCall(models::BetaApplyPatchToolCall),
@@ -47,6 +45,7 @@ pub enum BetaItemField {
     BetaMcpToolCall(models::BetaMcpToolCall),
     BetaCustomToolCall(models::BetaCustomToolCall),
     BetaCustomToolCallOutput(models::BetaCustomToolCallOutput),
+    BetaResponseConfigurationUpdate(models::BetaResponseConfigurationUpdate),
     /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
     Unknown(serde_json::Value),
 }
@@ -132,14 +131,6 @@ impl BetaItemField {
                 dispatch::decode(value, UNION, "BetaCodeInterpreterToolCall")
                     .map(Self::BetaCodeInterpreterToolCall)
             }
-            Tag::Value("local_shell_call") => {
-                dispatch::decode(value, UNION, "BetaLocalShellToolCall")
-                    .map(Self::BetaLocalShellToolCall)
-            }
-            Tag::Value("local_shell_call_output") => {
-                dispatch::decode(value, UNION, "BetaLocalShellToolCallOutput")
-                    .map(Self::BetaLocalShellToolCallOutput)
-            }
             Tag::Value("shell_call") => dispatch::decode(value, UNION, "BetaFunctionShellCall")
                 .map(Self::BetaFunctionShellCall),
             Tag::Value("shell_call_output") => {
@@ -174,6 +165,10 @@ impl BetaItemField {
             Tag::Value("custom_tool_call_output") => {
                 dispatch::decode(value, UNION, "BetaCustomToolCallOutput")
                     .map(Self::BetaCustomToolCallOutput)
+            }
+            Tag::Value("configuration_update") => {
+                dispatch::decode(value, UNION, "BetaResponseConfigurationUpdate")
+                    .map(Self::BetaResponseConfigurationUpdate)
             }
             Tag::Value(_) => Ok(Self::Unknown(value)),
             Tag::Missing => Err(dispatch::missing_tag(UNION, TAG)),
@@ -261,14 +256,6 @@ impl std::fmt::Display for BetaItemField {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::BetaLocalShellToolCall(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
-            Self::BetaLocalShellToolCallOutput(value) => match serde_json::to_string(value) {
-                Ok(s) => write!(f, "{}", s),
-                Err(_) => Err(std::fmt::Error),
-            },
             Self::BetaFunctionShellCall(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
@@ -309,6 +296,10 @@ impl std::fmt::Display for BetaItemField {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
+            Self::BetaResponseConfigurationUpdate(value) => match serde_json::to_string(value) {
+                Ok(s) => write!(f, "{}", s),
+                Err(_) => Err(std::fmt::Error),
+            },
             Self::Unknown(value) => write!(f, "{}", value),
         }
     }
@@ -334,6 +325,9 @@ impl crate::models::validation::Validate for BetaItemField {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             Self::BetaCustomToolCallOutput(value) => {
+                crate::models::validation::Validate::validate_into(value, path, errors);
+            }
+            Self::BetaResponseConfigurationUpdate(value) => {
                 crate::models::validation::Validate::validate_into(value, path, errors);
             }
             _ => {}

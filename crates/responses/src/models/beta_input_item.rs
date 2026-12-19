@@ -20,8 +20,6 @@ pub enum BetaInputItem {
     BetaItemReferenceParam(models::BetaItemReferenceParam),
     BetaProgramItemParam(models::BetaProgramItemParam),
     BetaProgramOutputItemParam(models::BetaProgramOutputItemParam),
-    /// A `type` this client does not know, holding the value as it came, which is what it serializes to.
-    Unknown(serde_json::Value),
 }
 
 impl<'de> Deserialize<'de> for BetaInputItem {
@@ -70,11 +68,13 @@ impl BetaInputItem {
                 | "additional_tools"
                 | "configuration_update"
                 | "reasoning"
+                | "reasoning_deadline"
+                | "current_time_reminder"
+                | "clock_call"
+                | "clock_call_output"
                 | "compaction"
                 | "image_generation_call"
                 | "code_interpreter_call"
-                | "local_shell_call"
-                | "local_shell_call_output"
                 | "shell_call"
                 | "shell_call_output"
                 | "apply_patch_call"
@@ -116,7 +116,7 @@ impl BetaInputItem {
                     }),
                 ],
             ),
-            Tag::Value(_) => Ok(Self::Unknown(value)),
+            Tag::Value(other) => Err(dispatch::unknown_tag(UNION, TAG, other)),
             Tag::NotObject => Err(dispatch::not_an_object(&value, UNION, TAG)),
         }
     }
@@ -146,7 +146,6 @@ impl std::fmt::Display for BetaInputItem {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
             },
-            Self::Unknown(value) => write!(f, "{}", value),
         }
     }
 }

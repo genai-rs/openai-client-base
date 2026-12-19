@@ -27,7 +27,7 @@ pub struct ToolSearchOutput {
     pub execution: models::ToolSearchExecutionType,
     /// The loaded tool definitions returned by tool search.
     #[serde(rename = "tools")]
-    pub tools: Vec<models::Tool>,
+    pub tools: Vec<models::ReplayTool>,
     #[serde(rename = "status")]
     pub status: models::FunctionCallOutputStatusEnum,
     /// The identifier of the actor that created the item.
@@ -41,7 +41,7 @@ impl ToolSearchOutput {
         id: String,
         call_id: Option<String>,
         execution: models::ToolSearchExecutionType,
-        tools: Vec<models::Tool>,
+        tools: Vec<models::ReplayTool>,
         status: models::FunctionCallOutputStatusEnum,
     ) -> ToolSearchOutput {
         ToolSearchOutput {

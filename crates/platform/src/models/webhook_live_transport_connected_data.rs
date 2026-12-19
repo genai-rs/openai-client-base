@@ -19,11 +19,18 @@ pub struct WebhookLiveTransportConnectedData {
     /// The Live session ID to use with the sideband attach endpoint.
     #[serde(rename = "session_id")]
     pub session_id: String,
+    /// Opaque application data supplied on the activated Instant Connect ticket.
+    #[serde(rename = "app", skip_serializing_if = "Option::is_none")]
+    pub app: Option<std::collections::HashMap<String, serde_json::Value>>,
 }
 
 impl WebhookLiveTransportConnectedData {
     pub fn new(r#type: Type, session_id: String) -> WebhookLiveTransportConnectedData {
-        WebhookLiveTransportConnectedData { r#type, session_id }
+        WebhookLiveTransportConnectedData {
+            r#type,
+            session_id,
+            app: None,
+        }
     }
 }
 

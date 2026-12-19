@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **audio** | Option<[**models::RealtimeResponseCreateParamsAudio**](RealtimeResponseCreateParamsAudio.md)> |  | [optional]
 **tools** | Option<[**Vec<models::RealtimeResponseCreateParamsToolsInner>**](RealtimeResponseCreateParamsToolsInner.md)> | Tools available to the model. | [optional]
 **tool_choice** | Option<[**models::RealtimeResponseCreateParamsToolChoice**](RealtimeResponseCreateParamsToolChoice.md)> |  | [optional]
-**parallel_tool_calls** | Option<**bool**> | Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as `gpt-realtime-2`.  | [optional]
+**parallel_tool_calls** | Option<**bool**> | Whether the model may call multiple tools in parallel. Only supported by reasoning Realtime models such as `gpt-realtime-2.1`.  | [optional]
 **reasoning** | Option<[**models::RealtimeReasoning**](RealtimeReasoning.md)> |  | [optional]
 **max_output_tokens** | Option<[**models::RealtimeResponseCreateParamsMaxOutputTokens**](RealtimeResponseCreateParamsMaxOutputTokens.md)> |  | [optional]
 **conversation** | Option<**String**> |  | [optional]
