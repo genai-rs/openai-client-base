@@ -46,15 +46,18 @@ delete_model().configuration(&configuration).model(..).options(&options).call().
 
 ## list_models
 
-> models::ListModelsResponse list_models(options)
+> models::ListModelsResponse list_models(limit, order, after, options)
 List models
 
-Lists the currently available models, and provides basic information about each one such as the owner and availability.
+Lists the models available to your organization.  When pagination is enabled, the response includes `first_id`, `last_id`, and `has_more`. When pagination is disabled, the full list is returned with only `object` and `data`, and valid paging parameters are ignored. 
 
 ### Parameters
 
 Name | Type | Description  | Required | Notes
 ------------- | ------------- | ------------- | ------------- | -------------
+**limit** | Option<**i64**> | Maximum number of models to return. Defaults to 10,000.  Defaults to `10000`. |  |[default to 10000]
+**order** | Option<**String**> | Sort by creation time. Use `desc` for newest first (the default) or `asc` for oldest first. Exact ties are ordered by model ID in the same direction. Keep the same order when continuing.  Defaults to `\"desc\"`. |  |[default to desc]
+**after** | Option<**String**> | Pass the previous page's last_id to continue when has_more is true. Each request uses the current catalog and permissions. If the model is no longer visible, the request returns a 400 error. Omit after to restart from the beginning.  |  |
 **options** | Option<&timvw_rust_runtime::RequestOptions> | Per-call extra headers, query parameters and base URL, applied after everything else ([`RequestOptions`](https://docs.rs/timvw-rust-runtime/latest/timvw_rust_runtime/struct.RequestOptions.html)) |  |
 
 ```rust,ignore

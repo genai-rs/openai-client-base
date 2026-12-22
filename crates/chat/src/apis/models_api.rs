@@ -28,6 +28,7 @@ pub enum DeleteModelError {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ListModelsError {
+    Status400(models::ErrorResponse),
     Status403(models::PermissionErrorResponse),
     UnknownValue(serde_json::Value),
 }
@@ -217,17 +218,34 @@ where
     }
 }
 
-/// Lists the currently available models, and provides basic information about each one such as the owner and availability.
+/// Lists the models available to your organization.  When pagination is enabled, the response includes `first_id`, `last_id`, and `has_more`. When pagination is disabled, the full list is returned with only `object` and `data`, and valid paging parameters are ignored.
 #[bon::builder(state_mod = list_models_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_models(
     configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    order: Option<&str>,
+    after: Option<&str>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
 ) -> Result<models::ListModelsResponse, Error<ListModelsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_order = order;
+    let p_query_after = after;
+
     let uri_str = format!("{}/models", configuration.base_path);
     let mut req_builder = configuration
         .client
         .request(timvw_rust_runtime::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_order {
+        req_builder = req_builder.query(&[("order", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder =
             req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
@@ -263,6 +281,9 @@ pub async fn list_models(
         let headers = resp.headers().clone();
         let content = resp.text().await?;
         let entity: Option<ListModelsError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListModelsError::Status400),
             403 => serde_json::from_str(&content)
                 .ok()
                 .map(ListModelsError::Status403),
@@ -283,7 +304,7 @@ pub async fn list_models(
 }
 
 #[allow(deprecated)]
-impl<S: list_models_builder::State> ListModelsBuilder<'_, '_, S>
+impl<S: list_models_builder::State> ListModelsBuilder<'_, '_, '_, '_, S>
 where
     S::Configuration: list_models_builder::IsSet,
 {
@@ -294,7 +315,7 @@ where
     }
 }
 
-/// Lists the currently available models, and provides basic information about each one such as the owner and availability.
+/// Lists the models available to your organization.  When pagination is enabled, the response includes `first_id`, `last_id`, and `has_more`. When pagination is disabled, the full list is returned with only `object` and `data`, and valid paging parameters are ignored.
 ///
 /// Sends the same request as [`list_models`] and fails the same way, error status included, but returns the
 /// success undecoded, with its status and headers: an [`ApiResponse`](super::ApiResponse) that decodes the body as
@@ -303,13 +324,30 @@ where
 #[bon::builder(state_mod = list_models_response_builder, finish_fn(vis = "", name = call_internal))]
 pub async fn list_models_response(
     configuration: &configuration::Configuration,
+    limit: Option<i64>,
+    order: Option<&str>,
+    after: Option<&str>,
     options: Option<&timvw_rust_runtime::RequestOptions>,
 ) -> Result<super::ApiResponse<models::ListModelsResponse>, Error<ListModelsError>> {
+    // add a prefix to parameters to efficiently prevent name collisions
+    let p_query_limit = limit;
+    let p_query_order = order;
+    let p_query_after = after;
+
     let uri_str = format!("{}/models", configuration.base_path);
     let mut req_builder = configuration
         .client
         .request(timvw_rust_runtime::Method::GET, &uri_str);
 
+    if let Some(ref param_value) = p_query_limit {
+        req_builder = req_builder.query(&[("limit", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_order {
+        req_builder = req_builder.query(&[("order", &param_value.to_string())]);
+    }
+    if let Some(ref param_value) = p_query_after {
+        req_builder = req_builder.query(&[("after", &param_value.to_string())]);
+    }
     if let Some(ref user_agent) = configuration.user_agent {
         req_builder =
             req_builder.header(timvw_rust_runtime::header::USER_AGENT, user_agent.clone());
@@ -336,6 +374,9 @@ pub async fn list_models_response(
         let headers = resp.headers().clone();
         let content = resp.text().await?;
         let entity: Option<ListModelsError> = match status.as_u16() {
+            400 => serde_json::from_str(&content)
+                .ok()
+                .map(ListModelsError::Status400),
             403 => serde_json::from_str(&content)
                 .ok()
                 .map(ListModelsError::Status403),
@@ -356,7 +397,7 @@ pub async fn list_models_response(
 }
 
 #[allow(deprecated)]
-impl<S: list_models_response_builder::State> ListModelsResponseBuilder<'_, '_, S>
+impl<S: list_models_response_builder::State> ListModelsResponseBuilder<'_, '_, '_, '_, S>
 where
     S::Configuration: list_models_response_builder::IsSet,
 {

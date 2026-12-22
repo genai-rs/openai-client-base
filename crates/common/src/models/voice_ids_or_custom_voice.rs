@@ -16,32 +16,32 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum VoiceIdsOrCustomVoice {
-    Text(String),
+    String(String),
     Object1(models::VoiceIdsOrCustomVoiceObject1),
 }
 
 impl VoiceIdsOrCustomVoice {
     pub fn new_text(text: String) -> Self {
-        Self::Text(text)
+        Self::String(text)
     }
 }
 
 impl From<String> for VoiceIdsOrCustomVoice {
     fn from(s: String) -> Self {
-        Self::Text(s)
+        Self::String(s)
     }
 }
 
 impl From<&str> for VoiceIdsOrCustomVoice {
     fn from(s: &str) -> Self {
-        Self::Text(s.to_string())
+        Self::String(s.to_string())
     }
 }
 
 impl std::fmt::Display for VoiceIdsOrCustomVoice {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
-            Self::Text(value) => write!(f, "{}", value),
+            Self::String(value) => write!(f, "{}", value),
             Self::Object1(value) => match serde_json::to_string(value) {
                 Ok(s) => write!(f, "{}", s),
                 Err(_) => Err(std::fmt::Error),
