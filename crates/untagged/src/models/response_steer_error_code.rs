@@ -18,24 +18,24 @@ pub use crate::models::ResponseSteerErrorCodeTextVariantEnum;
 #[serde(untagged)]
 pub enum ResponseSteerErrorCode {
     TextVariant(models::ResponseSteerErrorCodeTextVariantEnum),
-    Text(String),
+    String(String),
 }
 
 impl ResponseSteerErrorCode {
     pub fn new_text(text: String) -> Self {
-        Self::Text(text)
+        Self::String(text)
     }
 }
 
 impl From<String> for ResponseSteerErrorCode {
     fn from(s: String) -> Self {
-        Self::Text(s)
+        Self::String(s)
     }
 }
 
 impl From<&str> for ResponseSteerErrorCode {
     fn from(s: &str) -> Self {
-        Self::Text(s.to_string())
+        Self::String(s.to_string())
     }
 }
 
@@ -43,7 +43,7 @@ impl std::fmt::Display for ResponseSteerErrorCode {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::TextVariant(value) => write!(f, "{}", value),
-            Self::Text(value) => write!(f, "{}", value),
+            Self::String(value) => write!(f, "{}", value),
         }
     }
 }

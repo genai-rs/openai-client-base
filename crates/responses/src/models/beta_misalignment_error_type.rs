@@ -17,24 +17,24 @@ pub use crate::models::MisalignmentErrorTypeTextVariantEnum;
 #[serde(untagged)]
 pub enum BetaMisalignmentErrorType {
     TextVariant(models::MisalignmentErrorTypeTextVariantEnum),
-    Text(String),
+    String(String),
 }
 
 impl BetaMisalignmentErrorType {
     pub fn new_text(text: String) -> Self {
-        Self::Text(text)
+        Self::String(text)
     }
 }
 
 impl From<String> for BetaMisalignmentErrorType {
     fn from(s: String) -> Self {
-        Self::Text(s)
+        Self::String(s)
     }
 }
 
 impl From<&str> for BetaMisalignmentErrorType {
     fn from(s: &str) -> Self {
-        Self::Text(s.to_string())
+        Self::String(s.to_string())
     }
 }
 
@@ -42,7 +42,7 @@ impl std::fmt::Display for BetaMisalignmentErrorType {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         match self {
             Self::TextVariant(value) => write!(f, "{}", value),
-            Self::Text(value) => write!(f, "{}", value),
+            Self::String(value) => write!(f, "{}", value),
         }
     }
 }
