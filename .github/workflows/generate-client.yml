@@ -85,16 +85,14 @@ jobs:
           test -f src/lib.rs || (echo "Error: src/lib.rs not found after generation" && exit 1)
           test -f Cargo.toml || (echo "Error: Cargo.toml not found after generation" && exit 1)
           
-          # Verify the code compiles and passes checks
+          # Verify the generated code compiles and passes checks. The tests are
+          # a later step: a failing test must not hide the API change report.
           echo "🔨 Building..."
           cargo build --all-features
           
           echo "📋 Running clippy..."
-          cargo clippy --workspace --all-features --all-targets -- -D warnings
+          cargo clippy --workspace --all-features -- -D warnings
           
-          echo "🧪 Running tests..."
-          cargo test --workspace --all-features
-
           echo "🎨 Checking formatting..."
           cargo fmt --all -- --check
 
@@ -128,6 +126,44 @@ jobs:
           print(f"commit_type={report['commit_type']}")
           PY
 
+      # A spec change can break a hand-written test. That is for a reviewer to
+      # judge, so record the result here: the PR is still created, as a draft
+      # with the failure in its description, and the last step fails the run.
+      # Clippy on all targets is here because it compiles the tests.
+      - name: Run tests
+        id: tests
+        env:
+          CARGO_TERM_COLOR: never
+        run: |
+          log=target/reports/api-change/tests.log
+          if { cargo clippy --workspace --all-features --all-targets -- -D warnings &&
+               cargo test --workspace --all-features --no-fail-fast; } > "$log" 2>&1; then
+            echo "passed=true" >> "$GITHUB_OUTPUT"
+            cat "$log"
+            exit 0
+          fi
+          cat "$log"
+          echo "::error::Tests fail with the regenerated client"
+          # Indented, so that it is a Markdown code block whatever it contains.
+          excerpt="$(grep -E -A 2 "^error|panicked at" "$log" | head -n 60 | cut -c 1-300 | sed 's/^/    /' || true)"
+          delimiter="EOF-$(uuidgen)"
+          {
+            echo "passed=false"
+            echo "summary<<$delimiter"
+            echo "### ❌ Tests fail with the regenerated client"
+            echo
+            echo "Either the API changed and a test needs an update, or the generated code is wrong."
+            echo "Fix it on main: the next generation overwrites commits on this branch."
+            echo
+            echo "$excerpt"
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
+          {
+            echo "### ❌ Tests fail with the regenerated client"
+            echo
+            echo "$excerpt"
+          } >> "$GITHUB_STEP_SUMMARY"
+
       - name: Upload API change review evidence
         if: always()
         uses: actions/upload-artifact@v7
@@ -138,6 +174,7 @@ jobs:
             target/reports/api-change/after.json
             target/reports/api-change/report.json
             target/reports/api-change/report.md
+            target/reports/api-change/tests.log
           if-no-files-found: warn
 
       - name: Cleanup transient files
@@ -217,9 +254,9 @@ jobs:
             
             ### Verification
             ✅ Code compiles successfully
-            ✅ All tests pass
-            ✅ Clippy checks pass
-            
+            ✅ Clippy checks pass on the generated code
+            ${{ steps.tests.outputs.passed == 'true' && '✅ All tests pass' || steps.tests.outputs.summary }}
+
             ### Version bump
 
             The commit type `${{ steps.api-report.outputs.commit_type }}` comes from the API
@@ -239,7 +276,7 @@ jobs:
             Rust semver analysis. A flagged removal requires explicit maintainer or
             designated senior reviewer approval before merging. Include the accepted
             head, affected surface, migration and version decision in the review.
-            A PR with a flagged removal stays in draft until a reviewer marks it ready.
+            A PR with a flagged removal or failing tests stays in draft until a reviewer marks it ready.
 
             Release reviewers can follow this generation PR from the release
             comparison and use its workflow run to inspect the report artifact.
@@ -247,9 +284,9 @@ jobs:
             preserve this review evidence through the release.
           branch: auto-update/client-generation
           delete-branch: true
-          # A breaking removal cannot be merged until a human reviewer marks
-          # the PR ready after reviewing the attached report.
-          draft: ${{ steps.api-report.outputs.removals_flagged == 'true' && 'always-true' || 'false' }}
+          # A breaking removal or a failing test cannot be merged until a human
+          # reviewer marks the PR ready after reviewing the attached report.
+          draft: ${{ (steps.api-report.outputs.removals_flagged == 'true' || steps.tests.outputs.passed != 'true') && 'always-true' || 'false' }}
           labels: |
             automated
             dependencies
@@ -271,6 +308,13 @@ jobs:
             echo "GitHub App token missing. Ensure BOT_APP_ID and BOT_PRIVATE_KEY are configured." >&2
             exit 1
           fi
+
+      # Last, so that the PR exists by now.
+      - name: Fail when the tests failed
+        if: steps.tests.outputs.passed != 'true'
+        run: |
+          echo "::error::Tests fail with the regenerated client; see the Run tests step."
+          exit 1
 
   keepalive:
     runs-on: ubuntu-latest

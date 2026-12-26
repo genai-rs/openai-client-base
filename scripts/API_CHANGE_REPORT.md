@@ -78,10 +78,14 @@ are review evidence, not generation caches or approved upstream substitutes.
 ## PR and release review integration
 
 The Generate Client workflow captures `before.json` before running
-`generate.sh`, then captures `after.json` after compilation, lint, tests and
-formatting pass. It publishes `report.json` and `report.md`, places the Markdown
+`generate.sh`, then captures `after.json` after compilation, lint and formatting
+of the generated code pass. The tests run after the report: when they fail, the
+generated PR is still created, as a draft with the failures in its description,
+and the run fails at the end. The report decides the commit type, the tests
+whether the PR is ready. Fix a test on main, since the next generation overwrites
+the PR's branch. The workflow publishes `report.json` and `report.md`, places the Markdown
 report in the Actions run summary, and links the run from the generated PR. The
-four files are uploaded as the `api-change-report` artifact. Generation is not
+four files and the test log (`tests.log`) are uploaded as the `api-change-report` artifact. Generation is not
 gated on whether any consumer of this crate still compiles against the
 candidate; the report and human review cover API changes.
 
@@ -91,7 +95,7 @@ disables any existing auto-merge request and removes that label, which is
 consumed by the genai-ci-bot workflow. With both auto-merge paths removed, a
 human must merge the generated PR. The PR body requires explicit maintainer
 or designated senior reviewer approval for a flagged removal; the workflow
-creates flagged-removal PRs as drafts, which must be explicitly marked ready
+creates PRs with a flagged removal or failing tests as drafts, which must be explicitly marked ready
 before they can be merged. It applies that draft state to existing generated
 PRs as well as new ones. The PR body records the accepted head, affected surface,
 migration and version decision. The release-plz
