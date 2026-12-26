@@ -152,6 +152,28 @@ class APIChangeReportTests(unittest.TestCase):
         self.assertEqual(set(snap["surface"]["enums"]["#/components/schemas/Mode"]),
                          {'"on"', '"off"', '"2026-10-17"', 'true', 'false', '"false"'})
 
+    def test_const_is_a_single_value_enum(self):
+        def surface(node):
+            path = self.root / "spec.json"
+            path.write_text(json.dumps({"openapi": "3.1.0", "paths": {}, "components": {"schemas": {
+                "Status": {"type": "object", "properties": {"type": node}}}}}))
+            return snapshot(path, self.root, "https://example.test/spec", "7.15.0", "a" * 40)
+
+        enum = surface({"type": "string", "enum": ["active"]})
+        const = surface({"type": "string", "const": "active"})
+        for before, after in ((enum, const), (const, enum)):
+            report = compare(before, after)
+            self.assertFalse(report["removals_flagged"])
+            self.assertEqual(report["changes"]["enums"], [])
+            self.assertEqual(report["commit_type"], "chore")
+
+        # A different value, or losing one of several, still removes a wire value.
+        for before, after in ((const, surface({"type": "string", "const": "locked"})),
+                              (surface({"type": "string", "enum": ["active", "locked"]}), const)):
+            report = compare(before, after)
+            self.assertTrue(report["removals_flagged"])
+            self.assertEqual(report["commit_type"], "feat!")
+
     def test_cli_is_deterministic_read_only_and_needs_no_rustdoc_or_subprocess_tools(self):
         source = self.root / "spec.json"
         source.write_bytes((FIXTURES / "before.json").read_bytes())
