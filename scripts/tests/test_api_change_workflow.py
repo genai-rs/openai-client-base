@@ -42,7 +42,7 @@ class APIChangeWorkflowTests(unittest.TestCase):
         self.assertIn("actions/runs/${{ github.run_id }}", pr["with"]["body"])
         self.assertNotIn("automerge", pr["with"]["labels"])
         self.assertIn("removals_flagged", pr["with"]["draft"])
-        self.assertIn("== 'true' && 'always-true'", pr["with"]["draft"])
+        self.assertIn("&& 'always-true'", pr["with"]["draft"])
         self.assertIn("stays in draft", pr["with"]["body"])
         # release-plz bumps from the commit message (rebase merges), so the
         # report's commit type goes into the commit and the title.
@@ -62,6 +62,56 @@ class APIChangeWorkflowTests(unittest.TestCase):
         self.assertIn("--remove-label automerge", cleanup["run"])
         self.assertIn("has_automerge_label=", cleanup["run"])
         self.assertIn("Could not read generated PR labels", cleanup["run"])
+
+    def test_failing_tests_leave_a_draft_pr_and_a_failed_run(self):
+        verify_i, verify = self.named("Verify generation succeeded")
+        report_i, _ = self.named("Compare generated API with baseline")
+        tests_i, tests = self.named("Run tests")
+        artifact_i, artifact = self.named("Upload API change review evidence")
+        pr_i, pr = self.named("Create Pull Request")
+        fail_i, fail = self.named("Fail when the tests failed")
+        self.assertEqual([verify_i, report_i, tests_i, artifact_i, pr_i, fail_i],
+                         sorted([verify_i, report_i, tests_i, artifact_i, pr_i, fail_i]))
+        self.assertEqual(fail_i, len(self.steps) - 1)
+        # Compiling a test can fail like running one, so neither blocks the report.
+        self.assertNotIn("cargo test", verify["run"])
+        self.assertNotIn("--all-targets", verify["run"])
+        self.assertIn("tests.log", artifact["with"]["path"])
+        self.assertIn("steps.tests.outputs.passed != 'true'", pr["with"]["draft"])
+        self.assertIn("steps.tests.outputs.summary", pr["with"]["body"])
+        self.assertEqual(fail["if"], "steps.tests.outputs.passed != 'true'")
+        self.assertIn("exit 1", fail["run"])
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "target/reports/api-change").mkdir(parents=True)
+            cargo = root / "cargo"
+            cargo.write_text(textwrap.dedent("""\
+                #!/usr/bin/env bash
+                [ "$1" = "$CARGO_FAILS" ] || exit 0
+                echo "error: $1 failed"
+                echo "thread 'smoke' panicked at tests/smoke.rs:1:1:"
+                echo 'missing field `has_more`'
+                exit 101
+            """))
+            cargo.chmod(0o755)
+            for fails in ("", "clippy", "test"):
+                with self.subTest(fails=fails):
+                    output, summary = root / "output", root / "summary"
+                    output.write_text("")
+                    summary.write_text("")
+                    env = {**os.environ, "PATH": f"{root}{os.pathsep}{os.environ['PATH']}", "CARGO_FAILS": fails,
+                           "GITHUB_OUTPUT": str(output), "GITHUB_STEP_SUMMARY": str(summary)}
+                    result = subprocess.run(["bash", "--noprofile", "--norc", "-e", "-c", tests["run"]],
+                                            cwd=root, env=env, text=True, capture_output=True)
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    if not fails:
+                        self.assertEqual(output.read_text(), "passed=true\n")
+                        continue
+                    self.assertTrue(output.read_text().startswith("passed=false\nsummary<<EOF-"))
+                    for text in (output.read_text(), summary.read_text()):
+                        self.assertIn(f"    error: {fails} failed", text)
+                        self.assertIn("    missing field `has_more`", text)
 
     def test_report_reads_the_fetched_json_spec(self):
         fetch = (ROOT / "scripts/fetch_spec.sh").read_text()
