@@ -42,7 +42,10 @@ async fn list_models_sends_bearer_and_user_agent_and_parses_body() {
         .and(header("user-agent", USER_AGENT))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({
             "object": "list",
-            "data": [{"id": "gpt-test", "object": "model", "created": 1_686_935_002, "owned_by": "openai"}]
+            "data": [{"id": "gpt-test", "object": "model", "created": 1_686_935_002, "owned_by": "openai"}],
+            "first_id": "gpt-test",
+            "last_id": "gpt-test",
+            "has_more": false
         })))
         .expect(1)
         .mount(&server)
@@ -215,9 +218,13 @@ async fn per_call_base_url_replaces_the_configured_base_path() {
     Mock::given(method("GET"))
         .and(path("/v2/models"))
         .and(header("authorization", "Bearer sk-test-token"))
-        .respond_with(
-            ResponseTemplate::new(200).set_body_json(json!({"object": "list", "data": []})),
-        )
+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
+            "object": "list",
+            "data": [],
+            "first_id": null,
+            "last_id": null,
+            "has_more": false
+        })))
         .expect(1)
         .mount(&other)
         .await;

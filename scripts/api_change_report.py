@@ -99,6 +99,10 @@ def inventory(spec):
                 raise ValueError(f"enum must be an array at {location}")
             # JSON strings preserve wire types: false, 0 and "0" differ.
             enums[location] = sorted({canonical(v) for v in node["enum"]})
+        elif "const" in node:
+            # `const: x` allows the same wire value as `enum: [x]`; OpenAI
+            # rewrites one as the other, which must not count as a removal.
+            enums[location] = [canonical(node["const"])]
         for key in ("properties", "patternProperties", "$defs", "dependentSchemas"):
             for name, value in node.get(key, {}).items():
                 schema(value, pointer(pointer(location, key), name))
