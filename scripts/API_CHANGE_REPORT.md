@@ -8,6 +8,7 @@ It never runs the generator, rustdoc, Cargo, Git, or a network command.
 The report flags removed method/path operations and component schemas, renamed
 operation IDs, changed declared required-field sets and enum wire values
 (including inline/nested schemas), and added/removed/changed generated Rust files.
+A `const` counts as an enum with that one value, so a spec that rewrites one as the other has no change.
 It preserves enum wire types and treats operation IDs separately from endpoint
 identity. Additions also need review: an added Rust enum variant or struct field
 can break a consumer even if upstream considers it additive.
