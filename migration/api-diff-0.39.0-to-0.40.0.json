@@ -1,0 +1,489 @@
+{
+  "source_heads": {
+    "reference": "git:v0.39.0+openai.2.3.0.20261219",
+    "candidate": "generated-client PR #345 (aa90580d)"
+  },
+  "method": "Source declaration census of public model exports, struct fields, enum variants (names and tuple/struct payloads, generic enums such as apis::Error<T> included), function signatures, and hand-written trait impls (e.g. From) on public types, plus derive and serde-field-attribute differences. This is not an exhaustive Rust public API or semver check: it does not expand derives or macros, resolve blanket impls, or resolve every visibility/re-export interaction.",
+  "registry_source_rs_files": 3629,
+  "current_source_rs_files": 3633,
+  "source_files_added": [
+    "models/project_cyber_access_param.rs",
+    "models/public_project_access_programs.rs",
+    "models/public_project_cyber_access.rs",
+    "models/update_project_access_programs_param.rs"
+  ],
+  "source_files_removed": [],
+  "source_files_modified": [
+    "apis/models_api.rs",
+    "apis/realtime_api.rs",
+    "models/_misalignment_error_type.rs",
+    "models/beta_create_model_response_properties.rs",
+    "models/beta_create_response.rs",
+    "models/beta_create_response_properties.rs",
+    "models/beta_misalignment_error_type.rs",
+    "models/beta_model_response_properties.rs",
+    "models/beta_personality_enum.rs",
+    "models/beta_reasoning_effort.rs",
+    "models/beta_reasoning_mode_enum.rs",
+    "models/beta_response.rs",
+    "models/beta_response_steer_error_code.rs",
+    "models/beta_response_steer_pending_reason.rs",
+    "models/beta_responses_client_event_response_create.rs",
+    "models/beta_url_citation_body.rs",
+    "models/chat_completion_request_message_content_part_image_image_url.rs",
+    "models/create_chat_completion_request.rs",
+    "models/create_container_body_expires_after.rs",
+    "models/create_embedding_request_input.rs",
+    "models/create_model_response_properties.rs",
+    "models/create_response.rs",
+    "models/create_response_properties.rs",
+    "models/list_models_response.rs",
+    "models/live_initial_session_audio_output_param.rs",
+    "models/live_initial_session_audio_param.rs",
+    "models/live_session_closed.rs",
+    "models/live_session_usage.rs",
+    "models/live_session_usage_updated.rs",
+    "models/mod.rs",
+    "models/model_response_properties.rs",
+    "models/personality_enum.rs",
+    "models/project.rs",
+    "models/project_update_request.rs",
+    "models/reasoning_effort.rs",
+    "models/reasoning_mode_enum.rs",
+    "models/response.rs",
+    "models/response_steer_error_code.rs",
+    "models/response_steer_pending_reason.rs",
+    "models/responses_client_event_response_create.rs",
+    "models/url_citation_body.rs",
+    "models/voice_ids_or_custom_voice.rs"
+  ],
+  "model_exports_added": [
+    "ProjectCyberAccessParam",
+    "PublicProjectAccessPrograms",
+    "PublicProjectCyberAccess",
+    "UpdateProjectAccessProgramsParam"
+  ],
+  "model_exports_removed": [],
+  "public_functions_added_or_signature_changed": [
+    {
+      "file": "apis/models_api.rs",
+      "name": "list_models",
+      "signature": "pub async fn list_models( configuration: &configuration::Configuration, limit: Option<i64>, order: Option<&str>, after: Option<&str>, options: Option<&timvw_rust_runtime::RequestOptions>, ) -> Result<models::ListModelsResponse, Error<ListModelsError>>"
+    },
+    {
+      "file": "apis/models_api.rs",
+      "name": "list_models_response",
+      "signature": "pub async fn list_models_response( configuration: &configuration::Configuration, limit: Option<i64>, order: Option<&str>, after: Option<&str>, options: Option<&timvw_rust_runtime::RequestOptions>, ) -> Result<super::ApiResponse<models::ListModelsResponse>, Error<ListModelsError>>"
+    },
+    {
+      "file": "models/list_models_response.rs",
+      "name": "new",
+      "signature": "pub fn new( object: Object, data: Vec<models::Model>, first_id: Option<String>, last_id: Option<String>, has_more: bool, ) -> ListModelsResponse"
+    },
+    {
+      "file": "models/public_project_access_programs.rs",
+      "name": "build",
+      "signature": "pub fn build(self) -> PublicProjectAccessPrograms"
+    },
+    {
+      "file": "models/public_project_access_programs.rs",
+      "name": "new",
+      "signature": "pub fn new(cyber: models::PublicProjectCyberAccess) -> PublicProjectAccessPrograms"
+    },
+    {
+      "file": "models/update_project_access_programs_param.rs",
+      "name": "build",
+      "signature": "pub fn build(self) -> UpdateProjectAccessProgramsParam"
+    },
+    {
+      "file": "models/update_project_access_programs_param.rs",
+      "name": "new",
+      "signature": "pub fn new() -> UpdateProjectAccessProgramsParam"
+    }
+  ],
+  "public_functions_removed_or_signature_changed": [
+    {
+      "file": "apis/models_api.rs",
+      "name": "list_models",
+      "signature": "pub async fn list_models( configuration: &configuration::Configuration, options: Option<&timvw_rust_runtime::RequestOptions>, ) -> Result<models::ListModelsResponse, Error<ListModelsError>>"
+    },
+    {
+      "file": "apis/models_api.rs",
+      "name": "list_models_response",
+      "signature": "pub async fn list_models_response( configuration: &configuration::Configuration, options: Option<&timvw_rust_runtime::RequestOptions>, ) -> Result<super::ApiResponse<models::ListModelsResponse>, Error<ListModelsError>>"
+    },
+    {
+      "file": "models/list_models_response.rs",
+      "name": "new",
+      "signature": "pub fn new(object: Object, data: Vec<models::Model>) -> ListModelsResponse"
+    }
+  ],
+  "public_model_field_changes": [
+    {
+      "file": "models/list_models_response.rs",
+      "model": "ListModelsResponse",
+      "field": "first_id",
+      "registry": null,
+      "current": "Option<String>"
+    },
+    {
+      "file": "models/list_models_response.rs",
+      "model": "ListModelsResponse",
+      "field": "has_more",
+      "registry": null,
+      "current": "bool"
+    },
+    {
+      "file": "models/list_models_response.rs",
+      "model": "ListModelsResponse",
+      "field": "last_id",
+      "registry": null,
+      "current": "Option<String>"
+    },
+    {
+      "file": "models/live_initial_session_audio_output_param.rs",
+      "model": "LiveInitialSessionAudioOutputParam",
+      "field": "gain_db",
+      "registry": null,
+      "current": "Option<f64>"
+    },
+    {
+      "file": "models/live_session_usage.rs",
+      "model": "LiveSessionUsage",
+      "field": "video_seconds",
+      "registry": null,
+      "current": "Option<i64>"
+    },
+    {
+      "file": "models/project.rs",
+      "model": "Project",
+      "field": "access_programs",
+      "registry": null,
+      "current": "Option<models::PublicProjectAccessPrograms>"
+    },
+    {
+      "file": "models/project_update_request.rs",
+      "model": "ProjectUpdateRequest",
+      "field": "access_programs",
+      "registry": null,
+      "current": "Option<models::UpdateProjectAccessProgramsParam>"
+    },
+    {
+      "file": "models/public_project_access_programs.rs",
+      "model": "PublicProjectAccessPrograms",
+      "field": "cyber",
+      "registry": null,
+      "current": "models::PublicProjectCyberAccess"
+    },
+    {
+      "file": "models/update_project_access_programs_param.rs",
+      "model": "UpdateProjectAccessProgramsParam",
+      "field": "cyber",
+      "registry": null,
+      "current": "Option<models::ProjectCyberAccessParam>"
+    }
+  ],
+  "public_enum_variant_changes": [
+    {
+      "file": "apis/models_api.rs",
+      "enum": "ListModelsError",
+      "added": [
+        "Status400"
+      ],
+      "removed": []
+    },
+    {
+      "file": "models/_misalignment_error_type.rs",
+      "enum": "MisalignmentErrorType",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/beta_misalignment_error_type.rs",
+      "enum": "BetaMisalignmentErrorType",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/beta_personality_enum.rs",
+      "enum": "BetaPersonalityEnum",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/beta_reasoning_mode_enum.rs",
+      "enum": "BetaReasoningModeEnum",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/beta_response_steer_error_code.rs",
+      "enum": "BetaResponseSteerErrorCode",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/beta_response_steer_pending_reason.rs",
+      "enum": "BetaResponseSteerPendingReason",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/personality_enum.rs",
+      "enum": "PersonalityEnum",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/project_cyber_access_param.rs",
+      "enum": "ProjectCyberAccessParam",
+      "added": [
+        "DaybreakBlue",
+        "Standard"
+      ],
+      "removed": []
+    },
+    {
+      "file": "models/public_project_cyber_access.rs",
+      "enum": "PublicProjectCyberAccess",
+      "added": [
+        "DaybreakBlue",
+        "DaybreakRed",
+        "OrganizationManaged",
+        "Standard",
+        "Unknown"
+      ],
+      "removed": []
+    },
+    {
+      "file": "models/reasoning_mode_enum.rs",
+      "enum": "ReasoningModeEnum",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/response_steer_error_code.rs",
+      "enum": "ResponseSteerErrorCode",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/response_steer_pending_reason.rs",
+      "enum": "ResponseSteerPendingReason",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    },
+    {
+      "file": "models/voice_ids_or_custom_voice.rs",
+      "enum": "VoiceIdsOrCustomVoice",
+      "added": [
+        "String"
+      ],
+      "removed": [
+        "Text"
+      ]
+    }
+  ],
+  "public_derive_changes": [
+    {
+      "file": "models/project_cyber_access_param.rs",
+      "type": "ProjectCyberAccessParam",
+      "registry": null,
+      "current": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Deserialize",
+        "Eq",
+        "Hash",
+        "Ord",
+        "PartialEq",
+        "PartialOrd",
+        "Serialize"
+      ]
+    },
+    {
+      "file": "models/public_project_cyber_access.rs",
+      "type": "PublicProjectCyberAccess",
+      "registry": null,
+      "current": [
+        "Clone",
+        "Copy",
+        "Debug",
+        "Deserialize",
+        "Eq",
+        "Hash",
+        "Ord",
+        "PartialEq",
+        "PartialOrd",
+        "Serialize"
+      ]
+    }
+  ],
+  "serde_field_attribute_changes": [
+    {
+      "file": "models/list_models_response.rs",
+      "model": "ListModelsResponse",
+      "field": "first_id",
+      "registry": null,
+      "current": "#[serde(rename = \"first_id\", default)]"
+    },
+    {
+      "file": "models/list_models_response.rs",
+      "model": "ListModelsResponse",
+      "field": "has_more",
+      "registry": null,
+      "current": "#[serde(rename = \"has_more\")]"
+    },
+    {
+      "file": "models/list_models_response.rs",
+      "model": "ListModelsResponse",
+      "field": "last_id",
+      "registry": null,
+      "current": "#[serde(rename = \"last_id\", default)]"
+    },
+    {
+      "file": "models/live_initial_session_audio_output_param.rs",
+      "model": "LiveInitialSessionAudioOutputParam",
+      "field": "gain_db",
+      "registry": null,
+      "current": "#[serde(rename = \"gain_db\", skip_serializing_if = \"Option::is_none\")]"
+    },
+    {
+      "file": "models/live_session_usage.rs",
+      "model": "LiveSessionUsage",
+      "field": "video_seconds",
+      "registry": null,
+      "current": "#[serde(rename = \"video_seconds\", skip_serializing_if = \"Option::is_none\")]"
+    },
+    {
+      "file": "models/project.rs",
+      "model": "Project",
+      "field": "access_programs",
+      "registry": null,
+      "current": "#[serde(rename = \"access_programs\", skip_serializing_if = \"Option::is_none\")]"
+    },
+    {
+      "file": "models/project_update_request.rs",
+      "model": "ProjectUpdateRequest",
+      "field": "access_programs",
+      "registry": null,
+      "current": "#[serde(rename = \"access_programs\", skip_serializing_if = \"Option::is_none\")]"
+    },
+    {
+      "file": "models/public_project_access_programs.rs",
+      "model": "PublicProjectAccessPrograms",
+      "field": "cyber",
+      "registry": null,
+      "current": "#[serde(rename = \"cyber\")]"
+    },
+    {
+      "file": "models/update_project_access_programs_param.rs",
+      "model": "UpdateProjectAccessProgramsParam",
+      "field": "cyber",
+      "registry": null,
+      "current": "#[serde(rename = \"cyber\", skip_serializing_if = \"Option::is_none\")]"
+    }
+  ],
+  "public_enum_variant_payload_changes": [],
+  "public_trait_impl_changes": [
+    {
+      "file": "models/project_cyber_access_param.rs",
+      "type": "ProjectCyberAccessParam",
+      "added": [
+        "impl crate::models::validation::Validate for ProjectCyberAccessParam",
+        "impl std::fmt::Display for ProjectCyberAccessParam",
+        "impl::std::convert::TryFrom<&::std::string::String> for ProjectCyberAccessParam",
+        "impl::std::convert::TryFrom<&str> for ProjectCyberAccessParam",
+        "impl::std::convert::TryFrom<::std::string::String> for ProjectCyberAccessParam",
+        "impl::std::str::FromStr for ProjectCyberAccessParam"
+      ],
+      "removed": []
+    },
+    {
+      "file": "models/public_project_access_programs.rs",
+      "type": "PublicProjectAccessPrograms",
+      "added": [
+        "impl crate::models::validation::Validate for PublicProjectAccessPrograms"
+      ],
+      "removed": []
+    },
+    {
+      "file": "models/public_project_cyber_access.rs",
+      "type": "PublicProjectCyberAccess",
+      "added": [
+        "impl crate::models::validation::Validate for PublicProjectCyberAccess",
+        "impl std::fmt::Display for PublicProjectCyberAccess",
+        "impl::std::convert::TryFrom<&::std::string::String> for PublicProjectCyberAccess",
+        "impl::std::convert::TryFrom<&str> for PublicProjectCyberAccess",
+        "impl::std::convert::TryFrom<::std::string::String> for PublicProjectCyberAccess",
+        "impl::std::str::FromStr for PublicProjectCyberAccess"
+      ],
+      "removed": []
+    },
+    {
+      "file": "models/update_project_access_programs_param.rs",
+      "type": "UpdateProjectAccessProgramsParam",
+      "added": [
+        "impl crate::models::validation::Validate for UpdateProjectAccessProgramsParam"
+      ],
+      "removed": []
+    }
+  ],
+  "counts": {
+    "model_exports_added": 4,
+    "model_exports_removed": 0,
+    "public_functions_added_or_signature_changed": 7,
+    "public_functions_removed_or_signature_changed": 3,
+    "public_model_field_changes": 9,
+    "public_enum_types_with_variant_changes": 14,
+    "public_enum_variants_added": 19,
+    "public_enum_variants_removed": 11,
+    "public_derive_changes": 2,
+    "serde_field_attribute_changes": 9,
+    "public_enum_variant_payload_changes": 0,
+    "public_types_with_trait_impl_changes": 4,
+    "public_trait_impls_added": 14,
+    "public_trait_impls_removed": 0
+  }
+}
