@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// LiveSessionUsageUpdated : Reports cumulative Live audio usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.
+/// LiveSessionUsageUpdated : Reports cumulative Live usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = live_session_usage_updated_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LiveSessionUsageUpdated {
@@ -31,7 +31,7 @@ pub struct LiveSessionUsageUpdated {
 }
 
 impl LiveSessionUsageUpdated {
-    /// Reports cumulative Live audio usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.
+    /// Reports cumulative Live usage and, when available, the most recent context-window usage. Delegated Responses token usage is reported separately in response.event events.
     pub fn new(
         event_id: String,
         r#type: Type,

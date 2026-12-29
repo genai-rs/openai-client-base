@@ -58,6 +58,8 @@ pub struct Project {
     pub external_key_id: Option<Option<String>>,
     #[serde(rename = "residency", skip_serializing_if = "Option::is_none")]
     pub residency: Option<models::PublicProjectResidency>,
+    #[serde(rename = "access_programs", skip_serializing_if = "Option::is_none")]
+    pub access_programs: Option<models::PublicProjectAccessPrograms>,
 }
 
 impl Project {
@@ -72,6 +74,7 @@ impl Project {
             status: None,
             external_key_id: None,
             residency: None,
+            access_programs: None,
         }
     }
 }

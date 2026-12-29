@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// LiveSessionClosed : Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative audio usage. A connection closing without this event does not confirm successful finalization.
+/// LiveSessionClosed : Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative Live usage. A connection closing without this event does not confirm successful finalization.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = live_session_closed_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LiveSessionClosed {
@@ -33,7 +33,7 @@ pub struct LiveSessionClosed {
 }
 
 impl LiveSessionClosed {
-    /// Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative audio usage. A connection closing without this event does not confirm successful finalization.
+    /// Returned after the Live session finishes finalizing, with the close reason, final session snapshot, and cumulative Live usage. A connection closing without this event does not confirm successful finalization.
     pub fn new(
         event_id: String,
         r#type: Type,

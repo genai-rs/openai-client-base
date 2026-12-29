@@ -20,10 +20,10 @@ pub struct UrlCitationBody {
     /// The URL of the web resource.
     #[serde(rename = "url")]
     pub url: String,
-    /// The index of the first character of the URL citation in the message.
+    /// Where the citation starts in this part's `text`. Count Unicode code points from zero.
     #[serde(rename = "start_index")]
     pub start_index: i64,
-    /// The index of the last character of the URL citation in the message.
+    /// The position immediately after the citation in this part's `text`. Count Unicode code points from zero. If the citation ends the part, `end_index` equals the length of `text` in code points.
     #[serde(rename = "end_index")]
     pub end_index: i64,
     /// The title of the web resource.
