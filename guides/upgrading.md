@@ -5,9 +5,8 @@ version. Each one has a migration note in [`migration/`](../migration), next to 
 (`api-diff-<from>-to-<to>.json`, written by `scripts/check_public_api.sh`). The [CHANGELOG](../CHANGELOG.md) lists
 every release.
 
-- **0.40.0** (unreleased; OpenAI spec of 2026-12-23, timvw-rust 0.43.0): `ListModelsResponse` gains `first_id`,
-  `last_id` and the required `has_more`, and `list_models` takes `limit`, `order` and `after`; the `Text` variant of
-  eleven unions, such as `PersonalityEnum` and `VoiceIdsOrCustomVoice`, is now `String`; projects gain
+- **0.40.0** (unreleased; OpenAI spec of 2026-12-29, timvw-rust 0.43.1): `ListModelsResponse` gains `first_id`,
+  `last_id` and the required `has_more`, and `list_models` takes `limit`, `order` and `after`; projects gain
   `access_programs`. See [`api-diff-0.39.0-to-0.40.0.md`](../migration/api-diff-0.39.0-to-0.40.0.md).
 - **0.37.0** (unreleased; timvw-rust with `splitCrates`): the crate is a workspace of twelve crates, the facade
   `openai-client-base` re-exporting eleven internal ones under the same paths and features, so that it compiles and

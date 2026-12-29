@@ -1,7 +1,7 @@
 {
   "source_heads": {
     "reference": "git:v0.39.0+openai.2.3.0.20261219",
-    "candidate": "generated-client PR #345 (aa90580d)"
+    "candidate": "generated-client PR #345 (97df5383)"
   },
   "method": "Source declaration census of public model exports, struct fields, enum variants (names and tuple/struct payloads, generic enums such as apis::Error<T> included), function signatures, and hand-written trait impls (e.g. From) on public types, plus derive and serde-field-attribute differences. This is not an exhaustive Rust public API or semver check: it does not expand derives or macros, resolve blanket impls, or resolve every visibility/re-export interaction.",
   "registry_source_rs_files": 3629,
@@ -16,18 +16,12 @@
   "source_files_modified": [
     "apis/models_api.rs",
     "apis/realtime_api.rs",
-    "models/_misalignment_error_type.rs",
     "models/beta_create_model_response_properties.rs",
     "models/beta_create_response.rs",
     "models/beta_create_response_properties.rs",
-    "models/beta_misalignment_error_type.rs",
     "models/beta_model_response_properties.rs",
-    "models/beta_personality_enum.rs",
     "models/beta_reasoning_effort.rs",
-    "models/beta_reasoning_mode_enum.rs",
     "models/beta_response.rs",
-    "models/beta_response_steer_error_code.rs",
-    "models/beta_response_steer_pending_reason.rs",
     "models/beta_responses_client_event_response_create.rs",
     "models/beta_url_citation_body.rs",
     "models/chat_completion_request_message_content_part_image_image_url.rs",
@@ -45,17 +39,12 @@
     "models/live_session_usage_updated.rs",
     "models/mod.rs",
     "models/model_response_properties.rs",
-    "models/personality_enum.rs",
     "models/project.rs",
     "models/project_update_request.rs",
     "models/reasoning_effort.rs",
-    "models/reasoning_mode_enum.rs",
     "models/response.rs",
-    "models/response_steer_error_code.rs",
-    "models/response_steer_pending_reason.rs",
     "models/responses_client_event_response_create.rs",
-    "models/url_citation_body.rs",
-    "models/voice_ids_or_custom_voice.rs"
+    "models/url_citation_body.rs"
   ],
   "model_exports_added": [
     "ProjectCyberAccessParam",
@@ -193,76 +182,6 @@
       "removed": []
     },
     {
-      "file": "models/_misalignment_error_type.rs",
-      "enum": "MisalignmentErrorType",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/beta_misalignment_error_type.rs",
-      "enum": "BetaMisalignmentErrorType",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/beta_personality_enum.rs",
-      "enum": "BetaPersonalityEnum",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/beta_reasoning_mode_enum.rs",
-      "enum": "BetaReasoningModeEnum",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/beta_response_steer_error_code.rs",
-      "enum": "BetaResponseSteerErrorCode",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/beta_response_steer_pending_reason.rs",
-      "enum": "BetaResponseSteerPendingReason",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/personality_enum.rs",
-      "enum": "PersonalityEnum",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
       "file": "models/project_cyber_access_param.rs",
       "enum": "ProjectCyberAccessParam",
       "added": [
@@ -282,46 +201,6 @@
         "Unknown"
       ],
       "removed": []
-    },
-    {
-      "file": "models/reasoning_mode_enum.rs",
-      "enum": "ReasoningModeEnum",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/response_steer_error_code.rs",
-      "enum": "ResponseSteerErrorCode",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/response_steer_pending_reason.rs",
-      "enum": "ResponseSteerPendingReason",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
-    },
-    {
-      "file": "models/voice_ids_or_custom_voice.rs",
-      "enum": "VoiceIdsOrCustomVoice",
-      "added": [
-        "String"
-      ],
-      "removed": [
-        "Text"
-      ]
     }
   ],
   "public_derive_changes": [
@@ -476,9 +355,9 @@
     "public_functions_added_or_signature_changed": 7,
     "public_functions_removed_or_signature_changed": 3,
     "public_model_field_changes": 9,
-    "public_enum_types_with_variant_changes": 14,
-    "public_enum_variants_added": 19,
-    "public_enum_variants_removed": 11,
+    "public_enum_types_with_variant_changes": 3,
+    "public_enum_variants_added": 8,
+    "public_enum_variants_removed": 0,
     "public_derive_changes": 2,
     "serde_field_attribute_changes": 9,
     "public_enum_variant_payload_changes": 0,
