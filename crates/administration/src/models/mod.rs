@@ -1095,6 +1095,10 @@ pub mod project_create_request;
 #[cfg(feature = "administration-types")]
 pub use self::project_create_request::ProjectCreateRequest;
 #[cfg(feature = "administration-types")]
+pub mod project_cyber_access_param;
+#[cfg(feature = "administration-types")]
+pub use self::project_cyber_access_param::ProjectCyberAccessParam;
+#[cfg(feature = "administration-types")]
 pub mod project_data_retention;
 #[cfg(feature = "administration-types")]
 pub use self::project_data_retention::ProjectDataRetention;
@@ -1282,6 +1286,14 @@ pub use self::public_organization_cost_result_model::PublicOrganizationCostResul
 pub mod public_organization_costs_resource;
 #[cfg(feature = "administration-types")]
 pub use self::public_organization_costs_resource::PublicOrganizationCostsResource;
+#[cfg(feature = "administration-types")]
+pub mod public_project_access_programs;
+#[cfg(feature = "administration-types")]
+pub use self::public_project_access_programs::PublicProjectAccessPrograms;
+#[cfg(feature = "administration-types")]
+pub mod public_project_cyber_access;
+#[cfg(feature = "administration-types")]
+pub use self::public_project_cyber_access::PublicProjectCyberAccess;
 #[cfg(feature = "administration-types")]
 pub mod public_project_residency;
 #[cfg(feature = "administration-types")]
@@ -1506,6 +1518,10 @@ pub use self::update_platform_workload_identity_provider_body::UpdatePlatformWor
 pub mod update_platform_workload_identity_provider_body_verification;
 #[cfg(feature = "administration-types")]
 pub use self::update_platform_workload_identity_provider_body_verification::UpdatePlatformWorkloadIdentityProviderBodyVerification;
+#[cfg(feature = "administration-types")]
+pub mod update_project_access_programs_param;
+#[cfg(feature = "administration-types")]
+pub use self::update_project_access_programs_param::UpdateProjectAccessProgramsParam;
 #[cfg(feature = "administration-types")]
 pub mod update_project_api_key_body;
 #[cfg(feature = "administration-types")]

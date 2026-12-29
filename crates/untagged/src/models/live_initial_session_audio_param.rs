@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// LiveInitialSessionAudioParam : Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup.
+/// LiveInitialSessionAudioParam : Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice, gain, and format are immutable after startup.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = live_initial_session_audio_param_builder, finish_fn(vis = "", name = build_internal))]
 pub struct LiveInitialSessionAudioParam {
@@ -22,7 +22,7 @@ pub struct LiveInitialSessionAudioParam {
 }
 
 impl LiveInitialSessionAudioParam {
-    /// Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice and format are immutable after startup.
+    /// Startup audio configuration. Only primary WebSockets accept audio.format; WebRTC and SIP negotiate their media format. Voice, gain, and format are immutable after startup.
     pub fn new() -> LiveInitialSessionAudioParam {
         LiveInitialSessionAudioParam {
             format: None,

@@ -18,11 +18,29 @@ pub struct ListModelsResponse {
     pub object: Object,
     #[serde(rename = "data")]
     pub data: Vec<models::Model>,
+    #[serde(rename = "first_id", default)]
+    pub first_id: Option<String>,
+    #[serde(rename = "last_id", default)]
+    pub last_id: Option<String>,
+    #[serde(rename = "has_more")]
+    pub has_more: bool,
 }
 
 impl ListModelsResponse {
-    pub fn new(object: Object, data: Vec<models::Model>) -> ListModelsResponse {
-        ListModelsResponse { object, data }
+    pub fn new(
+        object: Object,
+        data: Vec<models::Model>,
+        first_id: Option<String>,
+        last_id: Option<String>,
+        has_more: bool,
+    ) -> ListModelsResponse {
+        ListModelsResponse {
+            object,
+            data,
+            first_id,
+            last_id,
+            has_more,
+        }
     }
 }
 
@@ -30,6 +48,7 @@ impl<S: list_models_response_builder::State> ListModelsResponseBuilder<S>
 where
     S::Object: list_models_response_builder::IsSet,
     S::Data: list_models_response_builder::IsSet,
+    S::HasMore: list_models_response_builder::IsSet,
 {
     /// Finish building and return the requested object
     #[inline(always)]

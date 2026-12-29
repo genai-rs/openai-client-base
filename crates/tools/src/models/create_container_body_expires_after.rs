@@ -10,7 +10,7 @@
 
 use serde::{Deserialize, Serialize};
 
-/// CreateContainerBodyExpiresAfter : Container expiration time in seconds relative to the 'anchor' time.
+/// CreateContainerBodyExpiresAfter : The container expires after the specified number of minutes of inactivity.
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize, bon::Builder)]
 #[builder(state_mod = create_container_body_expires_after_builder, finish_fn(vis = "", name = build_internal))]
 pub struct CreateContainerBodyExpiresAfter {
@@ -22,7 +22,7 @@ pub struct CreateContainerBodyExpiresAfter {
 }
 
 impl CreateContainerBodyExpiresAfter {
-    /// Container expiration time in seconds relative to the 'anchor' time.
+    /// The container expires after the specified number of minutes of inactivity.
     pub fn new(anchor: Anchor, minutes: i64) -> CreateContainerBodyExpiresAfter {
         CreateContainerBodyExpiresAfter { anchor, minutes }
     }

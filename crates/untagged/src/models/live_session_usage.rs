@@ -17,6 +17,9 @@ pub struct LiveSessionUsage {
     /// The cumulative billable duration in whole seconds. When present, the active and paused breakdown adds up to this total.
     #[serde(rename = "seconds")]
     pub seconds: i64,
+    /// Cumulative billable video duration in whole seconds. Video overlaps `seconds` and is charged separately. Omitted when video metering does not apply.
+    #[serde(rename = "video_seconds", skip_serializing_if = "Option::is_none")]
+    pub video_seconds: Option<i64>,
     /// The remaining billable seconds attributed to active audio and any unused prepaid duration.
     #[serde(rename = "active_seconds", skip_serializing_if = "Option::is_none")]
     pub active_seconds: Option<i64>,
@@ -30,6 +33,7 @@ impl LiveSessionUsage {
     pub fn new(seconds: i64) -> LiveSessionUsage {
         LiveSessionUsage {
             seconds,
+            video_seconds: None,
             active_seconds: None,
             paused_seconds: None,
         }

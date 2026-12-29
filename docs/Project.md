@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **status** | Option<**String**> | `active` or `archived` | [optional]
 **external_key_id** | Option<**String**> | The external key associated with the project. | [optional]
 **residency** | Option<[**models::PublicProjectResidency**](PublicProjectResidency.md)> |  | [optional]
+**access_programs** | Option<[**models::PublicProjectAccessPrograms**](PublicProjectAccessPrograms.md)> |  | [optional]
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 
