@@ -1,8 +1,9 @@
 # openai-client-base 0.39.0 → 0.40.0: the model list is paginated
 
-This release generates with `timvw-rust` 0.43.0 (unchanged) from the OpenAI spec at
-[`62d7cac5`](https://github.com/openai/openai-openapi/blob/62d7cac5fbb5ed2cc44ebe113812ed4b490a18a4/openapi.json)
-(2026-12-23). The census is `api-diff-0.39.0-to-0.40.0.json`.
+This release generates with `timvw-rust` 0.43.1 from the OpenAI spec at
+[`832ebbf9`](https://github.com/openai/openai-openapi/blob/832ebbf92bf305bd6f508eb6d6a0ef6cb7165233/openapi.json)
+(2026-12-29). The new generator version changes nothing by itself: the spec of 0.39.0 gives the same code. The census is
+`api-diff-0.39.0-to-0.40.0.json`.
 
 ## What changes
 
@@ -16,11 +17,6 @@ Breaking:
   `None`.
 - **`models_api::ListModelsError`** gains `Status400(ErrorResponse)`, for an `after` that is no longer visible. A
   `match` without a wildcard arm needs it.
-- **The `Text(String)` variant of eleven unions is now `String(String)`**: `PersonalityEnum`, `ReasoningModeEnum`,
-  `ResponseSteerErrorCode`, `ResponseSteerPendingReason`, `MisalignmentErrorType`, their `Beta*` twins, and
-  `VoiceIdsOrCustomVoice`. Neither their schemas nor the JSON changed: the generator names the variant differently
-  because of the new pagination schemas elsewhere in the spec. `From<String>`, `From<&str>` and `new_text` work as
-  before.
 - **New public fields**, which break struct literals without `..Default::default()` (`Project` and `LiveSessionUsage`
   have no `Default`; use `new` or the builder):
   - `access_programs` on `Project` and `ProjectUpdateRequest`;
@@ -62,17 +58,3 @@ loop {
 ```
 
 A mocked model list needs `"has_more": false`, and `first_id` and `last_id` to be complete.
-
-Rename the variant where you match on one of the eleven unions, and prefer `From` to construct one:
-
-<!-- not compiled: before/after fragments -->
-```rust
-// Before
-if let PersonalityEnum::Text(name) = &personality { /* ... */ }
-
-// After
-if let PersonalityEnum::String(name) = &personality { /* ... */ }
-
-// Both
-let personality = PersonalityEnum::from("friendly");
-```
