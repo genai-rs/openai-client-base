@@ -82,13 +82,19 @@ The Generate Client workflow captures `before.json` before running
 `generate.sh`, then captures `after.json` after compilation, lint and formatting
 of the generated code pass. The tests run after the report: when they fail, the
 generated PR is still created, as a draft with the failures in its description,
-and the run fails at the end. The report decides the commit type, the tests
+and the run fails at the end. The reports decide the commit type, the tests
 whether the PR is ready. Fix a test on main, since the next generation overwrites
 the PR's branch. The workflow publishes `report.json` and `report.md`, places the Markdown
 report in the Actions run summary, and links the run from the generated PR. The
-four files and the test log (`tests.log`) are uploaded as the `api-change-report` artifact. Generation is not
+four files, the Rust API comparison (`public-api-diff.json`, `rust-api.md`) and the test log (`tests.log`) are uploaded as the `api-change-report` artifact. Generation is not
 gated on whether any consumer of this crate still compiles against the
 candidate; the report and human review cover API changes.
+
+The spec report does not see a change the generator makes on its own, such as a
+renamed enum variant. The workflow therefore also runs
+`scripts/check_public_api.sh HEAD`, and `scripts/api_commit_type.py` takes the
+stronger commit type of the two and flags a removal when either has one. The PR
+body lists the breaking changes in the Rust API.
 
 The generated PR no longer receives the `automerge` label and no workflow step
 enables GitHub auto-merge. Before updating an older generated PR, the workflow
