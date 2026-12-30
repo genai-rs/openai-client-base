@@ -37,8 +37,12 @@ class APIChangeWorkflowTests(unittest.TestCase):
         self.assertIn("report.md", report_artifact["with"]["path"])
         self.assertIn("report.md", candidate["run"])
         self.assertIn("GITHUB_STEP_SUMMARY", candidate["run"])
-        self.assertIn("review_required", candidate["run"])
-        self.assertIn("removals_flagged", candidate["run"])
+        # The spec and the Rust API both count: the script takes the stronger one.
+        self.assertIn("ALLOW_API_CHANGES=1 scripts/check_public_api.sh HEAD", candidate["run"])
+        self.assertIn("scripts/api_commit_type.py", candidate["run"])
+        self.assertIn("public-api-diff.json", report_artifact["with"]["path"])
+        self.assertIn("rust-api.md", report_artifact["with"]["path"])
+        self.assertIn("steps.api-report.outputs.rust_api", pr["with"]["body"])
         self.assertIn("actions/runs/${{ github.run_id }}", pr["with"]["body"])
         self.assertNotIn("automerge", pr["with"]["labels"])
         self.assertIn("removals_flagged", pr["with"]["draft"])
@@ -46,7 +50,6 @@ class APIChangeWorkflowTests(unittest.TestCase):
         self.assertIn("stays in draft", pr["with"]["body"])
         # release-plz bumps from the commit message (rebase merges), so the
         # report's commit type goes into the commit and the title.
-        self.assertIn("commit_type=", candidate["run"])
         self.assertTrue(pr["with"]["commit-message"].startswith("${{ steps.api-report.outputs.commit_type }}: "))
         self.assertTrue(pr["with"]["title"].startswith("${{ steps.api-report.outputs.commit_type }}: "))
 

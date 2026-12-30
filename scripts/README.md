@@ -116,15 +116,23 @@ version, lockfile, and changelog.
 
 ## Version bump and spec build metadata
 
-The nightly generated-client commit carries the conventional-commit type from
-the API change report (`commit_type` in `report.json`): `feat!` when an
-operation, model, enum value or generated file was removed, an operation was
-renamed, or a field's requiredness changed; `feat` for any other covered change;
-`chore` when nothing covered changed. The repository rebase-merges, so this
+The nightly generated-client commit carries a conventional-commit type, the
+stronger of two (`scripts/api_commit_type.py`):
+
+- from the API change report on the spec (`commit_type` in `report.json`):
+  `feat!` when an operation, model, enum value or generated file was removed, an
+  operation was renamed, or a field's requiredness changed;
+- from the public Rust API against the base commit (`check_public_api.sh`):
+  `feat!` when a model, function, field, enum variant, trait impl or derive is
+  gone, or a signature, field type or variant payload changed. An operation that
+  only gains optional parameters is not breaking, since it is called through its
+  builder.
+
+Any other covered change is `feat`, and `chore` means nothing covered changed. The repository rebase-merges, so this
 commit message, not the PR title, is what release-plz bumps from. On 0.x,
-`feat!` releases a new minor version and the others a patch. The report is
-limited evidence: it does not see, for example, that adding a field to a struct
-with public fields breaks struct literals. Fix the type in the commit before
+`feat!` releases a new minor version and the others a patch. The
+comparison is limited evidence: it counts, for example, a new field of a struct
+with public fields as `feat`, although it breaks struct literals. Fix the type in the commit before
 merging when the review disagrees.
 
 Releases carry the spec they were generated from as semver build metadata:

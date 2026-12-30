@@ -114,17 +114,23 @@ jobs:
             --json-output target/reports/api-change/report.json \
             --markdown-output target/reports/api-change/report.md
           cat target/reports/api-change/report.md >> "$GITHUB_STEP_SUMMARY"
-          python3 - <<'PY' >> "$GITHUB_OUTPUT"
-          import json
-          from pathlib import Path
-          report = json.loads(Path('target/reports/api-change/report.json').read_text())
-          print(f"review_required={str(report['review_required']).lower()}")
-          print(f"removals_flagged={str(report['removals_flagged']).lower()}")
+          # The spec report does not see what the generator itself changes, such as
+          # a renamed enum variant: compare the public Rust API as well.
+          ALLOW_API_CHANGES=1 scripts/check_public_api.sh HEAD
+          cp target/reports/public-api-diff.json target/reports/api-change/public-api-diff.json
           # The commit type release-plz bumps from (rebase merges: the commit
-          # message reaches main): feat! for a breaking change, else feat.
-          assert report['commit_type'] in ('feat!', 'feat', 'chore'), report['commit_type']
-          print(f"commit_type={report['commit_type']}")
-          PY
+          # message reaches main): the stronger of what the spec and the Rust API say.
+          python3 scripts/api_commit_type.py \
+            target/reports/api-change/report.json \
+            target/reports/api-change/public-api-diff.json \
+            --markdown-output target/reports/api-change/rust-api.md >> "$GITHUB_OUTPUT"
+          cat target/reports/api-change/rust-api.md >> "$GITHUB_STEP_SUMMARY"
+          delimiter="EOF-$(uuidgen)"
+          {
+            echo "rust_api<<$delimiter"
+            cat target/reports/api-change/rust-api.md
+            echo "$delimiter"
+          } >> "$GITHUB_OUTPUT"
 
       # A spec change can break a hand-written test. That is for a reviewer to
       # judge, so record the result here: the PR is still created, as a draft
@@ -174,6 +180,8 @@ jobs:
             target/reports/api-change/after.json
             target/reports/api-change/report.json
             target/reports/api-change/report.md
+            target/reports/api-change/public-api-diff.json
+            target/reports/api-change/rust-api.md
             target/reports/api-change/tests.log
           if-no-files-found: warn
 
@@ -259,13 +267,16 @@ jobs:
 
             ### Version bump
 
-            The commit type `${{ steps.api-report.outputs.commit_type }}` comes from the API
-            change report: `feat!` (removed operations, models, enum values or
-            generated files; renamed operations; changed requiredness) releases a
-            new minor version, `feat` and `chore` a patch. release-plz bumps from
+            The commit type `${{ steps.api-report.outputs.commit_type }}` is the
+            stronger of what the spec report and the Rust API comparison say (see
+            scripts/api_commit_type.py): `feat!` (something removed, renamed or
+            incompatibly changed) releases a new minor version, `feat` and `chore`
+            a patch. release-plz bumps from
             the commit message, so fix the type in the commit before merging if the
             review disagrees. Release PRs add the spec version as build metadata
             (`+openai.<info.version>.<date>`, see scripts/openai_version.py).
+
+            ${{ steps.api-report.outputs.rust_api }}
 
             ### API compatibility review required
 
